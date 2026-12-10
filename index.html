@@ -462,6 +462,42 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 .sheet .rb-li>span:last-child{text-align:justify}
 .sheet .rb-note{margin:8pt 0 0;padding-top:4pt;border-top:.5pt solid #9a9a9a;font-size:calc(var(--rs,10.5pt)*.82)}
 
+/* ---------- v2.5: ecografía de mamas ---------- */
+#mamaCard .g-field{margin-bottom:12px}
+#mamaCard .g-title{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+#mamaCard .g-choices{display:flex;flex-wrap:wrap;gap:6px}
+#mamaCard .g-choices label{position:relative;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;
+  background:var(--surface2);user-select:none}
+#mamaCard .g-choices input{position:absolute;opacity:0;width:0;height:0}
+#mamaCard .g-choices label:has(input:checked){background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#mamaCard .g-choices label.abn:has(input:checked){background:var(--danger);border-color:var(--danger);color:#fff}
+#mamaCard .g-choices label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+#mamaCard textarea{width:100%;min-height:42px;padding:8px 10px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit;resize:vertical}
+#mamaCard textarea:focus{outline:2px solid var(--focus);outline-offset:-1px;border-color:transparent}
+#mamaCard .les{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--sunken);margin-bottom:12px}
+#mamaCard .les-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#mamaCard .les-h h4{margin:0;font-size:14px;font-weight:600;flex:1}
+#mamaCard .les-n{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;
+  background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent)}
+#mamaCard .les-n.sos{background:color-mix(in srgb,var(--danger) 14%,var(--surface));color:var(--danger)}
+#mamaCard .mg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:620px){ #mamaCard .mg4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+#mamaCard .mcols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:720px){ #mamaCard .mcols2{grid-template-columns:1fr} }
+#mamaCard .reloj{border:1px solid var(--line2);border-radius:10px;background:var(--surface);padding:8px;margin:4px 0 12px}
+#mamaCard .reloj svg{width:100%;display:block;touch-action:none}
+#mamaCard .reloj .hint{margin:4px 2px 0}
+#mamaCard .ro{font-size:13px;padding:7px 10px;border-radius:8px;background:var(--auto-bg);border:1px solid var(--auto-line);color:var(--ink)}
+#mamaCard .alert{margin-top:12px;border:1px solid color-mix(in srgb,var(--danger) 40%,var(--surface));
+  background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--danger);border-radius:9px;padding:10px 12px;font-size:13.5px}
+#mamaCard .alert ul{margin:4px 0 0;padding-left:18px}
+#mamaCard .qs-hide{}
+#mamaCard .les.qs .qs-hide,#mamaCard .les.qc .qc-hide,#mamaCard .les.mc .qc-hide{display:none}
+#mamaCard .ax-det{margin-top:8px;padding-left:10px;border-left:2px solid var(--line)}
+.sheet .rb-svg{margin:2pt 0 4pt;text-align:center}
+.sheet .rb-svg svg{width:64%;height:auto}
+
 /* ---------- informe obstétrico transvaginal hasta 10+6 (módulo 4) ---------- */
 #obsCard .g-field{margin-bottom:14px}
 #obsCard .g-title{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
@@ -732,7 +768,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <header class="topbar">
   <span class="mark appmark" id="mark"><img src="data:image/png;base64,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" alt="Informes USG"></span>
   <h1><span class="tl-long">Informes de ultrasonido</span><span class="tl-short">Informes USG</span></h1>
-  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.4</button>
+  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.5</button>
   <span class="who" id="topWho"></span>
   <span class="spacer"></span>
   <button class="btn" id="btnCfg">Configuración</button>
@@ -2373,6 +2409,73 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
   </section>
 
   <!-- 5 · INFORME DE ENDOMETRIOSIS -->
+  <!-- v2.5 · ecografía de mamas -->
+  <section class="card hide" id="mamaCard">
+    <header><h2>Informe · Ecografía de mamas</h2></header>
+    <div class="body">
+      <div>
+        <span class="g-title">Indicación</span>
+        <div class="ind-chips" data-for="mIndicacion"><button type="button" class="ind-chip" data-ind="Control">Control</button><button type="button" class="ind-chip" data-ind="Nódulo palpable">Nódulo palpable</button><button type="button" class="ind-chip" data-ind="Mastalgia">Mastalgia</button><button type="button" class="ind-chip" data-ind="Seguimiento de lesión BI-RADS 3">Seguimiento BI-RADS 3</button><button type="button" class="ind-chip" data-ind="Secreción por el pezón">Secreción por el pezón</button><button type="button" class="ind-chip" data-ind="Complemento de mamografía">Complemento de mamografía</button><button type="button" class="ind-chip" data-ind="Antecedente familiar de cáncer de mama">Antecedente familiar</button></div>
+        <textarea id="mIndicacion" rows="2" placeholder="Escribe la indicación o toca una opción"></textarea>
+        <div class="row" style="margin-top:6px"><button type="button" class="btn quiet" id="mIndClr">Limpiar</button></div>
+      </div>
+
+      <div class="sub">
+        <h3>Tejido mamario</h3>
+        <div class="g-field"><span class="g-title">Composición del tejido de fondo</span><div class="g-choices">
+          <label><input type="radio" name="mComp" value="homogéneo graso"><span>Homogéneo graso</span></label>
+          <label><input type="radio" name="mComp" value="homogéneo fibroglandular" checked><span>Homogéneo fibroglandular</span></label>
+          <label><input type="radio" name="mComp" value="heterogéneo"><span>Heterogéneo</span></label>
+        </div></div>
+        <div class="g-field"><span class="g-title">Piel y complejo areola-pezón</span><div class="g-choices">
+          <label><input type="radio" name="mPiel" value="n" checked><span>Sin alteraciones</span></label>
+          <label class="abn"><input type="radio" name="mPiel" value="a"><span>Con hallazgos</span></label>
+        </div></div>
+        <textarea id="mPielTxt" rows="2" class="hide" placeholder="Describe: engrosamiento cutáneo, retracción del pezón, ectasia ductal…"></textarea>
+      </div>
+
+      <div class="sub">
+        <h3>Lesiones</h3>
+        <div class="reloj">
+          <svg id="mReloj" viewBox="0 0 640 302" role="img" aria-label="Esquema de reloj de ambas mamas"></svg>
+          <p class="hint">Los puntos salen de lo que escribes en cada lesión. También puedes arrastrarlos: se corrigen la mama, la hora y la distancia. El borde del círculo equivale a 6 cm del pezón.</p>
+        </div>
+        <div id="mLesList"></div>
+        <div class="row"><button type="button" class="btn" id="mAddLes">+ Agregar lesión</button></div>
+        <div class="g-field" style="margin-top:12px">
+          <span class="g-title">Otros hallazgos (opcional; una línea por hallazgo)</span>
+          <div class="mcols2">
+            <textarea id="mOtrosD" rows="2" placeholder="Mama derecha"></textarea>
+            <textarea id="mOtrosI" rows="2" placeholder="Mama izquierda"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub">
+        <h3>Ganglios axilares</h3>
+        <div class="mcols2" id="mAxilas"></div>
+      </div>
+
+      <div id="mAlerts"></div>
+
+      <div class="sub">
+        <h3>Conclusiones</h3>
+        <div class="g-field"><span class="g-title">Categoría BI-RADS final</span>
+          <select id="mFinal" style="max-width:320px"></select>
+        </div>
+        <textarea id="mConcl" rows="4" placeholder="Se escribe sola con las lesiones; puedes editarla."></textarea>
+        <div class="row" style="margin-top:6px"><button class="btn quiet hide" type="button" id="mConclRevert">Volver a la sugerencia</button></div>
+      </div>
+
+      <div class="sub">
+        <h3>Sugerencias</h3>
+        <div class="ind-chips" data-for="mSuger"><button type="button" class="ind-chip" data-ind="Se sugiere control ecográfico en 6 meses">Control en 6 meses</button><button type="button" class="ind-chip" data-ind="Se sugiere control según el tamizaje habitual para su edad">Tamizaje habitual</button><button type="button" class="ind-chip" data-ind="Se sugiere complementar con mamografía">Complementar con mamografía</button><button type="button" class="ind-chip" data-ind="Se sugiere biopsia con aguja gruesa guiada por ecografía">Biopsia guiada</button><button type="button" class="ind-chip" data-ind="Se sugiere evaluación por mastología">Mastología</button><button type="button" class="ind-chip" data-ind="Correlacionar con la clínica">Correlación clínica</button></div>
+        <textarea id="mSuger" rows="2" placeholder="Se escribe sola según la categoría; puedes editarla."></textarea>
+        <div class="row" style="margin-top:6px"><button type="button" class="btn quiet" id="mSugerClr">Limpiar</button><button class="btn quiet hide" type="button" id="mSugerRevert">Volver a la sugerencia</button></div>
+      </div>
+    </div>
+  </section>
+
   <section class="card hide" id="endoCard">
     <header><h2>Informe · Mapeo de endometriosis profunda</h2></header>
     <div class="body">
@@ -2678,7 +2781,9 @@ var TREE = [
   { label:"Ecografía obstétrica especializada", children:[
     { id:"obs-crecdop", label:"Crecimiento y Doppler materno-fetal", kind:"obs",
       title:"Ecografía de crecimiento y Doppler materno-fetal" }
-  ]}
+  ]},
+  /* v2.5 */
+  { id:"mama", label:"Ecografía de mamas", kind:"mama", title:"Ecografía de mamas" }
 ];
 /* v2.0: la obstétrica simple y la de crecimiento y Doppler comparten el formulario (OBSS) */
 function esOBSS(id){ return id === "obs-simple" || id === "obs-crecdop"; }
@@ -2819,6 +2924,7 @@ function recalcAll(){
   if(typeof OBS !== "undefined" && OBS && OBS.active()) OBS.refresh();
   if(typeof OBSS !== "undefined" && OBSS && OBSS.active()) OBSS.refresh();
   if(typeof ENDO !== "undefined" && ENDO && ENDO.active()) ENDO.refresh();
+  if(typeof MAMA !== "undefined" && MAMA && MAMA.active()) MAMA.refresh();
   renderSheet();
 }
 
@@ -2866,7 +2972,8 @@ function buildTree(nodes, parentUl, path){
 /* v2.0.1: franja de estudios agrupada (Ginecología / Obstetricia) */
 var BAND = [
   { g:"Ginecología", items:[["tv-gin","Transvaginal ginecológica"],["tv-fert","Fertilidad"],["pel-gin","Pélvica ginecológica"],["endo-map","Mapeo de endometriosis"],["hsn","Histerosonografía"],["hycosy","HyCoSy"]] },
-  { g:"Obstetricia", items:[["tv-obs","Obstétrica transvaginal"],["obs-simple","Obstétrica simple"],["obs-crecdop","Crecimiento y Doppler materno-fetal"]] }
+  { g:"Obstetricia", items:[["tv-obs","Obstétrica transvaginal"],["obs-simple","Obstétrica simple"],["obs-crecdop","Crecimiento y Doppler materno-fetal"]] },
+  { g:"Mamas", items:[["mama","Ecografía de mamas"]] }
 ];
 function findNode(id, nodes, path){
   for(var i = 0; i < nodes.length; i++){
@@ -2933,6 +3040,7 @@ function pick(node, path){
   $("#obsCard").classList.toggle("hide", node.id !== "tv-obs");
   $("#obssCard").classList.toggle("hide", !esOBSS(node.id));
   $("#obssCard").classList.toggle("cd", node.id === "obs-crecdop");
+  $("#mamaCard").classList.toggle("hide", node.id !== "mama");
   $("#btnGo").disabled = false;
   $("#studyBand").classList.add("done");
   $("#studyChange").classList.remove("hide");
@@ -3168,6 +3276,7 @@ function renderSheet(){
   if(study && study.id === "tv-obs" && typeof OBS !== "undefined" && OBS){ out.push(OBS.html()); }
   if(study && esOBSS(study.id) && typeof OBSS !== "undefined" && OBSS){ out.push(OBSS.html()); }
   if(study && study.id === "endo-map" && typeof ENDO !== "undefined" && ENDO){ out.push(ENDO.html()); }
+  if(study && study.id === "mama" && typeof MAMA !== "undefined" && MAMA){ out.push(MAMA.html()); }
 
   /* firma */
   var sig0 = out.length;
@@ -3381,7 +3490,7 @@ function prepBlock(el){
       if(m0 && /[A-ZÁÉÍÓÚÜÑ]{3}/.test(m0[1])){ label = sentenceCase(m0[1].trim()) + "."; t = ""; }
     }
     if(!li && !label && el.classList.contains("rb-ov")){
-      var mo = t.match(/^((?:Ovario (?:derecho|izquierdo)|Trompa (?:derecha|izquierda)|Quiste paraovárico (?:derecho|izquierdo)|Cérvix|Endometrio|Istmocele|Anexos|Corazón|Anatomía básica):)\s*(.*)$/);
+      var mo = t.match(/^((?:Ovario (?:derecho|izquierdo)|Trompa (?:derecha|izquierda)|Quiste paraovárico (?:derecho|izquierdo)|Cérvix|Endometrio|Istmocele|Anexos|Corazón|Anatomía básica|Lesión \d+|Axila (?:derecha|izquierda)):)\s*(.*)$/);
       if(mo){ label = mo[1]; t = mo[2]; }
     }
     if(li && !label){
@@ -3598,6 +3707,10 @@ function pdfNode(el, ctx){
     var spans = el.querySelectorAll("span");
     return { columns:[ { text:"•", width:9 }, { width:"*", text:inlineRuns(spans[1] || el), alignment:"justify" } ],
              columnGap:0, margin:[3,0,0,2] };
+  }
+  if(cl.contains("rb-svg")){   /* v2.5: esquema de reloj de las mamas */
+    var sv = el.querySelector("svg");
+    return sv ? { svg:sv.outerHTML, width:cw*0.64, alignment:"center", font:look.font, margin:[0,2,0,4] } : null;
   }
   if(cl.contains("rb-kv")) return { text:inlineRuns(el), alignment:"left", margin:[0,0,0,look.spP === null ? 3 : look.spP] };
   if(cl.contains("rb-t")) return { text:inlineRuns(el), alignment:"justify", margin:[0,0,0,look.spP === null ? (COMPACT() ? 2 : 3) : look.spP] };
@@ -5755,6 +5868,419 @@ var FERT = (function(){
 
 
 /* ============================ informe obstétrico transvaginal hasta 10+6 (módulo 4) ============================ */
+/* ============================ v2.5: ecografía de mamas ============================
+   Léxico ACR BI-RADS (ecografía, 5.ª ed., 2013). Ganglios: Bedi et al., AJR 2008;191:646-652.
+   Las lesiones se escriben en el formulario y se dibujan solas en el reloj; arrastrar un punto
+   corrige la mama, la hora y la distancia escritas. */
+var MAMA = (function(){
+  function m$(s){ return document.querySelector(s); }
+  function m$$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  var L = [], uid = 0, MAXCM = 6;
+  var CAT = ["0","1","2","3","4A","4B","4C","5","6"];
+  var CATN = { "0":"evaluación incompleta", "1":"negativo", "2":"hallazgos benignos", "3":"probablemente benigno",
+    "4A":"baja sospecha de malignidad", "4B":"moderada sospecha de malignidad", "4C":"alta sospecha de malignidad",
+    "5":"altamente sugestivo de malignidad", "6":"malignidad comprobada por biopsia" };
+  function catIdx(c){ return CAT.indexOf(c); }
+  function active(){ return !!(study && study.id === "mama"); }
+  function nuevo(){ return { id:++uid, m:"D", h:"12", d:"", m1:"", m2:"", m3:"", tipo:"nod", forma:"oval", ori:"par", marg:"circ",
+    eco:"hipo", post:"sin", calc:"no", vasc:"aus", cat:"auto", com:"" }; }
+
+  /* ---------- texto de cada lesión ---------- */
+  var FORMA = { oval:["ovalado","ovalada"], red:["redondo","redonda"], irr:["irregular","irregular"] };
+  var ORI = { par:["paralelo","paralela"], nopar:["no paralelo","no paralela"] };
+  var MARG = { circ:"de márgenes circunscritos", ind:"de márgenes no circunscritos (indistintos)", ang:"de márgenes no circunscritos (angulares)",
+    mic:"de márgenes no circunscritos (microlobulados)", esp:"de márgenes no circunscritos (espiculados)" };
+  var ECO = { anec:["anecoico","anecoica"], hipo:["hipoecoico","hipoecoica"], iso:["isoecoico","isoecoica"], hiper:["hiperecoico","hiperecoica"], het:["heterogéneo","heterogénea"] };
+  var POST = { sin:"sin hallazgos acústicos posteriores", ref:"con refuerzo acústico posterior", som:"con sombra acústica posterior", comb:"con patrón acústico posterior combinado" };
+  var VASC = { aus:"sin vascularización al Doppler", int:"con vascularización interna al Doppler", per:"con vascularización periférica (en anillo) al Doppler", ne:"" };
+  function medidas(l){ var a = [l.m1, l.m2, l.m3].filter(function(x){ return x !== "" && !isNaN(+x); }); return a.length ? a.map(function(x){ return String(+x); }).join(" x ") + " mm" : ""; }
+  function mayor(l){ var a = [l.m1, l.m2, l.m3].map(Number).filter(function(x){ return x > 0; }); return a.length ? Math.max.apply(null, a) : 0; }
+  function sospechas(l){
+    if(l.tipo === "qs") return 0;
+    var s = 0;
+    if(l.forma === "irr") s++;
+    if(l.ori === "nopar") s++;
+    if(l.marg !== "circ") s += l.marg === "esp" ? 2 : 1;
+    if(l.post === "som") s++;
+    if(l.calc === "si") s++;
+    return s;
+  }
+  function catSug(l){
+    if(l.tipo === "qs") return "2";
+    var s = sospechas(l);
+    if(l.tipo === "qc") return s ? "4A" : "3";
+    if(l.tipo === "mc") return s >= 2 ? "4B" : "4A";
+    return ["3","4A","4B","4C","5"][Math.min(s, 4)];
+  }
+  function catDe(l){ return l.cat === "auto" ? catSug(l) : l.cat; }
+  function lugar(l){
+    if(l.h === "RA") return "región retroareolar" + (l.d !== "" && +l.d > 0 ? ", a " + num(l.d) + " cm del pezón" : "");
+    return "hora " + l.h + (l.d !== "" ? ", a " + num(l.d) + " cm del pezón" : "");
+  }
+  function num(x){ return String(+x).replace(/\.0$/, ""); }
+  function desc(l){
+    var f = l.tipo === "mc" ? 1 : 0, p = [];
+    if(l.tipo === "qs"){
+      p.push("Quiste simple, anecoico, de paredes finas y márgenes circunscritos, con refuerzo acústico posterior");
+    } else {
+      p.push((l.tipo === "nod" ? "Nódulo " : l.tipo === "qc" ? "Quiste complicado " : "Masa compleja quística y sólida, ") + FORMA[l.forma][f]);
+      p.push(ORI[l.ori][f]); p.push(MARG[l.marg]);
+      if(l.tipo === "nod") p.push(ECO[l.eco][0]);
+      if(l.tipo === "qc") p.push("con ecos internos de bajo nivel");
+      p.push(POST[l.post]);
+      p.push(l.calc === "si" ? "con calcificaciones en su interior" : "sin calcificaciones");
+      if(VASC[l.vasc]) p.push(VASC[l.vasc]);
+    }
+    var t = p.join(", ") + ".";
+    var md = medidas(l); if(md) t += " Mide " + md + ".";
+    t += " BI-RADS " + catDe(l) + ".";
+    if(l.com.trim()) t += " " + l.com.trim().replace(/([^.])$/, "$1.");
+    return t;
+  }
+  function nombreConcl(l){
+    var c = catDe(l);
+    if(l.tipo === "qs") return "quiste simple";
+    if(l.tipo === "qc") return "quiste complicado" + (c === "3" ? ", probablemente benigno" : ", de " + (CATN[c] || ""));
+    if(l.tipo === "mc") return "masa compleja quística y sólida, de " + (CATN[c] || "");
+    if(c === "2") return "nódulo de aspecto benigno";
+    if(c === "3") return "nódulo probablemente benigno";
+    if(c === "5") return "nódulo altamente sugestivo de malignidad";
+    if(c === "6") return "nódulo con malignidad comprobada por biopsia";
+    return "nódulo de " + (CATN[c] || "");
+  }
+  function numerar(){
+    var n = { D:0, I:0 };
+    L.forEach(function(l){ l.n = ++n[l.m]; });
+  }
+
+  /* ---------- ganglios ---------- */
+  var AX = { D:{ est:"norm", num:"", a:"", b:"", forma:"oval", cort:"fina", gros:"", hil:"pres", dop:"hil" },
+             I:{ est:"norm", num:"", a:"", b:"", forma:"oval", cort:"fina", gros:"", hil:"pres", dop:"hil" } };
+  function axDef(){ return { est:"norm", num:"", a:"", b:"", forma:"oval", cort:"fina", gros:"", hil:"pres", dop:"hil" }; }
+  function bedi(g){
+    if(g.hil === "aus") return 6;
+    if(g.cort === "focal") return 5;
+    if(g.cort === "lob") return 4;
+    if(g.cort === "unif") return 3;
+    if(g.cort === "sin") return 1;
+    return 2;
+  }
+  function axSosp(g){ return g.est === "desc" && (bedi(g) >= 4 || g.forma === "red" || g.dop === "per"); }
+  var CORT = { sin:"sin cortical visible", fina:"de cortical fina y uniforme", unif:"de cortical engrosada en forma uniforme",
+               lob:"de cortical engrosada y lobulada", focal:"de cortical con engrosamiento focal" };
+  var HIL = { pres:"con hilio graso presente", desp:"con hilio graso desplazado", aus:"sin hilio graso" };
+  var DOP = { hil:"y vascularización hiliar", per:"y vascularización periférica (no hiliar)", sin:"sin flujo al Doppler", ne:"" };
+  function axTexto(k){
+    var g = AX[k], lado = k === "D" ? "Axila derecha:" : "Axila izquierda:";
+    if(g.est === "norm") return lado + " ganglios de morfología conservada.";
+    if(g.est === "nv") return lado + " no se visualizan ganglios.";
+    var n = parseInt(g.num, 10), plural = n > 1;
+    var p = [(plural ? n + " ganglios " + (g.forma === "red" ? "redondos" : "ovalados") : "ganglio " + (g.forma === "red" ? "redondo" : "ovalado"))];
+    var c = CORT[g.cort]; if(g.gros !== "" && g.cort !== "sin") c += " (" + num(g.gros) + " mm)";
+    p.push(c);
+    var h = HIL[g.hil] + (DOP[g.dop] ? (g.dop === "sin" ? ", " : " ") + DOP[g.dop] : "");
+    p.push(h);
+    var t = p.join(", ");
+    var md = [g.a, g.b].filter(function(x){ return x !== "" && !isNaN(+x); }).map(num).join(" x ");
+    if(md) t += plural ? "; el mayor de " + md + " mm" : ", de " + md + " mm";
+    t += ".";
+    if(axSosp(g)) t += " De aspecto sospechoso.";
+    return lado + " " + t;
+  }
+
+  /* ---------- reloj (formulario y hoja) ---------- */
+  var CX = { D:165, I:475 }, CY = 140, R = 112;
+  function pos(l){
+    var r = l.h === "RA" ? 0 : Math.min(+l.d || 0, MAXCM)/MAXCM*R;
+    var a = (l.h === "RA" ? 0 : +l.h)*Math.PI/6;
+    if(l.h !== "RA" && !(+l.d > 0)) r = R*0.55;               /* sin distancia: a media distancia */
+    return { x:CX[l.m] + Math.sin(a)*r, y:CY - Math.cos(a)*r };
+  }
+  function radio(l){ var m = mayor(l); return Math.max(9, Math.min(17, 7 + m/2.2)); }
+  function relojSVG(print){
+    var ink = print ? "#444" : "var(--muted)", line = print ? "#888" : "var(--line)", txt = print ? "#333" : "var(--ink)";
+    var s = [];
+    s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 302" width="640" height="302"' + (print ? ' font-family="sans-serif"' : "") + ">");
+    ["D","I"].forEach(function(k){
+      var cx = CX[k];
+      s.push('<circle cx="'+cx+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="'+ink+'" stroke-width="1.2"/>');
+      s.push('<circle cx="'+cx+'" cy="'+CY+'" r="'+(R/2)+'" fill="none" stroke="'+line+'" stroke-width="1" stroke-dasharray="3 3"/>');
+      s.push('<circle cx="'+cx+'" cy="'+CY+'" r="7" fill="'+ink+'"/>');
+      for(var h = 1; h <= 12; h++){
+        var a = h*Math.PI/6, sx = Math.sin(a), cy = Math.cos(a);
+        s.push('<line x1="'+(cx+sx*(R-7)).toFixed(1)+'" y1="'+(CY-cy*(R-7)).toFixed(1)+'" x2="'+(cx+sx*R).toFixed(1)+'" y2="'+(CY-cy*R).toFixed(1)+'" stroke="'+ink+'" stroke-width="1"/>');
+        s.push('<text x="'+(cx+sx*(R+17)).toFixed(1)+'" y="'+(CY-cy*(R+17)+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" fill="'+ink+'">'+h+"</text>");
+      }
+      s.push('<text x="'+cx+'" y="298" text-anchor="middle" font-size="14" font-weight="bold" fill="'+txt+'">'+(k === "D" ? "Mama derecha" : "Mama izquierda")+"</text>");
+    });
+    L.forEach(function(l, i){
+      var p = pos(l), r = radio(l), sos = catIdx(catDe(l)) >= catIdx("4A");
+      var fill = print ? (sos ? "#f6d5d5" : "#dde6f3") : (sos ? "color-mix(in srgb,var(--danger) 18%,var(--surface))" : "color-mix(in srgb,var(--accent) 16%,var(--surface))");
+      var st = print ? (sos ? "#b3261e" : "#1f3a5f") : (sos ? "var(--danger)" : "var(--accent)");
+      s.push('<g data-i="'+i+'"' + (print ? "" : ' style="cursor:grab"') + '><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+fill+'" stroke="'+st+'" stroke-width="1.5"/>');
+      s.push('<text x="'+p.x.toFixed(1)+'" y="'+(p.y+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="bold" fill="'+st+'"' + (print ? "" : ' pointer-events="none"') + ">"+l.n+"</text></g>");
+    });
+    s.push("</svg>");
+    return s.join("");
+  }
+  function pintarReloj(){ var sv = m$("#mReloj"); if(!sv) return; sv.outerHTML = relojSVG(false).replace("<svg ", '<svg id="mReloj" role="img" aria-label="Esquema de reloj de ambas mamas" '); wireReloj(); }
+
+  var drag = null;
+  function wireReloj(){
+    var sv = m$("#mReloj");
+    function pt(ev){ var p = sv.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(sv.getScreenCTM().inverse()); }
+    sv.addEventListener("pointerdown", function(e){
+      var g = e.target.closest("g[data-i]"); if(!g) return;
+      drag = +g.dataset.i; e.preventDefault();
+      try{ sv.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    sv.addEventListener("pointermove", function(e){
+      if(drag === null) return;
+      var p = pt(e), l = L[drag]; if(!l) return;
+      var k = Math.abs(p.x - CX.D) < Math.abs(p.x - CX.I) ? "D" : "I";
+      var dx = p.x - CX[k], dy = p.y - CY, r = Math.min(Math.sqrt(dx*dx + dy*dy), R);
+      var a = Math.atan2(dx, -dy); if(a < 0) a += 2*Math.PI;
+      var cm = Math.round(r/R*MAXCM*2)/2;
+      l.m = k;
+      if(cm < 0.5){ l.h = "RA"; l.d = ""; }
+      else { l.h = String(Math.round(a/(Math.PI/6)) % 12 || 12); l.d = String(cm); }
+      numerar();
+      /* solo mover el punto mientras se arrastra (rehacer el svg cortaría el arrastre) */
+      var g = sv.querySelector('g[data-i="'+drag+'"]'), q = pos(l);
+      if(g){ g.firstChild.setAttribute("cx", q.x.toFixed(1)); g.firstChild.setAttribute("cy", q.y.toFixed(1));
+             g.lastChild.setAttribute("x", q.x.toFixed(1)); g.lastChild.setAttribute("y", (q.y+4.5).toFixed(1)); }
+      volcar(l);
+    });
+    function fin(){ if(drag === null) return; drag = null; pintarLista(); recalcAll(); }
+    sv.addEventListener("pointerup", fin); sv.addEventListener("pointercancel", fin);
+  }
+  function volcar(l){   /* lleva al formulario la mama, la hora y la distancia de una lesión */
+    var box = m$('.les[data-id="'+l.id+'"]'); if(!box) return;
+    box.querySelectorAll('input[data-k="m"]').forEach(function(x){ x.checked = x.value === l.m; });
+    var h = box.querySelector('[data-k="h"]'); if(h) h.value = l.h;
+    var d = box.querySelector('[data-k="d"]'); if(d){ d.value = l.d; d.disabled = false; }
+  }
+
+  /* ---------- formulario de lesiones ---------- */
+  function ch(k, v, t, l, abn){
+    return '<label' + (abn ? ' class="abn"' : "") + '><input type="radio" name="ml'+l.id+'_'+k+'" data-k="'+k+'" value="'+v+'"' + (l[k] === v ? " checked" : "") + "><span>"+t+"</span></label>";
+  }
+  function fld(t, inner, cls){ return '<div class="g-field' + (cls ? " " + cls : "") + '"><span class="g-title">'+t+'</span><div class="g-choices">'+inner+"</div></div>"; }
+  function lesHTML(l){
+    var hs = '<option value="RA"' + (l.h === "RA" ? " selected" : "") + '>Retroareolar</option>';
+    for(var h = 1; h <= 12; h++) hs += '<option value="'+h+'"' + (l.h === String(h) ? " selected" : "") + ">Hora "+h+"</option>";
+    var cs = '<option value="auto">Sugerida: ' + catSug(l) + "</option>";
+    CAT.slice(2).forEach(function(c){ cs += '<option value="'+c+'"' + (l.cat === c ? " selected" : "") + ">BI-RADS "+c+"</option>"; });
+    return '<div class="les ' + l.tipo + '" data-id="'+l.id+'">' +
+      '<div class="les-h"><span class="les-n'+(catIdx(catDe(l)) >= 4 ? " sos" : "")+'">'+l.n+'</span><h4>'+(l.m === "D" ? "Mama derecha" : "Mama izquierda")+" · Lesión "+l.n+'</h4><button type="button" class="btn quiet" data-rm="'+l.id+'">Quitar</button></div>' +
+      fld("Mama", ch("m","D","Derecha",l) + ch("m","I","Izquierda",l)) +
+      '<div class="mg4">' +
+        '<label class="f"><span>Localización</span><select data-k="h">'+hs+"</select></label>" +
+        '<label class="f"><span>Distancia al pezón</span><div class="unit"><input type="number" data-k="d" min="0" max="15" step="0.5" inputmode="decimal" value="'+l.d+'"><em>cm</em></div></label>' +
+        '<label class="f"><span>Medidas</span><div class="unit"><input type="number" data-k="m1" min="0" step="0.1" inputmode="decimal" value="'+l.m1+'"><em>mm</em></div></label>' +
+        '<label class="f"><span>&nbsp;</span><div class="row" style="gap:6px;flex-wrap:nowrap"><div class="unit"><input type="number" data-k="m2" min="0" step="0.1" inputmode="decimal" value="'+l.m2+'" aria-label="Segunda medida"><em>mm</em></div><div class="unit"><input type="number" data-k="m3" min="0" step="0.1" inputmode="decimal" value="'+l.m3+'" aria-label="Tercera medida"><em>mm</em></div></div></label>' +
+      "</div>" +
+      fld("Tipo", ch("tipo","nod","Nódulo",l) + ch("tipo","qs","Quiste simple",l) + ch("tipo","qc","Quiste complicado",l) + ch("tipo","mc","Masa compleja quística y sólida",l,true)) +
+      fld("Forma", ch("forma","oval","Ovalada",l) + ch("forma","red","Redonda",l) + ch("forma","irr","Irregular",l,true), "qs-hide") +
+      fld("Orientación", ch("ori","par","Paralela",l) + ch("ori","nopar","No paralela",l,true), "qs-hide") +
+      fld("Márgenes", ch("marg","circ","Circunscritos",l) + ch("marg","ind","Indistintos",l,true) + ch("marg","ang","Angulares",l,true) + ch("marg","mic","Microlobulados",l,true) + ch("marg","esp","Espiculados",l,true), "qs-hide") +
+      fld("Ecogenicidad", ch("eco","anec","Anecoico",l) + ch("eco","hipo","Hipoecoico",l) + ch("eco","iso","Isoecoico",l) + ch("eco","hiper","Hiperecoico",l) + ch("eco","het","Heterogéneo",l), "qs-hide qc-hide") +
+      fld("Hallazgos posteriores", ch("post","sin","Sin hallazgos",l) + ch("post","ref","Refuerzo",l) + ch("post","som","Sombra",l,true) + ch("post","comb","Combinado",l), "qs-hide") +
+      fld("Calcificaciones", ch("calc","no","No",l) + ch("calc","si","En la lesión",l,true), "qs-hide") +
+      fld("Vascularización (Doppler)", ch("vasc","aus","Ausente",l) + ch("vasc","int","Interna",l) + ch("vasc","per","Periférica en anillo",l) + ch("vasc","ne","No evaluada",l), "qs-hide") +
+      '<div class="mg4" style="margin-bottom:0"><label class="f" style="grid-column:span 2"><span>Categoría BI-RADS</span><select data-k="cat">'+cs+'</select></label>' +
+      '<label class="f" style="grid-column:span 2"><span>Comentario (opcional)</span><input type="text" data-k="com" value="'+esc(l.com)+'"></label></div>' +
+    "</div>";
+  }
+  function pintarLista(){
+    numerar();
+    var host = m$("#mLesList"); if(!host) return;
+    host.innerHTML = L.length ? L.map(lesHTML).join("") : '<p class="hint" style="margin:0 0 10px">Sin lesiones: el informe dirá que no hay lesiones focales. Usa "Agregar lesión" si encuentras alguna.</p>';
+    pintarReloj();
+  }
+  function buscar(el){ var b = el.closest(".les"); if(!b) return null; var id = +b.dataset.id; for(var i = 0; i < L.length; i++) if(L[i].id === id) return L[i]; return null; }
+  function onLes(e){
+    var t = e.target, k = t.dataset && t.dataset.k, l = buscar(t); if(!k || !l) return;
+    if(t.type === "radio" && !t.checked) return;
+    l[k] = t.value;
+    if(k === "h" && t.value === "RA" && !(+l.d > 0)) l.d = "";
+    if(k === "tipo" || k === "m" || k === "cat"){
+      var y = window.scrollY; pintarLista(); window.scrollTo(0, y);
+    } else {
+      pintarReloj();
+      var box = t.closest(".les"), sel = box.querySelector('select[data-k="cat"]');
+      if(sel && sel.options[0]) sel.options[0].textContent = "Sugerida: " + catSug(l);
+      var n = box.querySelector(".les-n"); if(n) n.classList.toggle("sos", catIdx(catDe(l)) >= 4);
+    }
+    refresh();
+  }
+
+  /* ---------- formulario de ganglios ---------- */
+  function axHTML(k){
+    var g = AX[k], nm = "max" + k;
+    function c(f, v, t, abn){ return '<label' + (abn ? ' class="abn"' : "") + '><input type="radio" name="'+nm+'_'+f+'" data-ax="'+k+'" data-f="'+f+'" value="'+v+'"' + (g[f] === v ? " checked" : "") + "><span>"+t+"</span></label>"; }
+    function fl(t, inner){ return '<div class="g-field"><span class="g-title">'+t+'</span><div class="g-choices">'+inner+"</div></div>"; }
+    return '<div><h4 style="margin:0 0 8px;font-size:13.5px">'+(k === "D" ? "Axila derecha" : "Axila izquierda")+"</h4>" +
+      fl("Ganglios", c("est","norm","Morfología conservada") + c("est","desc","Describir") + c("est","nv","No visualizados")) +
+      '<div class="ax-det'+(g.est === "desc" ? "" : " hide")+'">' +
+        '<div class="mg4" style="grid-template-columns:repeat(3,minmax(0,1fr))">' +
+          '<label class="f"><span>Número</span><input type="number" min="1" step="1" inputmode="numeric" data-ax="'+k+'" data-f="num" value="'+g.num+'"></label>' +
+          '<label class="f"><span>El mayor</span><div class="unit"><input type="number" min="0" step="0.1" inputmode="decimal" data-ax="'+k+'" data-f="a" value="'+g.a+'"><em>mm</em></div></label>' +
+          '<label class="f"><span>&nbsp;</span><div class="unit"><input type="number" min="0" step="0.1" inputmode="decimal" data-ax="'+k+'" data-f="b" value="'+g.b+'" aria-label="Segunda medida del ganglio"><em>mm</em></div></label>' +
+        "</div>" +
+        fl("Forma", c("forma","oval","Ovalada") + c("forma","red","Redonda",true)) +
+        fl("Cortical", c("cort","sin","Sin cortical visible") + c("cort","fina","Fina y uniforme") + c("cort","unif","Engrosada uniforme") + c("cort","lob","Engrosada lobulada",true) + c("cort","focal","Engrosamiento focal",true)) +
+        '<label class="f" style="max-width:180px;margin-bottom:12px"><span>Grosor cortical</span><div class="unit"><input type="number" min="0" step="0.1" inputmode="decimal" data-ax="'+k+'" data-f="gros" value="'+g.gros+'"><em>mm</em></div></label>' +
+        fl("Hilio graso", c("hil","pres","Presente") + c("hil","desp","Desplazado",true) + c("hil","aus","Ausente",true)) +
+        fl("Doppler", c("dop","hil","Hiliar") + c("dop","per","Periférico (no hiliar)",true) + c("dop","sin","Sin flujo") + c("dop","ne","No evaluado")) +
+        '<div class="ro" data-bedi="'+k+'"></div>' +
+      "</div></div>";
+  }
+  function pintarAx(){ var h = m$("#mAxilas"); if(h) h.innerHTML = axHTML("D") + axHTML("I"); bediTxt(); }
+  function bediTxt(){
+    ["D","I"].forEach(function(k){
+      var el = m$('[data-bedi="'+k+'"]'); if(!el) return;
+      var g = AX[k], b = bedi(g);
+      el.innerHTML = "Clasificación de Bedi: <b>tipo " + b + "</b> · " + (axSosp(g) ? '<span style="color:var(--danger);font-weight:600">sospechoso</span>' : b === 3 ? "indeterminado" : "benigno") + " (no se imprime)";
+    });
+  }
+  function onAx(e){
+    var t = e.target, k = t.dataset && t.dataset.ax, f = t.dataset && t.dataset.f; if(!k || !f) return;
+    if(t.type === "radio" && !t.checked) return;
+    AX[k][f] = t.value;
+    if(f === "gros" && +t.value > 3 && AX[k].cort === "fina"){ AX[k].cort = "unif"; var r = m$('input[name="max'+k+'_cort"][value="unif"]'); if(r) r.checked = true; }
+    if(f === "est"){ var box = t.closest("#mAxilas > div"); if(box) box.querySelector(".ax-det").classList.toggle("hide", t.value !== "desc"); }
+    bediTxt(); recalcAll();
+  }
+
+  /* ---------- conclusiones y sugerencias ---------- */
+  function finalSug(){
+    var mx = L.length ? 2 : 1;
+    L.forEach(function(l){ var c = catIdx(catDe(l)); if(c > mx) mx = c; });
+    return CAT[mx];
+  }
+  function finalCat(){ var v = m$("#mFinal").value; return v === "auto" ? finalSug() : v; }
+  function conclTxt(){
+    var out = [];
+    ["D","I"].forEach(function(k){
+      var ls = L.filter(function(l){ return l.m === k; }), nm = k === "D" ? "Mama derecha" : "Mama izquierda";
+      var otros = (m$(k === "D" ? "#mOtrosD" : "#mOtrosI").value || "").trim();
+      if(!ls.length){ out.push(nm + (otros ? ": otros hallazgos como descritos." : " sin lesiones focales.")); return; }
+      out.push(nm + ": " + ls.map(function(l){ return nombreConcl(l) + " (lesión " + l.n + ")"; }).join("; ") + "." + (otros ? " Otros hallazgos como descritos." : ""));
+    });
+    ["D","I"].forEach(function(k){ if(axSosp(AX[k])) out.push("Ganglio axilar " + (k === "D" ? "derecho" : "izquierdo") + " de aspecto sospechoso."); });
+    var f = finalCat();
+    out.push("BI-RADS " + f + ": " + CATN[f] + ".");
+    return out.join("\n");
+  }
+  function sugerTxt(){
+    var f = finalCat(), t;
+    if(f === "0") t = "Se sugiere complementar con mamografía";
+    else if(f === "1" || f === "2") t = "Se sugiere control según el tamizaje habitual para su edad";
+    else if(f === "3") t = "Se sugiere control ecográfico en 6 meses";
+    else if(f === "6") t = "Se sugiere manejo por el especialista tratante";
+    else t = "Se sugiere biopsia con aguja gruesa guiada por ecografía";
+    var ax = ["D","I"].filter(function(k){ return axSosp(AX[k]); });
+    if(ax.length && catIdx(f) < catIdx("4A")) t += ". Se sugiere biopsia del ganglio axilar " + (ax.length === 2 ? "bilateral" : ax[0] === "D" ? "derecho" : "izquierdo");
+    return t + ".";
+  }
+  function autoFill(sel, txt, rev){
+    var ta = m$(sel);
+    if(ta.dataset.auto !== "off"){ ta.value = txt; ta.dataset.auto = ""; }
+    m$(rev).classList.toggle("hide", ta.dataset.auto !== "off");
+  }
+  function pintarFinal(){
+    var s = m$("#mFinal"), v = s.value || "auto", f = finalSug(), h = '<option value="auto">Automática: BI-RADS ' + f + " (" + CATN[f] + ")</option>";
+    CAT.forEach(function(c){ h += '<option value="'+c+'">BI-RADS '+c+" · "+CATN[c]+"</option>"; });
+    s.innerHTML = h; s.value = v;
+  }
+  function alertas(){
+    var a = [];
+    ["D","I"].forEach(function(k){ if(axSosp(AX[k])) a.push("Ganglio axilar " + (k === "D" ? "derecho" : "izquierdo") + " sospechoso (Bedi tipo " + bedi(AX[k]) + "): considera BI-RADS 4 y biopsia guiada."); });
+    var f = finalCat(), mx = finalSug();
+    if(m$("#mFinal").value !== "auto" && catIdx(f) < catIdx(mx)) a.push("La categoría final (BI-RADS " + f + ") es menor que la de la lesión más sospechosa (BI-RADS " + mx + ").");
+    L.forEach(function(l){ if(l.cat !== "auto" && l.cat !== catSug(l)) a.push((l.m === "D" ? "Mama derecha" : "Mama izquierda") + ", lesión " + l.n + ": elegiste BI-RADS " + l.cat + "; según lo descrito se sugiere " + catSug(l) + "."); });
+    m$("#mAlerts").innerHTML = a.length ? '<div class="alert"><b>Revisa</b><ul>' + a.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : "";
+  }
+
+  /* ---------- hoja ---------- */
+  function para(cls, t){ return '<p class="' + cls + '">' + esc(t) + "</p>"; }
+  function html(){
+    numerar();
+    var h = [];
+    var ind = m$("#mIndicacion").value.trim();
+    if(ind) h.push('<p class="rb-ind"><b>Indicación:</b> ' + esc(ind.replace(/([^.])$/, "$1.")) + "</p>");
+    h.push('<p class="rb-h">TEJIDO MAMARIO</p>');
+    var comp = (m$('input[name="mComp"]:checked') || {}).value || "homogéneo fibroglandular";
+    var piel = (m$('input[name="mPiel"]:checked') || {}).value === "a" ? (m$("#mPielTxt").value.trim() || "") : "";
+    h.push(para("rb-t", "Tejido de fondo " + comp + ". " + (piel ? piel.replace(/([^.])$/, "$1.") : "Piel y complejo areola-pezón sin alteraciones.")));
+    ["D","I"].forEach(function(k){
+      h.push('<p class="rb-h">' + (k === "D" ? "MAMA DERECHA" : "MAMA IZQUIERDA") + "</p>");
+      var ls = L.filter(function(l){ return l.m === k; });
+      if(!ls.length) h.push(para("rb-t", "Sin lesiones focales sólidas ni quísticas."));
+      ls.forEach(function(l){ h.push(para("rb-t rb-ov", "Lesión " + l.n + ": " + lugar(l) + ". " + desc(l))); });
+      (m$(k === "D" ? "#mOtrosD" : "#mOtrosI").value || "").split("\n").forEach(function(x){ x = x.trim(); if(x) h.push(para("rb-t", x.replace(/([^.])$/, "$1."))); });
+    });
+    if(L.length){
+      h.push('<p class="rb-h">ESQUEMA</p>');
+      h.push('<div class="rb-svg">' + relojSVG(true) + "</div>");
+    }
+    h.push('<p class="rb-h">GANGLIOS AXILARES</p>');
+    h.push(para("rb-t rb-ov", axTexto("D")));
+    h.push(para("rb-t rb-ov", axTexto("I")));
+    var cc = m$("#mConcl").value.trim();
+    if(cc){ h.push('<p class="rb-h">CONCLUSIONES</p>'); cc.split("\n").forEach(function(x){ x = x.trim(); if(x) h.push(para("rb-t", x)); }); }
+    var sg = m$("#mSuger").value.trim();
+    if(sg){ h.push('<p class="rb-h">SUGERENCIAS</p>'); sg.split("\n").forEach(function(x){ x = x.trim(); if(x) h.push(para("rb-t", x.replace(/([^.])$/, "$1."))); }); }
+    return h.join("");
+  }
+
+  function refresh(){
+    if(!m$("#mamaCard")) return;
+    numerar();
+    pintarFinal();
+    autoFill("#mConcl", conclTxt(), "#mConclRevert");
+    autoFill("#mSuger", sugerTxt(), "#mSugerRevert");
+    alertas();
+  }
+  function clear(){
+    L = []; AX = { D:axDef(), I:axDef() };
+    ["#mIndicacion","#mPielTxt","#mOtrosD","#mOtrosI","#mConcl","#mSuger"].forEach(function(s){ m$(s).value = ""; });
+    m$("#mConcl").dataset.auto = ""; m$("#mSuger").dataset.auto = "";
+    m$$('#mamaCard input[name="mComp"], #mamaCard input[name="mPiel"]').forEach(function(x){ x.checked = x.defaultChecked; });
+    m$("#mPielTxt").classList.add("hide");
+    m$("#mFinal").value = "auto";
+    pintarLista(); pintarAx();
+  }
+  function wire(){
+    m$("#mLesList").addEventListener("input", onLes);
+    m$("#mLesList").addEventListener("change", onLes);
+    m$("#mLesList").addEventListener("click", function(e){
+      var b = e.target.closest("[data-rm]"); if(!b) return;
+      var id = +b.dataset.rm; L = L.filter(function(l){ return l.id !== id; }); pintarLista(); recalcAll();
+    });
+    m$("#mAddLes").addEventListener("click", function(){
+      var l = nuevo(); var prev = L[L.length - 1]; if(prev) l.m = prev.m;
+      L.push(l); pintarLista(); recalcAll();
+      var box = m$('.les[data-id="'+l.id+'"]'); if(box) box.scrollIntoView({ behavior:"smooth", block:"center" });
+    });
+    m$("#mAxilas").addEventListener("change", onAx);
+    m$("#mAxilas").addEventListener("input", function(e){ if(e.target.type !== "radio") onAx(e); });
+    m$$('input[name="mPiel"]').forEach(function(r){ r.addEventListener("change", function(){ m$("#mPielTxt").classList.toggle("hide", r.value !== "a" || !r.checked); recalcAll(); }); });
+    m$$('input[name="mComp"]').forEach(function(r){ r.addEventListener("change", recalcAll); });
+    ["#mIndicacion","#mPielTxt","#mOtrosD","#mOtrosI"].forEach(function(s){ m$(s).addEventListener("input", recalcAll); });
+    m$("#mIndClr").addEventListener("click", function(){ m$("#mIndicacion").value = ""; recalcAll(); });
+    m$("#mFinal").addEventListener("change", recalcAll);
+    m$("#mConcl").addEventListener("input", function(){ m$("#mConcl").dataset.auto = "off"; m$("#mConclRevert").classList.remove("hide"); renderSheet(); });
+    m$("#mSuger").addEventListener("input", function(){ m$("#mSuger").dataset.auto = "off"; m$("#mSugerRevert").classList.remove("hide"); renderSheet(); });
+    m$("#mConclRevert").addEventListener("click", function(){ m$("#mConcl").dataset.auto = ""; recalcAll(); });
+    m$("#mSugerRevert").addEventListener("click", function(){ m$("#mSuger").dataset.auto = ""; recalcAll(); });
+    m$("#mSugerClr").addEventListener("click", function(){ m$("#mSuger").value = ""; m$("#mSuger").dataset.auto = "off"; m$("#mSugerRevert").classList.remove("hide"); renderSheet(); });
+    pintarLista(); pintarAx(); pintarFinal();
+  }
+  return { active:active, refresh:refresh, html:html, clear:clear, wire:wire };
+})();
+
 var OBS = (function(){
   var o$ = function(s){ return document.querySelector(s); };
   function o$$(s, root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
@@ -8786,6 +9312,7 @@ FERT.wire();
 OBS.wire();
 OBSS.wire();
 ENDO.wire();
+MAMA.wire();
 fontsReady.then(function(){ renderSheet(); });
 if(centerSummary() === "Sin configurar"){
   $("#centerToggle").setAttribute("aria-expanded","true");
@@ -8941,6 +9468,8 @@ $("#btnClear").addEventListener("click", function(){
   $("#obssCard").classList.add("hide");
   OBSS.clear();
   ENDO.clear();
+  $("#mamaCard").classList.add("hide");
+  MAMA.clear();
   $("#btnGo").disabled = true;
   now(); recalcAll();
   $("#pName").focus();
@@ -8991,8 +9520,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 
 /* ============================ publicación v1.0 ============================ */
 var APP = {
-  version:"2.4", fecha:"10-dic-2026",
+  version:"2.5", fecha:"10-dic-2026",
   novedades:[
+    "2.5: nuevo informe de ecografía de mamas: indicación con botones, tejido de fondo, lesiones por mama con el léxico BI-RADS y categoría sugerida, esquema de reloj que se dibuja con lo escrito y se puede arrastrar (sale en el informe y el PDF), ganglios axilares con la clasificación de Bedi, conclusiones y sugerencias automáticas.",
     "2.4: obstétrica transvaginal con fórmula de la LCN a elegir (Hadlock 1992 de inicio, Robinson 1975 o Intergrowth-21st 2014) y del saco (Hellman 1969 o Daya 1991). Sin embrión, la edad por diámetro medio del saco se imprime. Opción para mostrar la fórmula en el informe. El encabezado dice \"1 día\" (antes \"1 días\").",
     "2.3: Diseño y aspecto con espacios del informe (antes de cada título, entre título y texto, entre párrafos, notas pequeñas y antes de la firma) y grosor de las líneas, con muestra y número de hojas.",
     "2.2: Diseño y aspecto muestra el encabezado (logo y nombre del centro) mientras se ajusta, como la muestra de la firma.",
