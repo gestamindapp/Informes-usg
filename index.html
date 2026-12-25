@@ -255,16 +255,19 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 
 /* ---------- informe ginecológico (módulo 2) ---------- */
 #ginCard .g-field{margin-bottom:14px}
-#dgCard .dg-barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
-#dgCard .dg-inc{display:flex;align-items:center;gap:8px;min-height:44px;margin-right:auto}
-#dgCard .dg-inc input{width:20px;height:20px}
+#dgCard .dg-barra,#dmCard .dg-barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+#dgCard .dg-inc,#dmCard .dg-inc{display:flex;align-items:center;gap:8px;min-height:44px;margin-right:auto}
+#dgCard .dg-inc input,#dmCard .dg-inc input{width:20px;height:20px}
 .dg-seg{display:flex;flex-wrap:wrap;gap:4px}.dg-seg.hide{display:none}
 .dg-seg button{min-height:40px;min-width:44px;padding:0 12px;border:1px solid var(--line,#ccd6d0);border-radius:8px;background:#fff;color:#152220;font:inherit;cursor:pointer}
 .dg-seg button[aria-pressed="true"]{background:#0f5f52;color:#fff;border-color:#0f5f52}
 .dg-seg button i{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #fff;vertical-align:middle}
-#dgVistas{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-radius:10px;padding:6px;user-select:none;-webkit-user-select:none}
-#dgVistas svg{display:block;height:auto}#dgVistas .dg-x{flex:66 1 320px;min-width:0}#dgVistas .dg-z{flex:42 1 230px;min-width:0}
-#dgVistas.lapiz svg{touch-action:none;cursor:crosshair}
+#dgVistas,#dmVistas{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-radius:10px;padding:6px;user-select:none;-webkit-user-select:none}
+#dgVistas svg,#dmVistas svg{display:block;height:auto}#dgVistas .dg-x{flex:66 1 320px;min-width:0}#dgVistas .dg-z{flex:42 1 230px;min-width:0}
+#dmVistas{justify-content:center}#dmVistas .dg-x{flex:1 1 100%;min-width:0;max-width:820px}#dmVistas .dg-z{flex:0 1 520px;min-width:0}
+#dmTabla td:last-child{white-space:nowrap}#dmBarra{display:grid;gap:8px;margin-bottom:8px}#dmBarra .dm-tx{display:flex;align-items:center;gap:6px;font-size:13px}#dmBarra .dm-tx input{width:150px;min-height:40px;font-size:16px}
+.dm-ley{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:12.5px}.dm-ley i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#dgVistas.lapiz svg,#dmVistas.lapiz svg{touch-action:none;cursor:crosshair}
 .dg-tabla{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
 .dg-tabla td:first-child{white-space:nowrap}
 .dg-tabla td{padding:5px 6px;border-bottom:1px solid var(--line,#dee6e1);vertical-align:top}
@@ -313,6 +316,8 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 .sheet .dg-sag{flex:none}
 .sheet .dg-lista{flex:1;min-width:0;font-size:.85em}
 .sheet .dg-it{display:flex;gap:2pt;align-items:baseline;margin-bottom:5pt}
+.sheet .dm-mas{display:flex;gap:12pt;font-size:.85em;margin-top:6pt}.sheet .dm-mas>div{flex:1;min-width:0}.sheet .dm-corta .dg-lista,.sheet .dm-corta .dm-mas{font-size:max(.72em,7pt)}.sheet .dm-corta .dg-it{margin-bottom:2pt}
+.sheet .dm-enz{font-weight:600;margin:5pt 0 0}.sheet .dm-ley{font-size:.8em;margin:4pt 0 0}
 .sheet .dg-pie{font-size:.75em;color:#555;margin:6pt 0 0}
 #mulWrap .mul-th{display:block;width:52px;margin:0 auto 2px}
 #mulWrap label:has(input[name=mulTipo]){border-radius:10px !important;text-align:center;padding:6px 8px !important}
@@ -873,7 +878,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <header class="topbar">
   <span class="mark appmark" id="mark"><img src="data:image/png;base64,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" alt="Informes USG"></span>
   <h1><span class="tl-long">Informes de ultrasonido</span><span class="tl-short">Informes USG</span></h1>
-  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.11</button>
+  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.12</button>
   <span class="who" id="topWho"></span>
   <span class="spacer"></span>
   <button class="btn" id="btnCfg">Configuración</button>
@@ -2669,6 +2674,19 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
         <div id="enEnz"></div>
       </div>
 
+      <div class="sub" id="dmCard">
+        <h3>Diagrama del mapeo</h3>
+        <div id="dmVacio"><p class="note">Sin hallazgos que dibujar: no se genera diagrama.</p><button type="button" class="btn quiet" id="dmForzar">Generarlo para dibujar a mano</button></div>
+        <div id="dmCuerpo" class="hide">
+          <div class="dg-barra"><label class="dg-inc"><input type="checkbox" id="dmIncluir" checked> Incluir en el informe (hoja aparte)</label><button type="button" class="btn quiet" id="dmRecolocar">Recolocar</button></div>
+          <div id="dmBarra"></div>
+          <div id="dmVistas"></div>
+          <p class="dm-ley" id="dmLey"></p>
+          <table class="dg-tabla"><tbody id="dmTabla"></tbody></table>
+          <p class="note" id="dmNota"></p>
+        </div>
+      </div>
+
       <div class="im-slot"></div>
 
       <div class="sub">
@@ -3522,6 +3540,7 @@ function renderSheet(){
   lkSpSet();
 
   if(study && isGinForm(study.id)) out.push(DIAG.html());
+  if(study && study.id === "endo-map") out.push(MAPD.html());
   out.push(IMGS.html());
   paginate(out.join(""));
   lkSpHint();
@@ -3952,6 +3971,7 @@ function pdfNode(el, ctx){
   var cl = el.classList;
   function hline(w, color){ return { canvas:[{ type:"line", x1:0, y1:0, x2:cw, y2:0, lineWidth:w, lineColor:color }] }; }
   if(cl.contains("letterhead")) return { canvas:[], margin:[0, mm2pt(page.lh), 0, 0] };
+  if(cl.contains("dm-page")) return MAPD.pdf(el);
   if(cl.contains("dg-page")) return DIAG.pdf(el, ctx);
   if(cl.contains("im-page")) return IMGS.pdf(el, ctx);
   if(cl.contains("mb")){
@@ -4553,6 +4573,8 @@ var DiagMotor = class {
       linea(fC, P, '#e39aa0', 2.4, 0.95); linea(fC, P.map((q) => [q[0], q[1] + 0.8]), '#96444e', 0.6, 0.7);
     }
     for (let k = 0; k < 9; k++) fC.push({ P: [[-vw * 1.2, L + 9 + k * 0.7], [vw * 1.2, L + 9 + k * 0.7], [vw * 1.2, L + 16], [-vw * 1.2, L + 16]], f: '#ffffff', o: 0.16, s: 'none' });
+    if (D.map) fC.length = 0;
+    const xp = Math.max(a + 59, 86, ...['D', 'I'].map((k) => { const o = (D.ov || {})[k] || {}, w = Math.max(o.no || !o.d ? 0 : o.d[0] / 2, o.q ? o.q.d[2] / 2 + 3 : 0); return a + 29 + 2 * w; }));
     const O = D.ov || {}, HS = D.hs || {}, PO = D.po || {}, nums = [], asas = [];
     [['D', -1], ['I', 1]].forEach((w) => {
       const lado = w[0], g = w[1], v = O[lado] || { d: [32, 20, 24] }, q = v.q, h0 = HS[lado], po = PO[lado];
@@ -4570,13 +4592,14 @@ var DiagMotor = class {
       if (hay('usl')) { xo = cx + rx + 4; yo = Lb + D.Lc * 0.2; }
       if (hay('torus')) { xo = rx + 5; yo = Lb * 0.86; }
       if (hay('ovario')) { xo = rx + 1.5; yo = Lb * 0.78; }
-      if (hay('pared')) xo = pared - rx - 4;
+      if (hay('pared')) xo = (D.map ? xp : pared) - rx - 4;
+      if (D.map && !hay('ovario') && (hay('recto') || hay('sigmoides'))) { peg = curva = true; xo = hay('sigmoides') && g < 0 ? 42 : rx + 6; yo = L + (hay('sigmoides') && g < 0 ? 14 : 7) - ry; }
       const mov = (this.state.off || {})['ov' + lado];
       if (mov) { xo = Math.max(rx * 0.4, xo + mov.x * g); yo = yo + mov.y; }
       const top = yo - ry;
       if (mov && xo < ancho(PA, Math.max(0, Math.min(Lb, yo))) + rx * 0.6) { peg = true; curva = true; }
       if (!v.no) asas.push({ id: 'ov' + lado, P: this.elipse(xo * g, yo, rx + 1, ry + 1) });
-      const X = (P) => P.map((k) => [k[0] * g, k[1]]), add = (P, f, st, wd, ab) => fC.push({ P: X(P), f, s: st, w: wd || 1.2, ab });
+      const X = (P) => P.map((k) => [k[0] * g, k[1]]), delante = !!D.map && (atras || junto || peg || curva), add = (P, f, st, wd, ab) => (delante ? fr : fC).push({ P: X(P), f, s: st, w: wd || 1.2, ab });
       const falta = !!D.mul && D.mul.tipo === 'Unicorne' && (D.mul.cuerno || 'no') === 'no' && g !== (D.mul.lado === 'Derecho' ? -1 : 1);
       const u0 = [a * 0.84, Lb * 0.14], alto = po ? yo - ry - po.d[1] - 3 : top;
       const fx = curva ? Math.max(a * 0.8, xo + rx + 5) : xo + rx + 5.5, fy = curva ? yo - ry * 0.5 - 2 : yo - ry * 0.45 - 1;
@@ -4633,7 +4656,7 @@ var DiagMotor = class {
           add(this.elipse(xo - rx * 0.05, yo - ry * 0.05, rx * 0.14, ry * 0.18), '#f0cf8a', '#b08d4c', 0.8);
         }
       }
-      if (peg && !v.no) {
+      if (peg && !v.no && !D.map) {
         const oculto = (P, f, o) => fr.push({ P: X(P), f, o, s: '#5d4326', w: 1.4, da: '5 4' });
         oculto(this.elipse(xo, yo, rx, ry), '#ffe9bd', 0.16);
         if (q) oculto(this.elipse(xo + (rx - q.d[2] / 2 - 2) * 0.5, yo, q.d[2] / 2, q.d[0] / 2), q.c, 0.34);
@@ -4643,10 +4666,12 @@ var DiagMotor = class {
       const hebras = (p0, p1, dx, dy) => [-1.5, -0.5, 0.5, 1.5].forEach((k) => linea(fr, X([[p0[0] + k * dx * 1.2, p0[1] + k * dy * 1.2], [p1[0] + k * dx * 0.7, p1[1] + k * dy * 0.7]]), '#6f4a58', 1.4));
       if (hay('torus')) hebras([0.5, Lb], [xo - rx + 2.5, yo], 0, 3);
       if (hay('utero')) hebras([ancho(PA, yo) - 3, yo], [xo - rx + 3, yo], 0, 3.2);
-      if (hay('usl')) { add(this.tubo([[cx * 0.7, Lb + 3], [cx + 6, Lb + D.Lc * 0.55], [cx + 13, L + 2]], 1.3, 1.8), '#e9d6cc', '#9c7a6c', 1); hebras([cx + 4, Lb + D.Lc * 0.4], [xo - rx + 3, yo + ry * 0.3], 1.2, 2.4); }
+      if (hay('usl')) { if (!D.map) add(this.tubo([[cx * 0.7, Lb + 3], [cx + 6, Lb + D.Lc * 0.55], [cx + 13, L + 2]], 1.3, 1.8), '#e9d6cc', '#9c7a6c', 1); hebras([cx + 4, Lb + D.Lc * 0.4], [xo - rx + 3, yo + ry * 0.3], 1.2, 2.4); }
       if (hay('ovario') && g > 0) hebras([-(xo - rx) - 2, yo], [xo - rx + 2, yo], 0, 3);
-      if (hay('pared')) { add(this.tubo([[pared + 3, yo - ry - 10], [pared, yo], [pared + 3, yo + ry + 10]], 2.4, 2.4), '#e3c9b8', '#8c6a4f', 1.2); hebras([xo + rx - 2, yo], [pared - 1.5, yo], 0, 3.2); nC.push([g * pared, yo + ry + 15, 'Pared pélvica']); }
-      if (hay('recto') || hay('sigmoides')) {
+      if (hay('pared') && D.map) hebras([xo + rx - 2, yo], [xp - 1.5, yo], 0, 3.2);
+      else if (hay('pared')) { add(this.tubo([[pared + 3, yo - ry - 10], [pared, yo], [pared + 3, yo + ry + 10]], 2.4, 2.4), '#e3c9b8', '#8c6a4f', 1.2); hebras([xo + rx - 2, yo], [pared - 1.5, yo], 0, 3.2); nC.push([g * pared, yo + ry + 15, 'Pared pélvica']); }
+      if (D.map && (hay('recto') || hay('sigmoides'))) hebras([xo, yo + ry - 2], [xo - 1, yo + ry + 7], 3, 0);
+      else if (hay('recto') || hay('sigmoides')) {
         const bx = xo + rx * 0.2, by = yo + ry + 9;
         add(this.tubo([[bx - 13, by + 8], [bx - 3, by], [bx + 9, by + 1], [bx + 17, by + 9]], 4.4, 4.4), '#efd5c4', '#8c6a4f', 1.2);
         add(this.suave([[bx - 13, by + 8], [bx - 3, by], [bx + 9, by + 1], [bx + 17, by + 9]], true), 'none', '#d9ab96', 3, true);
@@ -4727,8 +4752,10 @@ var DiagMotor = class {
       });
       xC.push({ P: [[-0.6, y2], [-1.6, L + 7]], f: 'none', s: '#12343b', w: 1, ab: true }, { P: [[0.6, y2], [1.4, L + 7]], f: 'none', s: '#12343b', w: 1, ab: true });
     }
+    /* v2.12: mapeo de endometriosis, vista posterior */
+    const exZ = []; if (D.map) D.map({ T3:this, fC, dS, nC, nS, fr, frS, sag, i0, c0, a, b, cx, cz, Lb, L, Lc:D.Lc, rec, ret, sg, ancho, PB, linea, exZ, xp, D });
     const V = [
-      { k: 'x', nombre: 'Vista de frente (corte coronal)', iz: 'D', de: 'I', W: 660, H: 400, M: cor, cu: fuera(a, cx), cav: cavC, fo: fC, nom: nC, ex: xC, ad: aC },
+      { k: 'x', nombre: D.map ? 'Vista posterior (útero visto desde atrás)' : 'Vista de frente (corte coronal)', iz: D.map ? 'I' : 'D', de: D.map ? 'D' : 'I', W: 660, H: D.map ? 520 : 400, M: cor, cu: fuera(a, cx), cav: cavC, fo: fC, nom: nC, ex: xC, ad: aC },
       { k: 'z', nombre: 'Vista de lado (corte sagital)', iz: 'Anterior', de: 'Posterior', W: 420, H: 400, M: sag, cu: fueraS(b, cz), cav: cavS, fo: fS, nom: nS, ex: xS, ad: aS }
     ];
     /* malformaciones müllerianas: cambian el contorno y la cavidad en la vista de frente */
@@ -4796,7 +4823,7 @@ var DiagMotor = class {
       const mp = (P) => P.map((q) => v.M(q[0], q[1])), lat = v.k === 'x';
       v.pc = mp(this.espejo(v.cu));
       v.cus = lat && MU ? MU.cu : [this.espejo(v.cu)]; v.cvs = lat && MU ? MU.cav : [v.cav];
-      v.E = les.map((l) => {
+      v.E = les.filter((l) => !(lat && D.map && l.sub)).map((l) => {
         const u = lat ? l.x : l.z, r = lat ? l.rx : l.rz, c = v.M(u, l.y), f = lat ? 0 : ang(l.y), C = Math.cos(f), S = Math.sin(f);
         const el = (g) => this.elipse(0, 0, r + g, l.ry + g).map((q) => [c[0] + q[0] * C + q[1] * S, c[1] - q[0] * S + q[1] * C]);
         let sub = null;
@@ -4806,7 +4833,7 @@ var DiagMotor = class {
         }
         return { l, u, r, c, P: el(0), H: l.halo ? el(2) : null, sub, f };
       });
-      const T = v.pc.concat(...v.cus.map(mp), ...v.fo.map((q) => q.P), lat ? [] : [[c0[0] - 26, c0[1] + 24], [i0[0] + rec + 10, i0[1] - 24], [i0[0] - 62 - ret, i0[1] + 36]], ...v.E.map((q) => q.H || q.P)), X = T.map((q) => q[0]), Y = T.map((q) => q[1]);
+      const T = v.pc.concat(...v.cus.map(mp), ...v.fo.map((q) => q.P), lat ? [] : [[c0[0] - 26, c0[1] + 24], [i0[0] + rec + 10, i0[1] - 24], [i0[0] - 62 - ret, i0[1] + 36]].concat(exZ), ...v.E.map((q) => q.H || q.P)), X = T.map((q) => q[0]), Y = T.map((q) => q[1]);
       v.B = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; v.mp = mp;
     });
     let fit = { s: V.map((v) => Math.min(3.5, (v.W - 24) / (v.B[2] - v.B[0]), (v.H - 88) / (v.B[3] - v.B[1]))), B: V.map((v) => v.B) };
@@ -4825,7 +4852,7 @@ var DiagMotor = class {
       const suelta = () => { this.ini = null; this.fijo = null; this.forceUpdate(); };
       const E = v.E.map((q) => {
         const P = q.l.t === 'P', plano = P || (v.k === 'x' ? q.l.p === 'Lateral' || q.l.p === 'Fúndico' : q.l.p !== 'Lateral');
-        return { d: ruta(q.P), c: q.l.c || '#1d5fd1', op: plano ? 1 : 0.78, dash: v.k === 'x' && q.l.p === 'Posterior' && !P ? '6 4' : 'none', toma: toma(q.l), mueve: mueve(q.l), suelta };
+        return { d: ruta(q.P), c: q.l.c || '#1d5fd1', op: plano ? 1 : 0.78, dash: v.k === 'x' && q.l.p === (D.map ? 'Anterior' : 'Posterior') && !P ? '6 4' : 'none', toma: toma(q.l), mueve: mueve(q.l), suelta };
       });
       const manos = v.k === 'x' ? asas.map((q) => ({ d: ruta(q.P), toma: toma(q), mueve: mueve(q), suelta })) : [];
       const tallos = v.E.filter((q) => (v.k === 'z' ? q.l.p !== 'Lateral' : q.l.p === 'Lateral' || q.l.p === 'Fúndico') && q.l.f === '7').map((q) => ({ P: [q.c, q.l.p === 'Fúndico' ? v.M(q.u, q.l.y + q.l.ry + 8) : v.M(q.u - Math.sign(q.u) * (q.r + 8), q.l.y)], w: n1(5 * s) }));
@@ -4836,7 +4863,7 @@ var DiagMotor = class {
       v.nom.forEach((q) => { const c = T(q); t.push({ x: n1(Math.max(18, Math.min(v.W - 18, c[0]))), y: n1(Math.max(44, Math.min(v.H - 6, c[1] + 3))), t: 9 * g, p: 400, a: 'middle', n: q[2] }); });
       const capa2 = (q) => ({ d: ruta(v.k === 'z' ? q.P : q.P, q.ab), f: q.f, s: q.s, w: q.w || 1, o: q.o === undefined ? 1 : q.o, da: q.da || 'none' });
       return {
-        gx: n1(T(v.M(0, Lb * 0.4))[0] - 8), gy: n1(T(v.M(0, Lb * 0.4))[1] - 10), gr: n1(Math.max(a, L * 0.6) * s * 1.05),
+        T, s, gx: n1(T(v.M(0, Lb * 0.4))[0] - 8), gy: n1(T(v.M(0, Lb * 0.4))[1] - 10), gr: n1(Math.max(a, L * 0.6) * s * 1.05),
         deco: (v.deco || []).map(capa2), frente: (v.frente || []).map(capa2),
         fibra: v.fi.map((P) => ({ d: ruta(v.mp(P), true), f: 'none', s: '#c9706c', w: 0.9, o: 0.55 })),
         miom: v.cus.map((P) => ({ d: ruta(v.mp(v.meter(P, 2.7))) })), lente: v.lente.map((P) => ({ d: ruta(v.mp(P)) })),
@@ -4865,7 +4892,7 @@ var DIAG = (function(){
   function cap(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; }
 
   /* lee el formulario; devuelve null si el estudio no tiene nada que dibujar */
-  function leer(){
+  function leer(soloUtero){
     var D = { les:[], ov:{}, loc:{}, hs:{}, po:{} }, F = [], otros = [], hay = false;
     var ap = num("ut_AP"), t = num("ut_T"), lb = num("ut_L"), lc = num("cx_longitud"), e = num("e_grosor");
     D.Lc = lc || 30; D.L = (lb || 48) + D.Lc; D.A = ap || 42; D.T = t || 54; D.E = e || 8;
@@ -4893,7 +4920,7 @@ var DIAG = (function(){
       D.les.push(x); F.push({ n:x.n, c:x.c, h:x.h, u:x.u, m:x.m });
     });
 
-    ["D","I"].forEach(function(k){
+    (soloUtero ? [] : ["D","I"]).forEach(function(k){
       var lado = k === "D" ? "derecho" : "izquierdo", vis = radioVal("ov_vis_" + k) || "si";
       var d = tres([num("ov_L_" + k) || 0, num("ov_AP_" + k) || 0, num("ov_T_" + k) || 0]) || [30,20,24];
       var est = radioVal("tr_est_" + k);
@@ -4961,7 +4988,7 @@ var DIAG = (function(){
       }
     }
     otros.forEach(function(x){ F.push({ c:"#d5ab70", h:x.h, u:x.u, m:x.m }); });
-    return hay ? { D:D, F:F } : null;
+    return hay || soloUtero ? { D:D, F:F } : null;
   }
 
   /* dibujo de una vista como texto SVG (igual en pantalla, hoja y PDF) */
@@ -4969,6 +4996,7 @@ var DIAG = (function(){
   function path(o){ return "<path" + A(o) + "/>"; }
   function rad(id, o, stops){ return '<radialGradient id="' + id + '"' + A(o) + '>' + stops.map(function(s){ return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s.length > 2 ? ' stop-opacity="' + s[2] + '"' : "") + "/>"; }).join("") + "</radialGradient>"; }
   function svg(v, pref, extra){
+    var agarra = v.map ? v.agarra : modo === "mover";
     var u = { gradientUnits:"userSpaceOnUse", cx:v.gx, cy:v.gy, r:v.gr }, c = { cx:"40%", cy:"32%", r:"72%" };
     var ref = function(id){ return "url(#" + pref + id + ")"; };
     var G = function(id, o, s){ return rad(pref + id, o, s); };
@@ -4992,10 +5020,10 @@ var DIAG = (function(){
     v.cavs.forEach(function(h){ s += path({ d:h.d, fill:ref("cav") }); });
     s += capa(v.plica);
     s += capa(v.extra.map(function(p){ return { d:p.d, f:p.f, s:p.s, w:p.w }; }));
-    s += '<g opacity="0.88">' + capa(v.frente) + "</g>";
-    (v.asas || []).forEach(function(h, i){ s += path({ d:h.d, fill:"#000000", "fill-opacity":0, "data-asa":i, style:modo === "mover" ? "cursor:grab;touch-action:none" : "" }); });
+    s += '<g opacity="' + (v.map ? 1 : 0.88) + '">' + capa(v.frente) + "</g>";
+    (v.asas || []).forEach(function(h, i){ s += path({ d:h.d, fill:"#000000", "fill-opacity":0, "data-asa":i, style:agarra ? "cursor:grab;touch-action:none" : "" }); });
     v.les.forEach(function(h, i){
-      s += path({ d:h.d, fill:h.c, "fill-opacity":h.op, stroke:"#22303a", "stroke-width":1.6, "stroke-dasharray":h.dash === "none" ? "" : h.dash, "data-les":i, style:modo === "mover" ? "cursor:grab;touch-action:none" : "" });
+      s += path({ d:h.d, fill:h.c, "fill-opacity":h.op, stroke:"#22303a", "stroke-width":1.6, "stroke-dasharray":h.dash === "none" ? "" : h.dash, "data-les":i, style:agarra ? "cursor:grab;touch-action:none" : "" });
       s += path({ d:h.d, fill:ref("gBri"), style:"pointer-events:none" });
     });
     var T = function(t, f, st, w, a, x){ var o = { x:t.x, y:t.y, "font-size":t.t, "font-weight":w, "text-anchor":a, "font-family":"Helvetica, Arial, sans-serif", style:"pointer-events:none" };
@@ -5144,7 +5172,436 @@ var DIAG = (function(){
     trazos = []; img = {}; claveLista = ""; lesAnt = ""; ovAnt = {}; pend = ""; datos = null; motor.state = { off:{} };
     var b = q('#dgModo button[data-v="mover"]'); if(b) b.click();
   }
-  return { update:update, html:html, pdf:pdf, wire:wire, clear:clear };
+  return { update:update, html:html, pdf:pdf, wire:wire, clear:clear, svg:svg, utero:function(){ return leer(true); } };
+})();
+
+/* ============================ diagrama del mapeo de endometriosis (v2.12) ============================
+   Mismo motor del diagrama ginecológico, con el útero visto desde atrás (la izquierda de la paciente queda a la izquierda)
+   y las estructuras del mapeo. Las lesiones salen de ENDO.mapa(); lo dibujado a mano queda solo en el dibujo. */
+var MAPD = (function(){
+  var motor = new DiagMotor(), vistas = [], datos = null, L = [], enz = "", medidas = false, forzar = false,
+      off = {}, M = [], hist = [], tool = "mover", color = "#5d2f45", sel = null, ar = null, mid = 0,
+      img = {}, listo = "", pend = "", sec = 0, reloj = 0, lesAnt = "", ovAnt = {}, donde = null, hoja = {};
+  var COL = { p:"#00897b", e:"#7b4a2e", s:"#f2b705", m:"#1d5fd1", c:"#f28c1c", a:"#9b5fb0", h:"#9db2ee", x:"#8a8f94", o:"#d5ab70" };
+  var TIPO = { p:"Nódulo profundo", s:"Endometriosis superficial", e:"Endometrioma", m:"Mioma", a:"Adenomiosis" };
+  var FUERA = ["ciego","apend","ileon","colon","pared","diaf","cicat"], LADO = ["vej","repl","pvA","cup","redD","redI","paD","paI"];
+  var TOOL = [["mover","Mover"],["lapiz","Lápiz"],["adh","Adherencia"],["sup","Implante superficial"],["nod","Nódulo"],["esp","Nódulo con espículas"],["cir","Círculo"],["lin","Línea"],["fle","Flecha"],["dis","Distancia"],["txt","Texto"]];
+  var AYU = { mover:"Arrastra cualquier marca. Toca lo que dibujaste para editarlo o borrarlo.", lapiz:"Dibuja libre con el dedo, el mouse o el Apple Pencil.", adh:"Arrastra desde un órgano hasta el otro.", sup:"Toca donde está el implante.",
+    nod:"Arrastra para darle tamaño.", esp:"Nódulo intestinal con infiltración. Arrastra para darle tamaño.", cir:"Arrastra para darle tamaño.", lin:"Arrastra de un punto a otro.", fle:"Arrastra: la punta queda donde sueltas.", dis:"Arrastra de un punto a otro y escribe el valor.", txt:"Toca donde va el texto y escríbelo." };
+  var COLS = [["#5d2f45","Vino"],["#c62828","Rojo"],["#1557b0","Azul"],["#1b7a3d","Verde"],["#111111","Negro"]];
+  function tres(a){ var d = a.map(function(x){ return parseFloat(x) || 0; }), k = d.filter(Boolean); if(!k.length) return null; var m = k.reduce(function(s,x){ return s + x; }, 0) / k.length; return d.map(function(x){ return x || Math.round(m); }); }
+  function txMed(d){ return d && d.some(Boolean) ? medTxt(d) + " mm" : "sin medidas"; }
+  function txVol(d){ var v = volP(volCC(d[0], d[1], d[2])); return v ? v.replace(/^ \(|\)$/g, "") : ""; }
+  function frase(a){ var t = a.filter(Boolean).map(function(x, i){ return i ? x.charAt(0).toLowerCase() + x.slice(1) : x; }).join(", "); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function vol(d){ return d ? d[0]*d[1]*d[2] : 0; }
+  function otro(k){ return k === "D" ? "I" : "D"; }
+
+  /* ---------------- datos del formulario ---------------- */
+  function leer(){
+    var E = ENDO.mapa(), U = DIAG.utero(), nods = [], ovs = [], ute = [], resto = [];
+    var D = Object.assign({}, U.D, { ov:{}, loc:{}, adh:{}, hs:{}, po:{}, map:estructuras });
+    medidas = U.D.medidas; enz = E.enz;
+    E.nods.forEach(function(x){
+      var fuera = FUERA.indexOf(x.k) >= 0, inf = x.t === "B" && /Muscular|Submucosa/.test(x.cap);
+      nods.push({ id:x.k + "#" + x.i, k:x.k, i:x.i, t:"p", h:x.nombre, d:tres(x.d) || [10,8,10], reb:parseFloat(x.reb) || 0, vl:x.vl, inf:inf, v:vol(tres(x.d)), fuera:fuera,
+        u:frase([x.cap === "Serosa" ? "Compromete la serosa" : x.cap === "Muscular propia" ? "Infiltra la muscular propia" : x.cap ? "Infiltra hasta la submucosa/mucosa" : "", x.reb && x.t === "B" ? "a " + fmtMed(x.reb) + " cm del reborde anal" : "", x.vl,
+          fuera ? "Fuera del dibujo" : LADO.indexOf(x.k) >= 0 ? "Vista de lado" : ""]), m:txMed(x.d), vv:txVol(x.d) });
+    });
+    /* recto y sigmoides: posición (0 a 1) según la distancia al reborde anal; los nódulos de un mismo tramo no se montan */
+    ["recto","sigP","sigA"].forEach(function(k){
+      var N = nods.filter(function(x){ return x.k === k; }), pas = Math.min(.45, 1/Math.max(1, N.length - 1)), ant = -9;
+      N.forEach(function(x){ x.pos = Math.max(0, Math.min(1, x.reb ? (k === "recto" ? (x.reb - 4)/11 : (x.reb - 15)/20) : k === "recto" ? .6 : .45)); });
+      N.slice().sort(function(a,b){ return a.pos - b.pos || a.i - b.i; }).forEach(function(x, j, T){ x.pos = Math.min(1 - pas*(T.length - 1 - j), Math.max(x.pos, ant + pas)); ant = x.pos; });
+    });
+    /* el motor dibuja de frente; al verla desde atrás se intercambian los lados */
+    ["D","I"].forEach(function(s){
+      var o = E.ov[s], z = otro(s), lado = s === "D" ? "derecho" : "izquierdo", v = { d:tres(o.d) || [30,20,24] };
+      D.ov[z] = v;
+      if(E.tr[s] && E.tr[s] !== "Normal"){ D.hs[z] = { d:[40,15], c:COL.h }; ovs.push({ t:"h", h:E.tr[s], u:"Trompa " + (s === "D" ? "derecha" : "izquierda"), m:"sin medidas", v:0, marca:D.hs[z] }); }
+      if(o.vis !== "si"){ v.no = true; if(o.vis === "oof") resto.push({ t:"o", h:"Ovario " + lado, u:"Ausente (ooforectomía)" }); return; }
+      var loc = o.loc, txt = "";
+      if(loc === "otra"){ loc = /fondo (del )?[uú]ter|fondo uterino/i.test(o.otra) ? "fondo" : /douglas|detr[aá]s|retro|saco posterior/i.test(o.otra) ? "retro" : "fosa"; txt = o.otra; }
+      D.loc[z] = loc;
+      D.adh[z] = o.fijo ? o.adh : [];
+      if(E.kiss && D.adh[z].indexOf("ovario") < 0) D.adh[z] = D.adh[z].concat("ovario");
+      if(loc !== "fosa" || txt || o.fijo || E.kiss){
+        var u = txt || { fosa:"En fosa ovárica", retro:"Retrouterino", lateral:"Lateral al útero", alto:"En posición alta", adosado:"Adosado al útero", fondo:"En fondo uterino" }[loc];
+        resto.push({ t:"o", h:"Ovario " + lado, u:frase([loc === "fosa" && !txt && ((o.fijo && o.adhTxt) || E.kiss) ? "" : u, o.fijo ? "no móvil" : "", o.fijo && o.adhTxt ? "adherido " + o.adhTxt : "", E.kiss ? "kissing ovárico" : ""]), m:o.d.some(Boolean) ? txMed(o.d) : "" });
+      }
+      var Q = o.endo.map(function(d){ return { t:"e", h:"Endometrioma", c:COL.e, tipo:"endometrioma", d0:d }; }).concat(o.otros.map(function(x){
+        var es = /Endometrioma/.test(x.imp) ? "endometrioma" : /Teratoma/.test(x.imp) ? "teratoma" : /simple|seroso/i.test(x.imp) || (!x.imp && x.tipo === "unilocular") ? "simple" : "otro";
+        return { t:es === "endometrioma" ? "e" : "q", imp:x.imp, h:x.imp && x.imp !== "No clasificable" && x.imp !== "Otro" ? x.imp : "Lesión " + x.tipo, c:es === "endometrioma" ? COL.e : es === "teratoma" ? "#c2447f" : es === "simple" ? "#7fcbe6" : "#b9a04c", tipo:es, d0:x.d };
+      }));
+      Q = Q.filter(function(x){
+        var d = tres(x.d0);
+        if(x.imp === "Hidrosálpinx") D.hs[z] = x.marca = { d:d ? [Math.max.apply(0,d), Math.min.apply(0,d)] : [40,15], c:COL.h };
+        else if(x.imp === "Paraovárico") D.po[z] = x.marca = { d:d || [20,20,20], c:"#9fdcbc" };
+        else return true;
+        ovs.push({ h:x.h, c:x.marca.c, u:"Lado " + lado, m:txMed(x.d0), vv:txVol(x.d0), v:vol(d), marca:x.marca }); return false;
+      });
+      Q.forEach(function(x){ x.d = tres(x.d0) || [20,20,20]; x.v = vol(tres(x.d0)); x.m = txMed(x.d0); x.vv = txVol(x.d0); x.u = "Ovario " + lado; });
+      Q.sort(function(a,b){ return b.v - a.v; });
+      Q.forEach(function(x, i){ if(i) x.u += " (no dibujado)"; else { v.q = { d:x.d, c:x.c, tipo:x.tipo }; x.marca = v.q; } ovs.push(x); });
+    });
+    /* útero: miomas, pólipos y lo demás, con los mismos datos del ginecológico */
+    var nl = 0;
+    U.F.forEach(function(f){
+      var r = { h:f.h, u:f.u, m:f.m, c:f.c, t:"" };
+      if(f.n){
+        var les = D.les[nl] = Object.assign({}, D.les[nl]); nl++;
+        les.l = les.l === "Derecho" ? "Izquierdo" : les.l === "Izquierdo" ? "Derecho" : les.l;
+        r.t = les.t === "P" ? "c" : "m"; r.c = les.c = COL[r.t]; r.marca = les; r.v = les.v;
+        if(les.t === "P" || ["0","1","2","2-5"].indexOf(les.f) >= 0) r.u += " (vista de lado)";
+        ute.push(r);
+      } else {
+        if(f.h === "Adenomiosis") r.t = "a";
+        if(f.h === "Istmocele" || f.h === "DIU") r.u += " (vista de lado)";
+        if(r.t === "a" && D.ad.loc.length && D.ad.loc.every(function(x){ return x === "Anterior"; })) r.u += " (vista de lado)";
+        resto.push(r);
+      }
+    });
+    E.sup.forEach(function(x){ resto.unshift({ id:"sup-" + x.k, k:x.k, t:"s", h:"Endometriosis superficial", u:x.u + (x.k === "ant" ? " (vista de lado)" : x.k === "otra" ? " (fuera del dibujo)" : ""), m:x.m || "" }); });
+    if(E.dg) resto.push({ t:"d", c:"#6f4a58", h:"Douglas obliterado", u:E.dg === "completo" ? "Completo" : "Parcial" + (E.dgL ? ", lado " + (E.dgL === "D" ? "derecho" : "izquierdo") : ""), m:"" });
+    E.fuera.forEach(function(x){ resto.push({ t:"x", h:x.h, u:x.u + (x.u ? ". " : "") + "Fuera del dibujo", m:"" }); });
+    nods.sort(function(a,b){ return b.v - a.v; }); ovs.sort(function(a,b){ return b.v - a.v; });
+    var n = 0;
+    nods.concat(ovs, ute).forEach(function(x){ if(x.t !== "o"){ x.n = ++n; if(x.marca) x.marca.n = n; } });
+    L = nods.concat(ovs, ute, resto);
+    L.forEach(function(x){ x.c = x.c || COL[x.t]; });
+    D.dg = E.dg; D.dgL = E.dgL; D.sup = E.sup.map(function(x){ return x.k; });
+    if(!L.length && !forzar && !M.length) return null;
+    return D;
+  }
+
+  /* ---------------- estructuras del mapeo ---------------- */
+  function estructuras(o){
+    var T3 = o.T3, fC = o.fC, dS = o.dS, nC = o.nC, nS = o.nS, fr = o.fr, frS = o.frS, sag = o.sag, i0 = o.i0, c0 = o.c0, a = o.a, b = o.b, cx = o.cx, cz = o.cz, Lb = o.Lb, L0 = o.L, Lc = o.Lc,
+        rec = o.rec, ret = o.ret, sg = o.sg, PB = o.PB, xp = o.xp, D = o.D, pre = [], del = [], PX = {}, PZ = {};
+    var X = function(P, g){ return P.map(function(q){ return [q[0]*g, q[1]]; }); }, S0 = function(P){ return T3.suave(P, true); };
+    var at = function(P, f, st, w, op){ pre.push({ P:P, f:f, s:st, w:w, o:op }); };
+    var de = function(P, f, st, w, op, ab){ del.push({ P:P, f:f, s:st, w:w, o:op === undefined ? 1 : op, ab:ab }); };
+    var curva = function(P, t){ var n = P.length - 1, k = Math.min(n - 1, Math.floor(Math.max(0, Math.min(.999, t)) * n)), r = Math.max(0, Math.min(1, t)) * n - k; return [P[k][0] + (P[k+1][0] - P[k][0]) * r, P[k][1] + (P[k+1][1] - P[k][1]) * r]; };
+    /* detrás: pared pélvica, parametrios y uréteres */
+    [["I",-1],["D",1]].forEach(function(p){
+      var l = p[0], g = p[1], f = function(P, c, st, w, o2){ at(X(P, g), c, st, w, o2); };
+      f(T3.tubo([[xp+4,-8],[xp,Lb*.5],[xp-1,Lb+8],[xp-8,L0+16]], 2.6, 2.6), "#ecd9cc", "#a98a74", 1);
+      f(T3.suave([[cx*.8,Lb-8],[cx+20,Lb-5],[xp-7,Lb-1],[xp-9,L0+3],[cx+28,L0+4],[cx*.8,L0-2]]), "#f7e4d8", "#d9b9a4", .8, .9);
+      f(T3.tubo([[xp-3,-8],[xp-6,Lb*.6],[xp-19,Lb+3],[cx+29,Lb+12],[cx+19,L0-7]], 1.5, 1.3), "#f6e39a", "#9a7b1e", 1);
+      PX["pel"+l] = [g*(xp-2),Lb*.8,0]; PX["ure"+l] = [g*(xp-20),Lb+3.5,1.1*g];
+      PX["pl"+l] = [g*(cx+31),Lb-1,0]; PX["pp"+l] = [g*(cx+33),L0-3,0]; PX["lus"+l] = [g*(cx+7),Lb+9,-.8*g];
+      PX["sup-lat"+l] = [g*(xp-13),Lb*.62,0];
+    });
+    fC.unshift.apply(fC, pre);
+    fC.push({ P:[[-xp-4,-14],[xp+4,L0+47],[-xp-4,L0+47]], f:"none", s:"none", w:0 });
+    /* delante: fondo de saco, vagina, uterosacros, torus y rectosigmoides */
+    var arco = [[0,Lb],[11,Lb+1],[22,Lb+13],[29,L0+4],[32,L0+24]];
+    de(S0(X(arco,-1).reverse()).concat(S0(arco), S0([[31,L0+25],[24,L0+31],[14,L0+33],[-14,L0+33],[-31,L0+25]])), "#f3cbc3", "none", 0);
+    de(T3.suave([[-cx*.95,Lb+3],[0,Lb+1],[cx*.95,Lb+3],[cx+1,L0-4],[cx+4,L0+10],[cx-1,L0+24],[-cx+1,L0+24],[-cx-4,L0+10],[-cx-1,L0-4]]), "#efb0aa", "#a9666a", 1);
+    de(S0([[-cx,L0-3],[-6,L0+1.5],[6,L0+1.5],[cx,L0-3]]), "none", "#a9666a", 1.1, 1, true);
+    [4,8].forEach(function(d){ de(S0([[-cx*.8,L0+d],[0,L0+d+2.5],[cx*.8,L0+d]]), "none", "#d58a87", .8, .8, true); });
+    [-1,1].forEach(function(g){ de(X(T3.tubo(arco, 2.9, 1.9), g), "#e6bfae", "#8f5d4c", 1.1); de(X(S0(arco.map(function(q){ return [q[0]+.6,q[1]-.6]; })), g), "none", "#f6ddd2", 1.1, .9, true); });
+    de(T3.suave([[-13,Lb-1],[0,Lb-4],[13,Lb-1],[11,Lb+3.4],[0,Lb+3],[-11,Lb+3.4]]), "#e6bfae", "#8f5d4c", 1);
+    var RS = [[-xp+4,L0+36],[-56,L0+35],[-32,L0+26],[-9,L0+22],[5,L0+29],[7,L0+46]], rw = 10.5;
+    de(T3.tubo(RS, rw, rw), "#efd5c4", "#8c6a4f", 1.4);
+    [-.45,.1,.6].forEach(function(k){ de(S0(RS.map(function(q, n){ return [q[0] + (n > 3 ? k*rw : 0), q[1] + (n > 3 ? 0 : k*rw)]; })), "none", "#cfa68f", .9, .75, true); });
+    [[-62,35],[-46,31],[-27,25]].forEach(function(p){ var x = p[0], y = L0 + p[1]; de(S0([[x-1,y-rw*.8],[x+2.5,y],[x+4,y+rw*.8]]), "none", "#a97f68", 1, .7, true); });
+    for(var i = nC.length - 1; i >= 0; i--) if(["Vagina","Cérvix","Útero"].indexOf(nC[i][2]) >= 0) nC.splice(i, 1);
+    nC.push([0,Lb*.76,"Útero"],[-(xp-26),L0+37,"Sigmoides"],[8,L0+42,"Recto"],[xp-30,L0+3,"Parametrio"],[xp-15,Lb*.72,"Uréter"],[44,L0+20,"Uterosacro"]);
+    Object.assign(PX, { torus:[0,Lb,0], forn:[0,L0-6,0], pvP:[-6,L0+5,0], tab:[9,L0+10,0], "sup-post":[0,Lb+13,0] });
+    if(D.dg) [-11,-5,1,7,12].forEach(function(x){
+      if(D.dg === "parcial" && ((D.dgL === "D" && x < 0) || (D.dgL === "I" && x > 0) || (!D.dgL && Math.abs(x) > 6))) return;
+      o.linea(del, [[x*.8,Lb+3],[x*1.05,Lb+20],[x*.95,L0+15]], "#6f4a58", 1.6);
+    });
+    fr.unshift.apply(fr, del);
+
+    /* vista de lado: sigmoides, ligamento redondo y posiciones */
+    var I = function(x, y){ return [i0[0]+x, i0[1]+y]; }, K = function(x, y){ return [c0[0]+x, c0[1]+y]; };
+    var S = [I(rec-26,-52),I(rec-10,-56),I(rec+4,-47),I(rec+7,-31)], J = [I(rec+6.4,-34),I(rec+7,-28)];
+    dS.unshift({ P:T3.tubo(S,7.4,8), f:"#efd5c4", s:"#8c6a4f", w:1.2 }, { P:T3.tubo(S,3.3,3.6), f:"#d9ab96", s:"#8c6a4f", w:.6 });
+    dS.push({ P:T3.tubo(J,7.2,7.6), f:"#efd5c4", s:"none", w:0 }, { P:T3.tubo(J,3.4,3.4), f:"#d9ab96", s:"none", w:0 });
+    o.exZ.push(I(rec-34,-62), I(rec+16,-40)); nS.push([I(rec-14,0)[0], I(0,-66)[1], "Sigmoides"]);
+    for(i = nS.length - 1; i >= 0; i--){
+      if(nS[i][2] === "Recto") nS[i] = [I(rec+5,0)[0], I(0,-22)[1], "Recto"];
+      else if(nS[i][2] === "Cérvix") nS.splice(i, 1);
+      else if(nS[i][2] === "Útero") nS[i] = sag(sg*b*.8,-3).concat("Útero");
+    }
+    var p0 = sag(0,Lb), p1 = sag(0,L0), dir = Math.atan2(p1[0]-p0[0], p1[1]-p0[1]), z = function(k, p, r){ PZ[k] = [p[0], p[1], r || 0]; };
+    var yr = Lb*.2, pr = sag(-o.ancho(PB,yr)+2, yr), fin = sg < 0 ? [pr[0]-42,pr[1]+22] : [pr[0]-15,pr[1]+34], lr = function(t){ return [pr[0]+(fin[0]-pr[0])*t, pr[1]+(fin[1]-pr[1])*t+Math.sin(t*3.14)*5*sg]; };
+    o.exZ.push([fin[0]-9,fin[1]]);
+    dS.push({ P:T3.tubo([0,.33,.66,1].map(lr),1.7,1.2), f:"#f1cdbf", s:"#9c6f5e", w:1 }); nS.push(sg < 0 ? [fin[0]+6,fin[1]-9,"Lig. redondo"] : [fin[0]+3,fin[1]+5,"Lig. redondo"]);
+    z("redD",lr(.3),.4); z("redI",lr(.68),.4); z("paD",sag(-cz-6,Lb+8),dir); z("paI",sag(-cz-6,Lb+19),dir);
+    z("torus",sag(cz+2,Lb+1),dir); z("repl",sag(-cz-4,Lb-9),dir); z("forn",sag(cz+2,L0-5),dir); z("cup",sag(-cz-2,L0-5),dir);
+    z("vej",I(-17-ret,28),.6); z("vejCúpula",I(-36-ret,20),1.57); z("vejBase",I(-17-ret,28),.6); z("vejTrígono",I(-20-ret,42),-.6);
+    z("pvA",K(-12,13),-.35); z("pvP",K(4,14),-.35); z("tab",K(15,6),-.4);
+    z("sup-post",sag(o.ancho(PB,Lb*.72)+1.5,Lb*.72)); z("sup-ant",sag(-o.ancho(PB,Lb*.72)-1.5,Lb*.72));
+    if(D.dg){ var q0 = sag(cz-1,Lb+2), q1 = I(rec-8,4); (D.dg === "parcial" ? [-1,3] : [-9,-5,-1,3,7]).forEach(function(d){ o.linea(frS, [[q0[0],q0[1]+d],[(q0[0]+q1[0])/2,(q0[1]+q1[1])/2+d*.6],[q1[0],q1[1]+d]], "#6f4a58", 1.6); }); }
+    /* recto y sigmoides: más cerca o más lejos del ano según la distancia al reborde anal */
+    var RX = [[7,L0+39],[6,L0+31],[-1,L0+22],[-17,L0+21]], SX = [[-27,L0+24],[-34,L0+26],[-56,L0+34],[-68,L0+35]];
+    var RZ = [I(rec-19,27),I(rec-11,10),I(rec-5,-6),I(rec-1,-24)], SZ = [I(rec-1,-37),I(rec-9,-48),I(rec-22,-46)];
+    donde = function(v, l){
+      var k = l.k, i = l.i || 0, p;
+      if(k === "recto" || k === "sigP" || k === "sigA"){
+        var r = k === "recto", t = l.pos; p = curva(v === "x" ? (r ? RX : SX) : (r ? RZ : SZ), t);
+        return [p[0], p[1], v === "x" ? (r ? -.2 : 1.2) : (r ? -.45 + .3*t : 1 + .5*t)];
+      }
+      p = (v === "x" ? PX : PZ)[k === "vej" && l.vl ? "vej" + l.vl : k]; if(!p) return null;
+      if(!i) return p;
+      /* otro nódulo de la misma estructura: al lado del anterior */
+      var paso = Math.ceil(i/2) * (i % 2 ? 1 : -1) * 13, g = p[2];
+      return k === "torus" && v === "x" ? [p[0]+paso, p[1], g] : [p[0]+Math.sin(g)*paso, p[1]+Math.cos(g)*paso, g];
+    };
+  }
+
+  /* ---------------- dibujo ---------------- */
+  function masa(x, y, rx, ry, g, s){
+    var P = []; for(var i = 0; i < 48; i++){ var t = i*Math.PI/24, k = 1 + .09*Math.sin(t*5+s) + .05*Math.sin(t*8+s*2), u = rx*k*Math.cos(t), w = ry*k*Math.sin(t); P.push((x+u*Math.cos(g)+w*Math.sin(g)).toFixed(1) + " " + (y-u*Math.sin(g)+w*Math.cos(g)).toFixed(1)); }
+    return "M" + P.join("L") + "Z";
+  }
+  /* infiltración: la masa conserva la medida y las espículas sobresalen */
+  function espiculas(x, y, rx, ry, g, s){
+    var E = [], P = [], m = Math.min(rx, ry), i;
+    for(i = 0; i < 13; i++) E.push([i*Math.PI*2/13 + .16*Math.sin(i*3.1+s), .26 + .24*Math.abs(Math.sin(i*1.9+s)), .05 + .02*Math.sin(i*2.3)]);
+    for(i = 0; i < 220; i++){
+      var t = i*Math.PI/110, w = .97 + .03*Math.sin(t*4+s), h = 0;
+      E.forEach(function(e){ var u = Math.abs(t - e[0]); u = Math.min(u, Math.PI*2 - u); h = Math.max(h, e[1]*Math.pow(Math.max(0, 1 - u/(e[2]*3)), 1.7)); });
+      var a = (rx*w + h*(m+5))*Math.cos(t), b = (ry*w + h*(m+5))*Math.sin(t);
+      P.push((x+a*Math.cos(g)+b*Math.sin(g)).toFixed(1) + " " + (y-a*Math.sin(g)+b*Math.cos(g)).toFixed(1));
+    }
+    return "M" + P.join("L") + "Z";
+  }
+  function letras(x, y, t, fz, f, st, w, id){ return '<text ' + (id || "") + ' x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="' + fz + '" font-weight="800" fill="' + st + '" stroke="' + st + '" stroke-width="' + w + '" stroke-linejoin="round">' + esc(t) + '</text><text ' + (id || "") + ' x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="' + fz + '" font-weight="800" fill="' + f + '">' + esc(t) + "</text>"; }
+  function marcas(v){
+    var s = "", D = datos, ag = tool === "mover" ? ' style="cursor:grab;touch-action:none"' : "";
+    if(v.k === "x" && D.ad){
+      var lo = D.ad.loc, zs = [];
+      if(!lo.length || lo.indexOf("Posterior") >= 0) zs.push([0,.42,15,13]);
+      if(/F[uú]ndic/.test(lo.join())) zs.push([0,.16,15,5]);
+      if(lo.indexOf("Lateral derecha") >= 0) zs.push([.62,.36,5,12]);
+      if(lo.indexOf("Lateral izquierda") >= 0) zs.push([-.62,.36,5,12]);
+      zs.forEach(function(z){ for(var i = 0; i < 24; i++){ var t = i*2.4, q = Math.sqrt((i+.5)/24), r = v.T([z[0]*D.T/2 + q*z[2]*Math.cos(t), z[1]*(D.L-D.Lc) + q*z[3]*Math.sin(t)]); if(v.num.some(function(n){ return Math.hypot(n.x-r[0], n.y-r[1]) < 18; })) continue; s += '<circle cx="' + r[0].toFixed(1) + '" cy="' + r[1].toFixed(1) + '" r="' + [3.6,2.4,3][i%3] + '" fill="#ffffff" fill-opacity="0.85" stroke="#7b3f94" stroke-width="1.8"/>'; } });
+    }
+    L.forEach(function(l){
+      if(l.t !== "p" && l.t !== "s" || l.fuera || (l.t === "p" && v.k === "x" && LADO.indexOf(l.k) >= 0)) return;
+      var k = v.k + l.id, p = donde(v.k, l.t === "s" ? { k:"sup-" + l.k } : l); if(!p) return;
+      var o = off[k] || [0,0], c = [p[0]+o[0], p[1]+o[1]], r = v.T(c), id = 'data-id="' + k + '"' + ag;
+      if(l.t === "s"){ [[-8,0],[-4,2],[0,-1],[5,2],[9,0]].forEach(function(q){ var u = v.T(v.k === "x" ? [c[0]+q[0], c[1]+q[1]] : [c[0]+q[0]*.7, c[1]+q[0]*.55*(D.pos === "ret" ? -1 : 1)*(l.k === "ant" ? .3 : 1)+q[1]*.4]); s += "<circle " + id + ' cx="' + u[0].toFixed(1) + '" cy="' + u[1].toFixed(1) + '" r="4.2" fill="' + COL.s + '" stroke="#22303a" stroke-width="1.2"/>'; }); return; }
+      var rx = Math.max(6, (v.k === "x" ? l.d[2] : l.d[1])/2*v.s), ry = Math.max(6, l.d[0]/2*v.s);
+      s += "<path " + id + ' d="' + (l.inf ? espiculas : masa)(r[0], r[1], rx, ry, p[2], l.n) + '" fill="' + COL.p + '" fill-opacity="0.92" stroke="#0b2b28" stroke-width="1.7" stroke-linejoin="round"/>' +
+        '<g style="pointer-events:none">' + letras(r[0], r[1]+5.5, l.n + (v.k === "z" && /^(red|pa)[DI]$/.test(l.k) ? l.k.slice(-1) : ""), 16, "#ffffff", "#0b2b28", 2.6) + "</g>";
+    });
+    return s;
+  }
+  function mano(v, limpio){
+    return M.filter(function(m){ return m.v === v.k; }).map(function(m){
+      var P = m.p.map(function(q){ return v.T(q); }), f = P.map(function(q){ return q[0].toFixed(1) + " " + q[1].toFixed(1); }), A = P[0], B = P[P.length-1], id = 'data-m="' + m.id + '"', st = 'fill="none" stroke="' + m.c + '" stroke-linecap="round" stroke-linejoin="round"';
+      var dx = B[0]-A[0], dy = B[1]-A[1], l = Math.hypot(dx, dy) || 1, nx = -dy/l, ny = dx/l, s = "", lin = "M" + f[0] + "L" + f[f.length-1], cx = (A[0]+B[0])/2, cy = (A[1]+B[1])/2;
+      var toca = function(d){ return limpio ? "" : "<path " + id + ' d="' + d + '" fill="none" stroke="#000000" stroke-opacity="0" stroke-width="22"/>'; };
+      if(m.t === "lapiz"){ var d = "M" + f.join("L") + (f.length < 2 ? "l0.1 0.1" : ""); s = '<path d="' + d + '" ' + st + ' stroke-width="2.8"/>' + toca(d); }
+      if(m.t === "adh"){
+        for(var i = 0; i < 7; i++){ var o = (i-3)*3.1, w = Math.sin(i*2.3)*5; s += '<path d="M' + (A[0]+nx*o*1.25).toFixed(1) + " " + (A[1]+ny*o*1.25).toFixed(1) + "Q" + (cx+nx*(o*.55+w)).toFixed(1) + " " + (cy+ny*(o*.55+w)).toFixed(1) + " " + (B[0]+nx*o*1.25).toFixed(1) + " " + (B[1]+ny*o*1.25).toFixed(1) + '" ' + st + ' stroke-width="' + (i%2 ? 1.3 : 2) + '"/>'; }
+        s += toca(lin);
+      }
+      if(m.t === "sup") s = [[0,0],[9,5],[-9,4],[4,-8],[-5,-7]].map(function(q){ return "<circle " + id + ' cx="' + (A[0]+q[0]).toFixed(1) + '" cy="' + (A[1]+q[1]).toFixed(1) + '" r="4.2" fill="' + COL.s + '" stroke="#22303a" stroke-width="1.2"/>'; }).join("");
+      if(m.t === "nod" || m.t === "esp") s = "<path " + id + ' d="' + (m.t === "esp" ? espiculas : masa)(cx, cy, Math.max(7, Math.abs(dx)/2), Math.max(7, Math.abs(dy)/2), 0, m.id) + '" fill="' + COL.p + '" fill-opacity="0.92" stroke="#0b2b28" stroke-width="1.7" stroke-linejoin="round"/>';
+      if(m.t === "cir"){ var e = 'cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + Math.max(7, Math.abs(dx)/2).toFixed(1) + '" ry="' + Math.max(7, Math.abs(dy)/2).toFixed(1) + '"'; s = "<ellipse " + e + " " + st + ' stroke-width="2.4"/>' + (limpio ? "" : "<ellipse " + id + " " + e + ' fill="none" stroke="#000000" stroke-opacity="0" stroke-width="22"/>'); }
+      if(m.t === "lin" || m.t === "fle" || m.t === "dis"){
+        s = '<path d="' + lin + '" ' + st + ' stroke-width="2.4"' + (m.t === "dis" ? ' stroke-dasharray="6 4"' : "") + "/>";
+        if(m.t === "fle"){ var h = function(e){ return (B[0]-dx/l*11+nx*e).toFixed(1) + " " + (B[1]-dy/l*11+ny*e).toFixed(1); }; s += '<path d="M' + h(6) + "L" + f[f.length-1] + "L" + h(-6) + '" ' + st + ' stroke-width="2.4"/>'; }
+        if(m.t === "dis") [A,B].forEach(function(q){ s += '<path d="M' + (q[0]+nx*6).toFixed(1) + " " + (q[1]+ny*6).toFixed(1) + "L" + (q[0]-nx*6).toFixed(1) + " " + (q[1]-ny*6).toFixed(1) + '" ' + st + ' stroke-width="2.4"/>'; });
+        s += toca(lin);
+        if(m.t === "dis" && (m.tx || !limpio)) s += letras(cx+Math.abs(nx)*18, cy-6, m.tx || "__ mm", 15, m.c, "#ffffff", 4, id);
+      }
+      if(m.t === "txt" && (m.tx || !limpio)) s = letras(A[0], A[1]+5, m.tx || "Texto", 15, m.c, "#ffffff", 4, id);
+      if(!limpio && m.id === sel && tool === "mover" && ["lapiz","sup","txt"].indexOf(m.t) < 0) [A,B].forEach(function(q, i){ s += '<circle data-h="' + i + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="9" fill="#ffffff" stroke="#1a6fb0" stroke-width="2.5"/>'; });
+      return "<g" + (tool === "mover" ? ' style="cursor:move;touch-action:none"' : "") + ">" + s + "</g>";
+    }).join("");
+  }
+  function calcular(){
+    motor.props = { datos:datos };
+    vistas = motor.renderVals().vistas.map(function(v){
+      v.map = true; v.agarra = tool === "mover";
+      return v.k === "x" ? Object.assign(v, { miom:[], zona:[], fibra:[], lente:[], cavs:[], plica:[], adeno:[], extra:v.extra.filter(function(e){ return e.s === "#c98a83"; }) }) : v;
+    });
+  }
+  function dibujo(v, pref, limpio){ return DIAG.svg(v, pref, marcas(v) + mano(v, limpio)); }
+  function pintar(){
+    var caja = q("#dmVistas"); if(!caja || !datos) return;
+    calcular();
+    caja.innerHTML = vistas.map(function(v){ return '<svg class="dg-' + v.k + '" data-k="' + v.k + '" viewBox="' + v.vb + '" role="img" aria-label="' + esc(v.nombre) + '">' + dibujo(v, "dm" + v.k + "-") + "</svg>"; }).join("");
+    barra();
+  }
+  motor.alCambiar = function(){ pintar(); };
+  function barra(){
+    var caja = q("#dmBarra"), m = M.filter(function(x){ return x.id === sel; })[0];
+    if(document.activeElement && document.activeElement.id === "dmTx") return;
+    caja.innerHTML = '<div class="dg-seg">' + TOOL.map(function(t){ return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (tool === t[0]) + '">' + t[1] + "</button>"; }).join("") + '</div><div class="dg-seg">' +
+      COLS.map(function(c){ return '<button type="button" data-c="' + c[0] + '" aria-label="' + c[1] + '" aria-pressed="' + (color === c[0]) + '"><i style="background:' + c[0] + '"></i></button>'; }).join("") +
+      (m && (m.t === "txt" || m.t === "dis") ? '<label class="dm-tx"><span>' + (m.t === "txt" ? "Texto" : "Valor") + '</span><input type="text" id="dmTx" value="' + esc(m.tx || "") + '" placeholder="' + (m.t === "txt" ? "Escribe aquí" : "35 mm") + '"></label>' : "") +
+      (m ? '<button type="button" data-a="una">Borrar esta marca</button>' : "") + '<button type="button" data-a="des">Deshacer</button><button type="button" data-a="todo">Borrar dibujo</button></div><p class="note" style="margin:0">' + AYU[tool] + "</p>";
+    q("#dmVistas").classList.toggle("lapiz", tool !== "mover");
+  }
+  function tabla(){
+    return L.map(function(f){ return '<tr><td><i style="background:' + f.c + '"></i>' + (f.n || "") + "</td><td><b>" + esc(f.h) + "</b>" + (f.u ? "<br>" + esc(f.u) : "") + "</td><td>" + esc(f.m || "") + (f.vv ? "<br>" + esc(f.vv) : "") + "</td></tr>"; }).join("");
+  }
+  function leyenda(){
+    return Object.keys(TIPO).filter(function(t){ return L.some(function(x){ return x.t === t; }); }).map(function(t){ return '<span><i style="background:' + COL[t] + '"></i>' + TIPO[t] + "</span>"; }).join("");
+  }
+  function update(){
+    var card = q("#dmCard"); if(!card || !ENDO || !ENDO.active()) return;
+    datos = leer();
+    q("#dmVacio").classList.toggle("hide", !!datos); q("#dmCuerpo").classList.toggle("hide", !datos);
+    if(!datos){ q("#dmVistas").innerHTML = ""; return; }
+    var firma = JSON.stringify(datos.les.map(function(x){ return [x.t,x.p,x.a,x.l,x.f,x.d]; }));
+    if(firma !== lesAnt){ lesAnt = firma; Object.keys(motor.state.off).forEach(function(k){ if(k.charAt(0) === "u") delete motor.state.off[k]; }); }
+    ["D","I"].forEach(function(k){ var f = JSON.stringify([datos.loc[k], datos.adh[k], datos.ov[k] && datos.ov[k].no]); if(f !== ovAnt[k]){ ovAnt[k] = f; delete motor.state.off["ov" + k]; } });
+    var vivos = L.map(function(x){ return x.id; }); Object.keys(off).forEach(function(k){ if(vivos.indexOf(k.slice(1)) < 0) delete off[k]; });
+    q("#dmTabla").innerHTML = tabla(); q("#dmLey").innerHTML = leyenda();
+    q("#dmNota").textContent = (enz ? enz + ". " : "") + (medidas ? "A escala según las medidas del informe." : "Faltan medidas del útero: se dibuja con un tamaño de referencia.") + " Lo que dibujes a mano queda solo en el dibujo.";
+    pintar();
+  }
+
+  /* ---------------- hoja aparte y PDF ---------------- */
+  function clave(){ return JSON.stringify([datos, L, motor.state.off, off, M]); }
+  function rasterizar(){
+    var k = clave(); if(k === listo || k === pend) return;
+    pend = k; clearTimeout(reloj);
+    reloj = setTimeout(function(){
+      if(k !== pend || !datos) return;
+      if(k !== clave()){ pend = ""; renderSheet(); return; }
+      calcular();
+      Promise.all(vistas.map(function(v){
+        return new Promise(function(ok, mal){
+          var wh = v.vb.split(" ").slice(2).map(Number), im = new Image();
+          im.onload = function(){ var c = document.createElement("canvas"); c.width = wh[0]*3; c.height = wh[1]*3; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); ok({ k:v.k, src:c.toDataURL("image/png") }); };
+          im.onerror = mal;
+          im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + wh[0]*3 + '" height="' + wh[1]*3 + '" viewBox="' + v.vb + '">' + dibujo(v, "rm" + (++sec) + "-", true) + "</svg>");
+        });
+      })).then(function(R){
+        if(k !== pend) return;
+        img = {}; R.forEach(function(o){ img[o.k] = o.src; }); listo = k; pend = ""; renderSheet();
+      }, function(){ pend = ""; toast("No se pudo preparar el diagrama para imprimir"); });
+    }, img.x ? 350 : 0);
+  }
+  function incluye(){ var c = q("#dmIncluir"); return !!(c && c.checked && datos && ENDO.active()); }
+  function repintarHoja(){ if(incluye()) renderSheet(); }
+  function corto(x){ return '<div class="dg-it"><i style="background:' + x.c + '"></i><div><b>' + (x.n ? x.n + ". " : "") + esc(x.h) + "</b>" + [x.m ? x.m + (x.vv ? " (" + x.vv + ")" : "") : "", x.u].filter(Boolean).map(function(t){ return " · " + esc(t); }).join("") + "</div></div>"; }
+  function item(x){ return '<div class="dg-it"><i style="background:' + x.c + '"></i><div><b>' + (x.n ? x.n + ". " : "") + esc(x.h) + "</b>" + (x.u ? "<br>" + esc(x.u) : "") + (x.m ? "<br>" + esc(x.m) + (x.vv ? " (" + esc(x.vv) + ")" : "") : "") + "</div></div>"; }
+  function html(){
+    if(!incluye()) return "";
+    if(clave() !== listo){ rasterizar(); if(!img.x) return ""; }
+    var k = JSON.stringify([listo, L.length, enz, page, look]) + img.x.length;
+    if(hoja.k !== k || clave() !== listo) hoja = { k:k, h:componer() };
+    return hoja.h;
+  }
+  /* se prueba en una hoja invisible: lo que no cabe al lado de la vista lateral va debajo, y las vistas se achican hasta que todo entre en una hoja */
+  function componer(){
+    var alto = page.h - page.t - page.b - ($("#letterhead").checked ? page.lb + (page.lhAll ? page.lh : 0) : 0), ancho = page.w - page.l - page.r, P = 96/25.4;
+    var caja = document.createElement("div"); caja.className = "sheet"; caja.setAttribute("aria-hidden", "true");
+    caja.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;padding:0;margin:0;min-height:0;height:auto;width:" + ancho + "mm";
+    $("#sheet").parentNode.appendChild(caja);
+    var f = 1, lado, h, c = false;
+    for(; ; f -= .04){
+      if(!c && f < .6){ c = true; f = .8; }   /* muchos hallazgos: lista en letra menor y en una línea */
+      caja.innerHTML = armar(f, L.length, c);
+      var cab = caja.querySelector(".dg-sag") ? ancho*f*.54*400/420*P : 1e9, li = caja.querySelector(".dg-lista"), y0 = li.getBoundingClientRect().top; lado = 0;
+      qa(".dg-it", li).forEach(function(e, i){ if(lado === i && e.getBoundingClientRect().bottom - y0 <= cab) lado = i + 1; });
+      caja.innerHTML = h = armar(f, lado, c);
+      if(caja.getBoundingClientRect().height*1.05 + 8 <= alto*P || (c && f <= .36)) break;
+    }
+    caja.remove();
+    return h;
+  }
+  function armar(f, lado, c){
+    var item1 = c ? corto : item;
+    var im = function(c, k, w, a, t){ return '<img class="' + c + '" src="' + img[k] + '" style="width:' + (w*100).toFixed(1) + "%;aspect-ratio:" + a + '" alt="' + t + '">'; };
+    return '<div class="dg-page dm-page' + (c ? ' dm-corta' : '') + '"><p class="dg-tit">DIAGRAMA DEL MAPEO DE ENDOMETRIOSIS</p>' + im("dg-cor", "x", f, "660/520", "Vista posterior") +
+      '<div class="dg-fila">' + (img.z ? im("dg-sag", "z", f*.54, "420/400", "Vista de lado") : "") + '<div class="dg-lista">' + L.slice(0, lado).map(item1).join("") + "</div></div>" +
+      (lado < L.length ? '<div class="dm-mas"><div>' + L.slice(lado, lado + Math.ceil((L.length - lado)/2)).map(item1).join("") + "</div><div>" + L.slice(lado + Math.ceil((L.length - lado)/2)).map(item1).join("") + "</div></div>" : "") +
+      (enz ? '<p class="dm-enz">' + esc(enz) + "</p>" : "") + (leyenda() ? '<p class="dm-ley">' + leyenda() + "</p>" : "") +
+      '<p class="dg-pie">Vista posterior: la izquierda de la paciente queda a la izquierda. ' + (medidas ? "Dibujo a escala según las medidas del informe. " : "") + "La ubicación dentro de cada estructura es aproximada.</p></div>";
+  }
+  function pdf(el){
+    var corta = el.classList.contains("dm-corta"), S = look.size, w = function(e){ return e.getBoundingClientRect().width * .75; }, cor = el.querySelector(".dg-cor"), sg = el.querySelector(".dg-sag");
+    var hex = function(i){ return "#" + i.style.backgroundColor.match(/\d+/g).slice(0,3).map(function(n){ return ("0" + (+n).toString(16)).slice(-2); }).join(""); };
+    var its = function(caja){ return caja ? qa(".dg-it", caja).map(function(it){
+      var T = []; Array.prototype.forEach.call(it.querySelector("div").childNodes, function(x){ if(x.nodeName === "BR") T.push({ text:"\n" }); else T.push({ text:x.textContent, bold:x.nodeName === "B" }); });
+      return { columns:[ { width:10, canvas:[{ type:"ellipse", x:4, y:S*.55, r1:3.5, r2:3.5, color:hex(it.querySelector("i")) }] }, { width:"*", text:T } ], columnGap:4, fontSize:(corta ? Math.max(7, S*.72) : S*.85), margin:[0,0,0,corta ? 2 : 5] };
+    }) : []; };
+    var st = [ { text:el.querySelector(".dg-tit").textContent, bold:true, color:look.color, alignment:"center", margin:[0,0,0,6] }, { image:cor.src, width:w(cor), alignment:"center" } ];
+    var A = its(el.querySelector(".dg-lista")), B = its(el.querySelector(".dm-mas")), e = el.querySelector(".dm-enz"), l = el.querySelector(".dm-ley"), mitad = Math.ceil(B.length/2);
+    st.push(sg ? { columns:[ { width:w(sg), image:sg.src }, { width:"*", stack:A } ], columnGap:10, margin:[0,8,0,0] } : { stack:A, margin:[0,8,0,0] });
+    if(B.length) st.push({ columns:[ { width:"*", stack:B.slice(0, mitad) }, { width:"*", stack:B.slice(mitad) } ], columnGap:12, margin:[0,6,0,0] });
+    if(e) st.push({ text:e.textContent, bold:true, margin:[0,5,0,0] });
+    if(l) st.push({ columns:qa("span", l).map(function(s){ return { width:"auto", columns:[ { width:9, canvas:[{ type:"ellipse", x:4, y:S*.45, r1:3, r2:3, color:hex(s.querySelector("i")) }] }, { width:"auto", text:s.textContent, fontSize:S*.8 } ], columnGap:3 }; }), columnGap:12, margin:[0,4,0,0] });
+    st.push({ text:el.querySelector(".dg-pie").textContent, fontSize:S*.75, color:"#555555", margin:[0,5,0,0] });
+    return { stack:st, pageBreak:"before" };
+  }
+
+  /* ---------------- dedo, mouse y lápiz ---------------- */
+  function guarda(){ hist.push(JSON.stringify(M)); if(hist.length > 60) hist.shift(); }
+  function suelta(){ if(document.activeElement && document.activeElement.id === "dmTx") document.activeElement.blur(); }
+  function una(){ return M.filter(function(x){ return x.id === sel; })[0]; }
+  function mm(v, s, ev){ var r = s.getBoundingClientRect(), k = +v.vb.split(" ")[2]/r.width, o = v.T([0,0]); return [((ev.clientX-r.left)*k-o[0])/v.s, ((ev.clientY-r.top)*k-o[1])/v.s]; }
+  function wire(){
+    var card = q("#dmCard"), caja = q("#dmVistas"), bar = q("#dmBarra"); if(!card) return;
+    /* lo de este bloque no cambia el texto del informe */
+    ["input","change"].forEach(function(t){ card.addEventListener(t, function(ev){ ev.stopPropagation(); if(ev.target.id === "dmIncluir" && t === "change"){ renderSheet(); pintarPasos(); } if(ev.target.id === "dmTx" && t === "input"){ var m = una(); if(m){ m.tx = ev.target.value; pintar(); repintarHoja(); } } }); });
+    document.addEventListener("click", function(ev){
+      if(pend && incluye() && ev.target.closest("#btnPdf, #btnShare, #btnPrint")){ ev.preventDefault(); ev.stopImmediatePropagation(); toast("Preparando el diagrama, toque de nuevo en un momento"); }
+    }, true);
+    q("#dmForzar").addEventListener("click", function(){ forzar = true; update(); renderSheet(); });
+    q("#dmRecolocar").addEventListener("click", function(){ off = {}; motor.setState({ off:{} }); repintarHoja(); });
+    bar.addEventListener("click", function(ev){
+      var b = ev.target.closest("button"), m = una(); if(!b) return; suelta();
+      if(b.dataset.t){ tool = b.dataset.t; sel = null; }
+      else if(b.dataset.c){ color = b.dataset.c; if(m){ guarda(); m.c = color; } }
+      else if(b.dataset.a === "una"){ guarda(); M = M.filter(function(x){ return x.id !== sel; }); sel = null; }
+      else if(b.dataset.a === "des"){ if(hist.length) M = JSON.parse(hist.pop()); sel = null; }
+      else if(b.dataset.a === "todo"){ if(M.length) guarda(); M = []; sel = null; }
+      pintar(); repintarHoja();
+    });
+    caja.addEventListener("pointerdown", function(ev){
+      if(ar) return;
+      var s = ev.target.closest("svg"), g = function(n){ return ev.target.getAttribute(n); }; if(!s) return;
+      var v = vistas.filter(function(x){ return x.k === s.dataset.k; })[0]; suelta();
+      var ini = { pid:ev.pointerId, k:v.k, v:v, x:ev.clientX, y:ev.clientY, r:+v.vb.split(" ")[2]/s.getBoundingClientRect().width/v.s };
+      if(tool !== "mover"){ guarda(); var p = mm(v, s, ev), m = { id:++mid, v:v.k, t:tool, c:color, p:["lapiz","sup","txt"].indexOf(tool) >= 0 ? [p] : [p, [p[0]+.1, p[1]+.1]] }; M.push(m); sel = m.id; ar = Object.assign(ini, { m:m, nuevo:true }); }
+      else if(g("data-h") !== null){ guarda(); ar = Object.assign(ini, { m:una(), h:+g("data-h") }); }
+      else if(g("data-m") !== null){ guarda(); sel = +g("data-m"); ar = Object.assign(ini, { m:una(), p0:una().p.map(function(x){ return x.slice(); }) }); }
+      else if(g("data-id") !== null) ar = Object.assign(ini, { id:g("data-id"), o:off[g("data-id")] || [0,0] });
+      else if(g("data-les") !== null || g("data-asa") !== null){
+        ar = Object.assign(ini, { mot:g("data-les") !== null ? v.les[+g("data-les")] : v.asas[+g("data-asa")] });
+        ar.mot.toma({ preventDefault:function(){}, clientX:ev.clientX, clientY:ev.clientY, pointerId:ev.pointerId, currentTarget:{ setPointerCapture:function(){}, ownerSVGElement:s } });
+      } else { if(sel !== null){ sel = null; pintar(); } return; }
+      ev.preventDefault(); caja.setPointerCapture(ev.pointerId); pintar();
+    });
+    caja.addEventListener("pointermove", function(ev){
+      if(!ar || ev.pointerId !== ar.pid) return;
+      if(ar.mot){ ar.mot.mueve({ clientX:ev.clientX, clientY:ev.clientY }); return; }
+      var dx = (ev.clientX-ar.x)*ar.r, dy = (ev.clientY-ar.y)*ar.r, s = caja.querySelector('svg[data-k="' + ar.k + '"]');
+      if(ar.id) off[ar.id] = [ar.o[0]+dx, ar.o[1]+dy];
+      else if(ar.nuevo){ var p = mm(ar.v, s, ev); if(ar.m.t === "lapiz") ar.m.p.push(p); else ar.m.p[ar.m.p.length-1] = p; }
+      else if(ar.h !== undefined) ar.m.p[ar.h] = mm(ar.v, s, ev);
+      else ar.m.p = ar.p0.map(function(x){ return [x[0]+dx, x[1]+dy]; });
+      pintar();
+    });
+    function fin(ev){
+      if(!ar || ev.pointerId !== ar.pid) return;
+      var a = ar, m = a.nuevo && a.m; ar = null;
+      if(a.mot) a.mot.suelta();
+      if(!a.nuevo && a.m && Math.hypot(ev.clientX-a.x, ev.clientY-a.y) < 1) hist.pop();
+      if(m && m.p[1] && m.t !== "lapiz" && Math.hypot(m.p[1][0]-m.p[0][0], m.p[1][1]-m.p[0][1]) < 2){
+        if(["nod","esp","cir"].indexOf(m.t) >= 0){ var c = m.p[0]; m.p = [[c[0]-5,c[1]-5],[c[0]+5,c[1]+5]]; } else { M.pop(); hist.pop(); sel = null; m = null; }
+      }
+      if(m && (m.t === "txt" || m.t === "dis")){ tool = "mover"; pintar(); var i = q("#dmTx"); if(i) i.focus(); } else pintar();
+      repintarHoja();
+    }
+    caja.addEventListener("pointerup", fin); caja.addEventListener("pointercancel", fin);
+  }
+  function clear(){
+    clearTimeout(reloj); M = []; hist = []; off = {}; sel = null; tool = "mover"; color = COLS[0][0]; img = {}; listo = ""; pend = ""; lesAnt = ""; ovAnt = {}; datos = null; L = []; forzar = false; motor.state = { off:{} };
+  }
+  return { update:update, html:html, pdf:pdf, wire:wire, clear:clear, ok:function(){ return incluye(); } };
 })();
 
 /* ============================ diseño de página ============================ */
@@ -6495,6 +6952,7 @@ var PASOS = {
     ["Parametrios", '#enMap [data-comp="lat"]'],
     ["Superficial", '#enMap [data-comp="sup"]'],
     ["#Enzian", "#enEnz", { sub:1 }],
+    ["Diagrama", "#dmCard", { ok:function(){ return MAPD.ok(); } }],
     PASO_IMG,
     ["Revisar", "#enImpresion", { sub:1, ok:null }]
   ]
@@ -10701,6 +11159,39 @@ var ENDO = (function(){
     return out;
   }
 
+  /* v2.12: lo que dibuja el diagrama (MAPD) */
+  function mapa(){
+    var r = { nods:[], ov:{}, tr:{}, sup:[], fuera:[], kiss:rv("enKiss") === "si", enz:e$("#enEnzian").value.trim() };
+    var val = function(w, c){ return w.querySelector(c).value; };
+    Object.keys(ITEMS).forEach(function(k){
+      var it = ITEMS[k], st = stState(k);
+      if(it.t === "kid"){ if(st && st !== "No hidronefrosis") r.fuera.push({ h:it.name, u:"Hidronefrosis " + st.replace("Grado", "grado") }); return; }
+      if(st !== "si") return;
+      if(it.t === "ner"){ r.fuera.push({ h:it.name, u:e$('.en-st[data-k="ner"] .en-nerD').value.trim() }); return; }
+      nodulos(k).forEach(function(x, i){ r.nods.push({ k:k, i:i, t:it.t, nombre:it.name + (k === "sigA" ? " (vía abdominal)" : ""), d:x.d, cap:x.cap, reb:x.reb, vl:x.vl }); });
+    });
+    var CLV = { "al útero":"utero", "al torus uterino":"torus", "a la pared pélvica":"pared", "al ligamento uterosacro":"usl", "al ovario contralateral":"ovario", "al recto":"recto", "al sigmoides":"sigmoides" };
+    ["D","I"].forEach(function(s){
+      var P = adhParts(e$("#enAdhTxt_" + s).value);
+      r.ov[s] = { vis:ovVis(s), loc:rv("enLoc_" + s) || "fosa", otra:e$("#enLocOtra_" + s).value.trim(), fijo:rv("enMovOv_" + s) === "No móvil", adhTxt:listaY(P),
+        adh:P.map(function(p){ return CLV[p]; }).filter(Boolean), d:["L","AP","T"].map(function(x){ return e$("#enOv" + x + "_" + s).value; }),
+        endo:endOn(s) ? e$$("#enEndL_" + s + " .en-endo").map(function(w){ return [val(w,".ed1"), val(w,".ed2"), val(w,".ed3")]; }) : [],
+        otros:otrOn(s) ? e$$("#enOtrL_" + s + " .g-subgrid").map(function(w){ return { imp:val(w,".h_impresion"), tipo:val(w,".h_tipo"), d:[val(w,".h_d1"), val(w,".h_d2"), val(w,".h_d3")] }; }) : [] };
+      r.tr[s] = rv("enT" + s);
+    });
+    if(rv("enSup") === "si"){
+      var im = e$$("#enSupList .en-imp").map(function(w){ return [val(w,".nd1"), val(w,".nd2"), val(w,".nd3")]; }).filter(function(d){ return d.some(Boolean); }).map(function(d){ return medTxt(d) + " mm"; }).join("; ");
+      var KS = ["post","ant","latD","latI","otra"], locs = cv("#enSupLoc");
+      SUPERF.forEach(function(x, i){ if(locs.indexOf(x[0]) >= 0) r.sup.push({ k:KS[i], u:i === 4 ? e$("#enSupOtra").value.trim() || "Otra localización" : x[0] }); });
+      if(!r.sup.length) r.sup.push({ k:"otra", u:"Sin localización marcada" });
+      r.sup[0].m = im;
+    }
+    var dg = rv("enDg");
+    r.dg = dg === "Obliterado completo" ? "completo" : dg === "Obliterado parcial" ? "parcial" : "";
+    r.dgL = r.dg === "parcial" ? { Derecho:"D", Izquierdo:"I" }[rv("enDgL")] || "" : "";
+    return r;
+  }
+
   /* ---------------- #Enzian ---------------- */
   function gradeABC(mm){ return mm === null ? "?" : (mm < 10 ? 1 : (mm <= 30 ? 2 : 3)); }
   function gradeO(mm){ return mm === null ? "?" : (mm < 30 ? 1 : (mm <= 70 ? 2 : 3)); }
@@ -10884,6 +11375,7 @@ var ENDO = (function(){
   function refresh(){
     if(!e$("#endoCard")) return;
     syncUI();
+    MAPD.update();
     if(previewManual) return;
     var out = [];
     var ind = secInd(), mlin = menoLinea();
@@ -10946,7 +11438,7 @@ var ENDO = (function(){
       else el.value = el.defaultValue || "";
     });
     e$$("#endoCard .en-list, #enEndL_D, #enEndL_I, #enOtrL_D, #enOtrL_I").forEach(function(l){ l.innerHTML = ""; });
-    previewManual = false; enzManual = false;
+    previewManual = false; enzManual = false; MAPD.clear();
     e$("#endoCard").classList.add("hide");
     refresh();
   }
@@ -10988,7 +11480,7 @@ var ENDO = (function(){
     refresh();
   }
 
-  return { wire:wire, refresh:refresh, update:update, clear:clear, html:html, active:active, mountUterus:mountUterus };
+  return { wire:wire, refresh:refresh, update:update, clear:clear, html:html, active:active, mountUterus:mountUterus, mapa:mapa };
 })();
 
 /* ============================ arranque ============================ */
@@ -11008,7 +11500,7 @@ buildOvarioBase('D'); buildOvarioBase('I'); wireGinForm(); regenerarInforme();
 FERT.wire();
 OBS.wire();
 OBSS.wire();
-ENDO.wire();
+ENDO.wire(); MAPD.wire();
 MAMA.wire();
 fontsReady.then(function(){ renderSheet(); });
 if(centerSummary() === "Sin configurar"){
@@ -11244,8 +11736,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 
 /* ============================ publicación v1.0 ============================ */
 var APP = {
-  version:"2.11", fecha:"25-dic-2026",
+  version:"2.12", fecha:"25-dic-2026",
   novedades:[
+    "2.12 · Mapeo de endometriosis con diagrama: útero visto desde atrás y vista de lado. Los nódulos salen solos desde el formulario, en su sitio y a escala, con espículas cuando el nódulo intestinal infiltra la muscular propia o más. Se puede mover todo y dibujar a mano adherencias, implantes, nódulos, distancias, flechas, texto y lápiz. Sale en hoja aparte con la tabla y el #Enzian.",
     "2.11 · Crecimiento y Doppler: la tabla va agrupada por vaso, con lo materno y lo fetal por separado, y el percentil siempre con su estado (también la VSM). Notch, diástole, onda a, istmo aórtico y vena umbilical son opcionales: van junto a su vaso y, si no se marcan, no se imprimen. La diástole ya no arranca marcada. Se corrige «iP» en la conclusión de embarazos múltiples, y en el PDF las tablas y los títulos ya no quedan cortados ni solos al pie.",
     "2.10 · Barra de secciones en todos los informes: salta a cada parte, resalta la sección donde estás y marca ✓ cuando ya escribiste algo. En fertilidad incluye Importar; en el mapeo, un botón por compartimento. En el teléfono va en una sola fila que se desliza. Imágenes queda antes de Conclusiones en todos los informes.",
     "2.9.1 · Corrección: el PDF descargado o compartido vuelve a llevar el pie de página (nombre de la paciente, número de hoja y sitio web), igual que la vista previa.",
