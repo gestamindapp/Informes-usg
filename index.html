@@ -4046,7 +4046,7 @@ function pdfNode(el, ctx){
         var lb = Array.prototype.map.call(h.querySelectorAll(".bh > span"), function(sp){ return sp.textContent; });
         var fr = [0.05, 0.10, 0.70, 0.10, 0.05], al = ["left","center","center","center","right"];
         return { columnGap:0, columns:lb.map(function(t, j){
-          return Object.assign({ text:t, width:bw * fr[j], alignment:al[j], noWrap:true }, hs, (j === 1 || j === 3) ? { bold:false } : {}); }) };
+          return Object.assign({ text:t, width:bw * fr[j], alignment:al[j], noWrap:true }, hs, { fontSize:Math.min(S*0.72, 6.6) }, (j === 1 || j === 3) ? { bold:false } : {}); }) };
       }
       return Object.assign({ text:h.textContent, alignment:(h.classList.contains("n") ? "right" : "left") }, hs); })];
     Array.prototype.forEach.call(el.tBodies[0].rows, function(r){
@@ -4085,7 +4085,7 @@ function pdfNode(el, ctx){
     /* v2.11: el Doppler usa los mismos anchos de columna de la hoja */
     var dopT = cl.contains("dop-tbl"), padB = cl.contains("dop3") ? 3 : 4;
     var wD = dopT ? dopAnchos(el) : null, iGap = cl.contains("dop2") ? 3 : -1;
-    var wB = wD ? wD.map(function(x, i){ return Math.max(1, x * cw - (i === iGap ? 0 : 2 * padB)); }) : uno ? ["*", 62, 52, bw] : ["*"].concat(Array.prototype.slice.call(bh, 1).map(function(h, i){ return i % 2 === 0 ? 62 : 34; }));
+    var wB = wD ? wD.map(function(x, i){ return Math.max(1, x * cw - (i === iGap ? 0 : 2 * padB)); }) : uno ? ["*", 62, 52, bw] : ["*"].concat(Array.prototype.slice.call(bh, 1).map(function(h, i){ return i % 2 === 0 ? 62 : Math.max(34, Math.round(S * 3.4)); }));
     return { table:{ headerRows:1, widths:wB, body:bodyB }, fontSize:cl.contains("dop3") ? Math.min(S*0.9, 9) : S*0.9, margin:COMPACT() ? [0,1,0,3] : [0,2,0,6],
       layout:{ hLineWidth:function(i){ return i === 0 ? 0 : (i === 1 ? 0.75 : 0.5); }, vLineWidth:function(){ return 0; },
         hLineColor:function(i, nd, col){
@@ -4193,6 +4193,18 @@ function buildPdfDoc(){
       else nd = { stack:[nd], unbreakable:true };
     }
     if(el.classList.contains("rb-clause")) nd._clausula = true;
+    /* v2.11: las tablas de medidas no se parten (como en la hoja): van con su título, la línea materna y la fuente */
+    var last = content[content.length - 1];
+    if(el.matches("table.bio-tbl")){
+      var grupo = [nd];
+      while(last && (last.headlineLevel === 1 || (el.classList.contains("dopm") && last._materno))){
+        delete last.headlineLevel; grupo.unshift(content.pop()); last = content[content.length - 1];
+      }
+      nd = { stack:grupo, unbreakable:true, _tabla:true };
+    } else if(el.classList.contains("rb-tiny") && last && last._tabla){
+      last.stack.push(nd); return;
+    }
+    if(/^Materno:/.test(el.textContent)) nd._materno = true;
     content.push(nd);
   });
   var name = $("#pName").value.trim(), web = $("#cWeb").value.trim();
@@ -4200,7 +4212,12 @@ function buildPdfDoc(){
   return {
     pageSize:{ width:mm2pt(page.w), height:mm2pt(page.h) },
     pageMargins:[mm2pt(page.l), mm2pt(page.t + (lhAll ? page.lh : 0)), mm2pt(page.r), mm2pt(page.b + (lhAny ? page.lb : 0))],
-    pageBreakBefore:function(node, after){ return node.headlineLevel === 1 && after.length === 0; },
+    /* v2.11: un título pasa de hoja si debajo no le cabe al menos una línea de texto */
+    pageBreakBefore:function(node, after){
+      if(node.headlineLevel !== 1) return false;
+      var p = node.startPosition;
+      return after.length === 0 || !!(p && p.pageInnerHeight * (1 - p.verticalRatio) < look.size * 1.42 * 3.2);
+    },
     info:{ title:fileName().replace(/\.pdf$/, ""), author:$("#cOperator").value.trim(), creator:"Informes de ultrasonido" },
     defaultStyle:{ font:look.font, fontSize:look.size, lineHeight:1.42/nat, color:"#000000" },
     content:content,
@@ -9224,7 +9241,7 @@ var OBSS = (function(){
     var out = [];
     if(utMal) out.push("IP medio de las arterias uterinas > p95" + (fetNorm && anyFet ? ". Doppler fetal dentro de parámetros normales" : ""));
     fet.forEach(function(o){
-      if(o.l.length){ var lt = o.l.map(cap).join(". "); out.push(mult ? "Feto " + o.f.L + ": " + lt.charAt(0).toLowerCase() + lt.slice(1) : lt); }
+      if(o.l.length){ var lt = o.l.map(cap).join(". "); out.push(mult ? "Feto " + o.f.L + ": " + (/^.[a-záéíóúñ]/.test(lt) ? lt.charAt(0).toLowerCase() + lt.slice(1) : lt) : lt); }
       else if(mult && !fetNorm && o.ev) out.push("Feto " + o.f.L + ": Doppler fetal normal");
     });
     return out;
@@ -11229,7 +11246,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 var APP = {
   version:"2.11", fecha:"25-dic-2026",
   novedades:[
-    "2.11 · Crecimiento y Doppler: la tabla va agrupada por vaso, con lo materno y lo fetal por separado, y el percentil siempre con su estado (también la VSM). Notch, diástole, onda a, istmo aórtico y vena umbilical son opcionales: van junto a su vaso y, si no se marcan, no se imprimen. La diástole ya no arranca marcada.",
+    "2.11 · Crecimiento y Doppler: la tabla va agrupada por vaso, con lo materno y lo fetal por separado, y el percentil siempre con su estado (también la VSM). Notch, diástole, onda a, istmo aórtico y vena umbilical son opcionales: van junto a su vaso y, si no se marcan, no se imprimen. La diástole ya no arranca marcada. Se corrige «iP» en la conclusión de embarazos múltiples, y en el PDF las tablas y los títulos ya no quedan cortados ni solos al pie.",
     "2.10 · Barra de secciones en todos los informes: salta a cada parte, resalta la sección donde estás y marca ✓ cuando ya escribiste algo. En fertilidad incluye Importar; en el mapeo, un botón por compartimento. En el teléfono va en una sola fila que se desliza. Imágenes queda antes de Conclusiones en todos los informes.",
     "2.9.1 · Corrección: el PDF descargado o compartido vuelve a llevar el pie de página (nombre de la paciente, número de hoja y sitio web), igual que la vista previa.",
     "2.9 · Imágenes en todos los informes: se agregan desde archivos, USB o fotos, se ordenan y recortan, y salen en hoja aparte después de la firma (2, 4 o 6 por hoja). No se guardan. Barra de avance con los botones Diagrama e Imágenes, ahora también en la pélvica, la histerosonografía y la HyCoSy; el diagrama pasa antes de Doppler venoso y endometriosis.",
