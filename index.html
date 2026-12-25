@@ -208,7 +208,7 @@ label.file input{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 .sheet .mb.mb-cen{flex-direction:column;gap:4pt}
 .sheet .mb.mb-cen h3{text-align:center}
 .sheet .mb.mb-solo{justify-content:flex-start}
-.sheet .mb h3{font-size:calc(var(--rs,10.5pt)*var(--cns,1.6));line-height:1.2;font-weight:600;color:var(--rc);letter-spacing:0;min-width:0}
+.sheet .mb h3{font-family:var(--rfg,var(--rf));font-size:var(--cnp,16pt);line-height:1.2;font-weight:600;color:var(--rc);letter-spacing:0;min-width:0}
 .sheet dl{display:grid;grid-template-columns:auto 1fr auto 1fr;column-gap:6pt;row-gap:2pt;margin:8pt 0 0;
   font-size:calc(var(--rs,10.5pt)*.9)}
 .sheet dt{color:#000;align-self:start}
@@ -226,10 +226,11 @@ label.file input{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 .sheet .sig .rule{padding-top:0}
 /* sin firma cargada se deja la línea para firmar a mano */
 .sheet .sig .box:not(:has(img)) .rule{border-top:.75pt solid #000;padding-top:4pt}
-/* v2.1: nombre, especialidad y registro siguen la letra del informe (9 y 8 pt con 10 pt) */
-.sheet .sig .nm{font-size:calc(var(--rs,10pt)*.9);font-weight:600}
-.sheet .sig .sp{font-size:calc(var(--rs,10pt)*.8)}
-.sheet .sig .rg{font-size:calc(var(--rs,10pt)*.8)}
+/* v2.8: nombre, especialidad y registro con tamaño propio y la letra del diseño general, iguales en todos los informes */
+.sheet .sig .nm,.sheet .sig .sp,.sheet .sig .rg{font-family:var(--rfg,var(--rf))}
+.sheet .sig .nm{font-size:var(--sgn,9pt);font-weight:600}
+.sheet .sig .sp{font-size:var(--sge,8pt)}
+.sheet .sig .rg{font-size:var(--sge,8pt)}
 
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
   padding:0;max-width:min(560px,94vw);width:100%}
@@ -725,6 +726,25 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 .sheet.lksp{width:auto;height:auto;padding:10px 12px;margin-top:10px;box-shadow:none;border:1px solid var(--line);border-radius:8px;overflow:visible}
 .sheet.lksp .pbody{overflow:visible}
 .sheet.lksp .rb-h:first-child{margin-top:0}
+/* v2.8: diseño por informe */
+.lkhoja{display:flex;gap:12px;align-items:center;margin-top:10px}
+#lkHoja{position:relative;flex:none;width:72px;background:#fff;border:1px solid var(--line)}
+#lkHoja i{position:absolute;background:var(--accent-soft);border:1px dashed var(--accent)}
+#pageDlg{max-width:min(880px,94vw)}
+#lkTabs{display:flex;margin-bottom:16px}
+#lkTabs button{flex:1;min-height:42px}
+#lkTabInf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+#lkTabInf>div{min-width:0}
+#lkVista{position:sticky;top:0}
+#lkEd{font-weight:600}
+.lkest{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px;font-size:12.5px;color:var(--muted)}
+.lkest b{padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.lkest.propio b{background:var(--auto-bg);color:var(--auto)}
+.lkacc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lkcop{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.lkcop label{display:flex;align-items:center;gap:9px;min-height:36px;font-size:13.5px}
+.lkcop input{width:18px;height:18px;accent-color:var(--accent)}
+@media (max-width:719px){ #lkTabInf{grid-template-columns:minmax(0,1fr)} #lkVista{position:static} }
 .lookhint{margin:6px 0 0;font-size:12px;color:var(--muted,#666)}
 @media (max-width:520px){ .lookgrid{grid-template-columns:1fr} }
 .swatches{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -801,7 +821,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <header class="topbar">
   <span class="mark appmark" id="mark"><img src="data:image/png;base64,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" alt="Informes USG"></span>
   <h1><span class="tl-long">Informes de ultrasonido</span><span class="tl-short">Informes USG</span></h1>
-  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.7</button>
+  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.8</button>
   <span class="who" id="topWho"></span>
   <span class="spacer"></span>
   <button class="btn" id="btnCfg">Configuración</button>
@@ -2637,34 +2657,16 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <dialog id="pageDlg">
   <header><h2>Diseño y aspecto del informe</h2></header>
   <div class="body">
-    <label class="f" style="max-width:240px"><span>Tamaño del papel</span>
-      <select id="paperPreset">
-        <option value="210x297">A4 · 210 × 297 mm</option>
-        <option value="216x279">Carta · 216 × 279 mm</option>
-        <option value="216x330">Oficio · 216 × 330 mm</option>
-        <option value="140x216">Certificado · 140 × 216 mm</option>
-        <option value="custom">Personalizado</option>
-      </select>
-    </label>
-
-    <div class="mm" style="margin-top:14px">
-      <label class="f"><span>Ancho</span><div class="unit"><input type="number" id="pgW" min="60" max="420" step="1"><em>mm</em></div></label>
-      <label class="f"><span>Alto</span><div class="unit"><input type="number" id="pgH" min="60" max="420" step="1"><em>mm</em></div></label>
+    <div class="seg" id="lkTabs">
+      <button type="button" data-v="inf" aria-pressed="true">Por informe</button>
+      <button type="button" data-v="com" aria-pressed="false">Común a todos</button>
     </div>
 
-    <div class="sub">
-      <h3>Márgenes</h3>
-      <div class="mm">
-        <label class="f"><span>Superior</span><div class="unit"><input type="number" id="mgT" min="0" max="80" step="0.1"><em>mm</em></div></label>
-        <label class="f"><span>Inferior</span><div class="unit"><input type="number" id="mgB" min="0" max="80" step="0.1"><em>mm</em></div></label>
-        <label class="f"><span>Izquierdo</span><div class="unit"><input type="number" id="mgL" min="0" max="80" step="0.1"><em>mm</em></div></label>
-        <label class="f"><span>Derecho</span><div class="unit"><input type="number" id="mgR" min="0" max="80" step="0.1"><em>mm</em></div></label>
-      </div>
-    </div>
-
-    <div class="sub">
-      <h3>Aspecto del informe</h3>
-      <div class="lookgrid">
+    <div id="lkTabInf">
+    <div>
+      <label class="f"><span>Diseño de</span><select id="lkEd"></select></label>
+      <div class="lkest" id="lkEst"><b></b><span></span></div>
+      <div class="lookgrid lk2">
         <label class="f"><span>Tipo de letra</span>
           <select id="lkFont">
             <option value="ss">Source Sans 3</option>
@@ -2684,7 +2686,45 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
             <option value="11.5">11,5 pt</option>
           </select>
         </label>
-        <div class="f"><span>Color de los títulos</span>
+      </div>
+      <div class="sub"><h3>Márgenes de la hoja</h3><div class="lkrows" id="lkMgRows"></div></div>
+      <div class="sub"><h3>Espacios</h3><div class="lkrows" id="lkSpRows"></div></div>
+      <div class="sub"><h3>Grosor de las líneas</h3><div class="lkrows" id="lkLnRows"></div></div>
+      <div class="lkacc">
+        <button type="button" class="btn" id="lkCopia" aria-expanded="false">Copiar este diseño a…</button>
+        <button type="button" class="btn" id="lkGen">Volver al diseño general</button>
+      </div>
+      <div class="lkcop" id="lkCopBox" hidden>
+        <div id="lkCopList"></div>
+        <button type="button" class="btn solid" id="lkCopOk" style="margin-top:8px">Copiar</button>
+      </div>
+    </div>
+    <div id="lkVista">
+      <div class="sheet lksp" id="lkSpPrev" aria-label="Muestra del diseño"></div>
+      <p class="lookhint" id="lkSpHint">Muestra a tamaño real</p>
+      <div class="lkhoja"><div id="lkHoja" aria-hidden="true"><i></i></div><p class="lookhint" id="lkHojaTxt"></p></div>
+    </div>
+    </div>
+
+    <div id="lkTabCom" hidden>
+    <label class="f" style="max-width:240px"><span>Tamaño del papel</span>
+      <select id="paperPreset">
+        <option value="210x297">A4 · 210 × 297 mm</option>
+        <option value="216x279">Carta · 216 × 279 mm</option>
+        <option value="216x330">Oficio · 216 × 330 mm</option>
+        <option value="140x216">Certificado · 140 × 216 mm</option>
+        <option value="custom">Personalizado</option>
+      </select>
+    </label>
+
+    <div class="mm" style="margin-top:14px">
+      <label class="f"><span>Ancho</span><div class="unit"><input type="number" id="pgW" min="60" max="420" step="1"><em>mm</em></div></label>
+      <label class="f"><span>Alto</span><div class="unit"><input type="number" id="pgH" min="60" max="420" step="1"><em>mm</em></div></label>
+    </div>
+
+    <div class="sub">
+      <h3>Color de los títulos</h3>
+        <div class="f">
           <div class="swatches" id="lkSwatches">
             <button type="button" class="swatch" data-c="#1f3a5f" title="Azul oscuro" aria-label="Azul oscuro" style="background:#1f3a5f"></button>
             <button type="button" class="swatch" data-c="#1e5a46" title="Verde oscuro" aria-label="Verde oscuro" style="background:#1e5a46"></button>
@@ -2693,7 +2733,6 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
             <input type="color" id="lkColor" title="Otro color" aria-label="Otro color">
           </div>
         </div>
-      </div>
       <p class="lookwarn hide" id="lkWarn">Este color es claro: los títulos pueden imprimirse pálidos.</p>
     </div>
 
@@ -2702,8 +2741,8 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
       <div class="lookgrid lk2">
         <label class="f"><span>Alto del logo <b class="lkv" id="lkLogoV">22 mm</b></span>
           <input type="range" id="lkLogo" min="10" max="40" step="1"></label>
-        <label class="f"><span>Nombre del centro <b class="lkv" id="lkCnV">1,6×</b></span>
-          <input type="range" id="lkCn" min="1.2" max="2.2" step="0.1"></label>
+        <label class="f"><span>Nombre del centro <b class="lkv" id="lkCnV">16 pt</b></span>
+          <input type="range" id="lkCn" min="10" max="26" step="0.5"></label>
       </div>
       <div class="f" style="margin-top:12px"><span>Posición del logo</span>
         <div class="seg" id="lkLogoPos">
@@ -2714,6 +2753,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
       </div>
       <div class="lkhead" id="lkHeadBox" aria-label="Muestra del encabezado"><div class="sheet lkhd" id="lkHeadPrev"></div></div>
       <p class="lookhint" id="lkHeadHint">Muestra del encabezado</p>
+      <div class="lkrows" id="lkSigRows" style="margin-top:14px"></div>
       <div class="f" style="margin-top:12px"><span>Acercar nombre a la firma <b class="lkv" id="lkSigV">0 pt</b></span>
         <div class="lksig">
           <button type="button" class="btn quiet" id="lkSigM" aria-label="Bajar el nombre 1 pt">−</button>
@@ -2723,18 +2763,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
       </div>
       <div class="sheet lkprev" id="lkSigPrev" aria-label="Muestra de la firma"></div>
       <p class="lookhint">Muestra de la firma a tamaño real: cada toque sube o baja el nombre 1 pt.</p>
-    </div>
-
-    <div class="sub">
-      <h3>Espacios del informe</h3>
-      <div class="lkrows" id="lkSpRows"></div>
-      <div class="sheet lksp" id="lkSpPrev" aria-label="Muestra de los espacios"></div>
-      <p class="lookhint" id="lkSpHint">Muestra a tamaño real</p>
-    </div>
-
-    <div class="sub">
-      <h3>Grosor de las líneas</h3>
-      <div class="lkrows" id="lkLnRows"></div>
+      <p class="lookhint">El nombre del centro y la firma usan la letra del diseño general y salen iguales en todos los informes.</p>
     </div>
 
     <div class="sub">
@@ -2753,7 +2782,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
           <button type="button" data-v="all" aria-pressed="false">Todas las páginas</button>
         </div>
       </div>
-      <p class="note">Se usan solo con "Imprimo en papel membretado" activado (en Datos del centro). Mide en tu hoja la altura del membrete de arriba y la del de abajo, y réstales los márgenes.</p>
+      <p class="note">Se usan solo con "Imprimo en papel membretado" activado (en Datos del centro). Mide en tu hoja la altura del membrete de arriba y la del de abajo, y réstales los márgenes del diseño general. Si un informe tiene márgenes menores, la zona del membrete se respeta igual.</p>
       <div class="row" style="margin-top:12px;align-items:flex-start">
         <div class="guideprev hide" id="guidePrev"></div>
         <div>
@@ -2764,6 +2793,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
           <p class="note">Foto o escaneo de tu hoja membretada en blanco. Se ve detrás de la vista previa para ajustar los espacios; nunca se imprime.</p>
         </div>
       </div>
+    </div>
     </div>
   </div>
   <footer>
@@ -2787,7 +2817,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
   <div class="body">
     <div class="cfg-list">
       <button class="cfg-item" type="button" id="cfgCenter"><b>Datos del centro, logo y firma</b><span>Nombre del centro, operador, registro e imágenes del impreso</span></button>
-      <button class="cfg-item" type="button" id="cfgPage"><b>Diseño y aspecto</b><span>Papel, márgenes, membrete, tipo de letra y color</span></button>
+      <button class="cfg-item" type="button" id="cfgPage"><b>Diseño y aspecto</b><span>Papel, membrete, márgenes, letra, color y firma</span></button>
       <button class="cfg-item" type="button" id="cfgExport"><b>Exportar configuración</b><span>Guarda un archivo .json para pasarla a otro equipo. No incluye datos de pacientes.</span></button>
       <label class="cfg-item"><b>Importar configuración</b><span>Carga el archivo .json exportado desde otro equipo</span><input type="file" id="cfgFile" accept=".json,application/json"></label>
     </div>
@@ -3075,6 +3105,7 @@ function buildBand(){
 }
 function pick(node, path){
   study = { id:node.id, label:node.label, kind:node.kind, title:node.title, path:path.slice() };
+  applyLook();   /* v2.8: cada informe con su diseño */
   Array.prototype.forEach.call(document.querySelectorAll(".leaf"), function(l){
     l.setAttribute("aria-pressed", l.dataset.id === node.id ? "true" : "false");
   });
@@ -3230,35 +3261,61 @@ function lkRows(){
       (c.nul ? '<button type="button" class="btn quiet hoy" id="lk_' + c.k + '_h" aria-pressed="false">Como hoy</button>' : "");
     host.appendChild(d);
     var bs = d.querySelectorAll("button"), r = d.querySelector("input");
-    function cur(){ return look[c.k] === null ? c.hoy : look[c.k]; }
-    function put(v){ v = Math.round(Math.max(c.min, Math.min(c.max, v)) / c.st) * c.st; lkSetV(c.k, Math.round(v*100)/100); }
+    function cur(){ var v = lkGet(c.k); return v === null ? lkHoy(c) : v; }
+    function put(v){ v = Math.max(c.min, Math.min(c.max, Math.round(v / c.st) * c.st)); lkSetV(c.k, Math.round(v*100)/100); }
     r.addEventListener("input", function(){ put(parseFloat(this.value)); });
-    bs[0].addEventListener("click", function(){ put(cur() - c.st); });
-    bs[1].addEventListener("click", function(){ put(cur() + c.st); });
+    bs[0].addEventListener("click", function(){ put(Math.ceil(cur() / c.st - 1e-6) * c.st - c.st); });
+    bs[1].addEventListener("click", function(){ put(Math.floor(cur() / c.st + 1e-6) * c.st + c.st); });
     if(c.nul) bs[2].addEventListener("click", function(){ lkSetV(c.k, null); });
   }
   SP_CTL.forEach(function(c){ row($("#lkSpRows"), c); });
   LN_CTL.forEach(function(c){ row($("#lkLnRows"), c); });
+  SG_CTL.forEach(function(c){ row($("#lkSigRows"), c); });
+  MG_CTL.forEach(function(c){ row($("#lkMgRows"), c); });
 }
-function lkSetV(k, v){ look[k] = v; applyLook(); saveLook(); renderSheet(); }
-/* muestra de los espacios: títulos, párrafos, nota pequeña y firma con las clases del informe abierto */
-function lkSpSet(sigHtml){
+/* v2.8: las claves de PER_KEYS se guardan en el informe elegido en el cuadro (o en el diseño general); las demás son comunes */
+function lkGet(k){ return (PER_KEYS.indexOf(k) >= 0 ? lookDe(edId) : lookBase)[k]; }
+function lkHoy(c){
+  if(c.k === "spP" && (esOBSS(edId) || edId === "tv-obs")) return 2;
+  if(c.k === "spF" && esOBSS(edId)) return 6;
+  return c.hoy;
+}
+function lkSetV(k, v){
+  var mg = MG_CTL.filter(function(c){ return c.k === k; })[0];
+  if(mg && edId === "gen"){ pageBase[mg.p] = v; savePage(); }
+  else if(PER_KEYS.indexOf(k) < 0 || edId === "gen") lookBase[k] = v;
+  else {
+    if(!lookOwn[edId]) lookOwn[edId] = perDe(lookDe("gen"));
+    lookOwn[edId][k] = v;
+  }
+  applyLook(); saveLook(); renderSheet();
+}
+/* muestra del diseño: encabezado, títulos, párrafos, nota pequeña y firma, según el informe elegido en el cuadro */
+var lkParts = { head:"", op:"", sig:"" };
+var LK_MUESTRA = {
+  gin:[["Útero", "De paredes simétricas, contornos regulares, parénquima homogéneo.", "Endometrio homogéneo, uniforme, con grosor de 8 mm."],
+       ["Conclusiones", "Útero y ovarios de aspecto ecográfico normal."], "Muestra de una nota pequeña."],
+  obs:[["Placenta y líquido amniótico", "Placenta de localización anterior. Bolsillo mayor de 4.8 cm.", "Cordón umbilical con tres vasos."],
+       ["Conclusiones", "Gestación única, feto vivo de 33 semanas y 1 día por FUM, en presentación cefálica."], "Muestra de una nota pequeña."],
+  mama:[["Mama derecha", "Sin lesiones focales.", "Axila sin adenopatías."],
+        ["Conclusiones", "Estudio sin hallazgos."], "Muestra de una nota pequeña."]
+};
+function lkSpSet(){
   var pv = $("#lkSpPrev"); if(!pv) return;
-  pv.className = "sheet lksp" + (study && esOBSS(study.id) ? " obs-compact" : "") + (TVO() ? " obs-compact tvo" : "");
-  pv.innerHTML = '<div class="pbody">' +
-    '<p class="rb-h">Útero y cérvix</p>' +
-    '<p class="rb-t">Útero en anteversión, de paredes simétricas y contornos regulares.</p>' +
-    '<p class="rb-t">Cervicometría de 32 mm de longitud. Orificio cervical interno cerrado.</p>' +
-    '<p class="rb-h">Conclusiones</p>' +
-    '<p class="rb-t">Gestación única intrauterina, embrión vivo de 9 semanas y 3 días por LCN.</p>' +
-    '<p class="rb-snote">Discordante con la FUM (diferencia de 9 días); se fecha por LCN.</p>' +
-    sigHtml + "</div>";
+  var ob = esOBSS(edId), tv = edId === "tv-obs", m = LK_MUESTRA[ob || tv ? "obs" : edId === "mama" ? "mama" : "gin"];
+  pv.className = "sheet lksp" + (ob || tv ? " obs-compact" : "") + (tv ? " tvo" : "");
+  var h = lkParts.head + lkParts.op;
+  [m[0], m[1]].forEach(function(x){
+    h += '<p class="rb-h">' + x[0] + "</p>";
+    x.slice(1).forEach(function(t){ h += '<p class="rb-t">' + t + "</p>"; });
+  });
+  h += '<p class="rb-snote">' + m[2] + "</p>" + lkParts.sig.replace('class="sig sig-near"', 'class="sig"').replace('class="sig"', ob ? 'class="sig sig-near"' : 'class="sig"');
+  pv.innerHTML = '<div class="pbody">' + h + "</div>";
 }
 function lkSpHint(){
   var h = $("#lkSpHint"); if(!h) return;
   var n = $("#sheet").querySelectorAll(".sheet").length;
-  h.textContent = "Muestra a tamaño real · el informe abierto ocupa " + n + (n === 1 ? " hoja" : " hojas") +
-    (study ? "" : " (sin estudio elegido)");
+  h.textContent = "Muestra a tamaño real" + (study && study.id === edId ? " · el informe abierto ocupa " + n + (n === 1 ? " hoja" : " hojas") : "");
 }
 
 /* v2.2: muestra del encabezado en Diseño y aspecto (copia del encabezado de la hoja, reducida para caber) */
@@ -3296,7 +3353,8 @@ function renderSheet(){
     out.push("</div>");
   }
 
-  lkHeadSet(out.slice(head0).join(""));
+  lkParts.head = out.slice(head0).join("");
+  lkHeadSet(lkParts.head);
 
   /* datos de la paciente */
   var rows = [];
@@ -3335,7 +3393,10 @@ function renderSheet(){
 
   /* operador y equipo, en una sola línea entre filetes */
   var op = $("#cOperator").value.trim(), eq = $("#cDevice").value.trim();
+  var op0 = out.length;
   out.push('<div class="opline">Operador: <b>'+esc(op || "—")+'</b>&nbsp;&nbsp;·&nbsp;&nbsp;Equipo: <b>'+esc(eq || "—")+"</b></div>");
+
+  lkParts.op = out.slice(op0).join("");
 
   out.push('<p class="study-line">' + esc(study ? tituloMay(tituloEstudio()) : "Estudio sin seleccionar") + "</p>");
 
@@ -3360,7 +3421,8 @@ function renderSheet(){
   out.push("</div>");
   /* v2.1: muestra de la firma en Diseño y aspecto, para ajustar el nombre sin cerrar el cuadro */
   var lkp = $("#lkSigPrev"); if(lkp) lkp.innerHTML = out.slice(sig0).join("");
-  lkSpSet(out.slice(sig0).join(""));
+  lkParts.sig = out.slice(sig0).join("");
+  lkSpSet();
 
   if(study && isGinForm(study.id)) out.push(DIAG.html());
   paginate(out.join(""));
@@ -3407,8 +3469,8 @@ Object.keys(RFONTS).forEach(function(k){
 
 /* ============================ aspecto del informe ============================ */
 var LKEY = "usg.look.v1";
-/* v2.1: logoH (mm de alto), logoPos (izq / cen / solo), cn (nombre del centro × letra), sigUp (pt que sube el nombre hacia la firma) */
-var LOOK_DEF = { font:"ss", color:"#1f3a5f", size:10, logoH:22, logoPos:"izq", cn:1.6, sigUp:0,
+/* v2.1: logoH (mm de alto), logoPos (izq / cen / solo), cnPt (pt del nombre del centro; antes cn, × letra), sigUp (pt que sube el nombre hacia la firma) */
+var LOOK_DEF = { font:"ss", color:"#1f3a5f", size:10, logoH:22, logoPos:"izq", cnPt:16, sigUp:0, sigNm:9, sigSp:8,
   /* v2.3: espacios en pt (null = "Como hoy": cada informe con su valor) y grosor de líneas en pt */
   spA:2.5, spB:2, spP:null, spF:null, spN:null, lnH:0.75, lnM:1, lnO:0.75 };
 var SP_CTL = [
@@ -3423,28 +3485,61 @@ var LN_CTL = [
   { k:"lnM", t:"Línea bajo el encabezado", min:0.5, max:2, st:0.25, v:"--lnm" },
   { k:"lnO", t:"Líneas de Operador y Equipo", min:0.5, max:2, st:0.25, v:"--lno" }
 ];
+/* v2.8: tamaños de la firma, comunes a todos los informes */
+var SG_CTL = [
+  { k:"sigNm", t:"Tamaño del nombre", min:6, max:14, st:0.5, v:"--sgn" },
+  { k:"sigSp", t:"Especialidad y registro", min:6, max:14, st:0.5, v:"--sge" }
+];
+/* v2.8: diseño por informe. lookBase = lo común + el diseño general; lookOwn[id] = claves propias de un informe;
+   look = lo que usa el informe abierto (hoja, PDF e impresión); edId = informe que se ajusta en el cuadro */
+/* márgenes: los del diseño general siguen en usg.page.v1 (pageBase); los propios van en lookOwn */
+var MG_CTL = [
+  { k:"mT", p:"t", t:"Superior", min:0, max:80, st:0.5, u:"mm" },
+  { k:"mB", p:"b", t:"Inferior", min:0, max:80, st:0.5, u:"mm" },
+  { k:"mL", p:"l", t:"Izquierdo", min:0, max:80, st:0.5, u:"mm" },
+  { k:"mR", p:"r", t:"Derecho", min:0, max:80, st:0.5, u:"mm" }
+];
+var PER_KEYS = ["mT","mB","mL","mR","font","size","spA","spB","spP","spN","spF","lnH","lnM","lnO"];
 var LOOK_SIZES = [8.5, 9, 9.5, 10, 10.5, 11, 11.5];
-var look = Object.assign({}, LOOK_DEF);
+var lookBase = Object.assign({}, LOOK_DEF), lookOwn = {}, look = Object.assign({}, LOOK_DEF), edId = "gen";
+function lookIds(){ var a = []; BAND.forEach(function(g){ g.items.forEach(function(i){ a.push(i); }); }); return a; }
+function soloLook(o){ var p = {}; Object.keys(o).forEach(function(k){ if(k in LOOK_DEF) p[k] = o[k]; }); return p; }
+function perDe(o){ var p = {}; PER_KEYS.forEach(function(k){ p[k] = o[k]; }); return p; }
+function mgBase(o){ var m = {}; MG_CTL.forEach(function(c){ m[c.k] = o[c.p]; }); return m; }
+function lookDe(id){ return Object.assign({}, lookBase, mgBase(pageBase), lookOwn[id] || {}); }
+function leerPer(o, d){
+  if(RFONTS[o.font]) d.font = o.font;
+  if(LOOK_SIZES.indexOf(o.size) >= 0) d.size = o.size;
+  SP_CTL.concat(LN_CTL, MG_CTL).forEach(function(c){
+    var v = o[c.k];
+    if(v === null && c.nul) d[c.k] = null;
+    else if(typeof v === "number" && v >= c.min && v <= c.max) d[c.k] = v;
+  });
+  return d;
+}
 function loadLook(){
   try{
     var o = JSON.parse(localStorage.getItem(LKEY) || "null");
     if(o){
-      if(RFONTS[o.font]) look.font = o.font;
-      if(/^#[0-9a-f]{6}$/i.test(o.color)) look.color = o.color;
-      if(LOOK_SIZES.indexOf(o.size) >= 0) look.size = o.size;
-      if(typeof o.logoH === "number" && o.logoH >= 10 && o.logoH <= 40) look.logoH = o.logoH;
-      if(["izq","cen","solo"].indexOf(o.logoPos) >= 0) look.logoPos = o.logoPos;
-      if(typeof o.cn === "number" && o.cn >= 1.2 && o.cn <= 2.2) look.cn = o.cn;
-      if(typeof o.sigUp === "number" && o.sigUp >= -10 && o.sigUp <= 30) look.sigUp = o.sigUp;
-      SP_CTL.concat(LN_CTL).forEach(function(c){
-        var v = o[c.k];
-        if(v === null && c.nul) look[c.k] = null;
-        else if(typeof v === "number" && v >= c.min && v <= c.max) look[c.k] = v;
+      var b = lookBase, num = function(v, a, z){ return typeof v === "number" && v >= a && v <= z; };
+      leerPer(o, b); MG_CTL.forEach(function(c){ delete b[c.k]; });
+      if(/^#[0-9a-f]{6}$/i.test(o.color)) b.color = o.color;
+      if(num(o.logoH, 10, 40)) b.logoH = o.logoH;
+      if(["izq","cen","solo"].indexOf(o.logoPos) >= 0) b.logoPos = o.logoPos;
+      if(num(o.sigUp, -10, 30)) b.sigUp = o.sigUp;
+      /* configuración anterior a la 2.8: estos tamaños dependían de la letra; se fijan en lo que ya salía */
+      var r2 = function(v){ return Math.round(v*100)/100; };
+      b.cnPt = num(o.cnPt, 10, 26) ? o.cnPt : r2(b.size * (num(o.cn, 1.2, 2.2) ? o.cn : 1.6));
+      b.sigNm = num(o.sigNm, 6, 14) ? o.sigNm : r2(b.size * 0.9);
+      b.sigSp = num(o.sigSp, 6, 14) ? o.sigSp : r2(b.size * 0.8);
+      if(o.own && typeof o.own === "object") lookIds().forEach(function(i){
+        var p = o.own[i[0]];
+        if(p && typeof p === "object") lookOwn[i[0]] = leerPer(p, perDe(lookDe("gen")));
       });
     }
   }catch(e){}
 }
-function saveLook(){ try{ localStorage.setItem(LKEY, JSON.stringify(look)); }catch(e){} }
+function saveLook(){ try{ localStorage.setItem(LKEY, JSON.stringify(Object.assign({}, lookBase, { own:lookOwn }))); }catch(e){} }
 function lumin(hex){
   var c = [1,3,5].map(function(i){
     var v = parseInt(hex.substr(i,2),16)/255;
@@ -3452,34 +3547,68 @@ function lumin(hex){
   });
   return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2];
 }
+function rfCSS(f){ return '"RF-' + f + '", ' + (f === "sf" ? "Georgia, serif" : "Arial, sans-serif"); }
+/* variables de un diseño: en la página van las del informe abierto; en el cuadro, las del informe que se ajusta */
+function lookVars(st, d){
+  st.setProperty("--rf", rfCSS(d.font));
+  st.setProperty("--rs", d.size + "pt");
+  SP_CTL.concat(LN_CTL).forEach(function(c){ st.setProperty(c.v, d[c.k] === null ? "initial" : d[c.k] + "pt"); });
+}
+function ptTxt(v, u){ return String(v).replace(".", ",") + " " + (u || "pt"); }
 function applyLook(){
   lkRows();
-  var st = document.documentElement.style;
-  st.setProperty("--rf", '"RF-' + look.font + '", ' + (look.font === "sf" ? "Georgia, serif" : "Arial, sans-serif"));
-  st.setProperty("--rc", look.color);
-  st.setProperty("--rs", look.size + "pt");
-  st.setProperty("--lgh", look.logoH + "mm");
-  st.setProperty("--cns", String(look.cn));
-  st.setProperty("--sgu", look.sigUp + "pt");
-  SP_CTL.concat(LN_CTL).forEach(function(c){
-    var v = look[c.k];
-    if(v === null) st.removeProperty(c.v); else st.setProperty(c.v, v + "pt");
-    var r = $("#lk_" + c.k); if(!r) return;
-    r.value = String(v === null ? c.hoy : v);
-    $("#lk_" + c.k + "_v").textContent = v === null ? "Como hoy" : String(v).replace(".", ",") + " pt";
+  look = lookDe(study ? study.id : "gen"); pageSync();
+  var ed = lookDe(edId), B = lookBase, st = document.documentElement.style;
+  lookVars(st, look); lookVars($("#pageDlg").style, ed);
+  st.setProperty("--rfg", rfCSS(B.font));
+  st.setProperty("--rc", B.color);
+  st.setProperty("--lgh", B.logoH + "mm");
+  st.setProperty("--cnp", B.cnPt + "pt");
+  st.setProperty("--sgu", B.sigUp + "pt");
+  SG_CTL.forEach(function(c){ st.setProperty(c.v, B[c.k] + "pt"); });
+  SP_CTL.concat(LN_CTL, SG_CTL, MG_CTL).forEach(function(c){
+    var v = lkGet(c.k), r = $("#lk_" + c.k); if(!r) return;
+    r.value = String(v === null ? lkHoy(c) : v);
+    $("#lk_" + c.k + "_v").textContent = v === null ? "Como hoy" : ptTxt(v, c.u);
     var h = $("#lk_" + c.k + "_h"); if(h) h.setAttribute("aria-pressed", v === null ? "true" : "false");
   });
-  $("#lkLogo").value = String(look.logoH); $("#lkLogoV").textContent = look.logoH + " mm";
-  $("#lkCn").value = String(look.cn); $("#lkCnV").textContent = look.cn.toFixed(1).replace(".", ",") + "×";
-  $("#lkSig").value = String(look.sigUp); $("#lkSigV").textContent = look.sigUp + " pt";
-  Array.prototype.forEach.call($("#lkLogoPos").children, function(b){ b.setAttribute("aria-pressed", b.dataset.v === look.logoPos ? "true" : "false"); });
-  $("#lkFont").value = look.font;
-  $("#lkSize").value = String(look.size);
-  $("#lkColor").value = look.color;
+  $("#lkLogo").value = String(B.logoH); $("#lkLogoV").textContent = B.logoH + " mm";
+  $("#lkCn").value = String(B.cnPt); $("#lkCnV").textContent = ptTxt(B.cnPt);
+  $("#lkSig").value = String(B.sigUp); $("#lkSigV").textContent = B.sigUp + " pt";
+  Array.prototype.forEach.call($("#lkLogoPos").children, function(b){ b.setAttribute("aria-pressed", b.dataset.v === B.logoPos ? "true" : "false"); });
+  $("#lkFont").value = ed.font;
+  $("#lkSize").value = String(ed.size);
+  $("#lkColor").value = B.color;
   Array.prototype.forEach.call(document.querySelectorAll("#lkSwatches .swatch"), function(b){
-    b.setAttribute("aria-pressed", b.dataset.c.toLowerCase() === look.color.toLowerCase() ? "true" : "false");
+    b.setAttribute("aria-pressed", b.dataset.c.toLowerCase() === B.color.toLowerCase() ? "true" : "false");
   });
-  $("#lkWarn").classList.toggle("hide", lumin(look.color) < 0.3);
+  $("#lkWarn").classList.toggle("hide", lumin(B.color) < 0.3);
+  lkEdPaint();
+}
+/* v2.8: lista de informes y estado (general / propio) en el cuadro */
+function lkEdPaint(){
+  var sel = $("#lkEd");
+  if(!sel.options.length){
+    sel.add(new Option("Diseño general", "gen"));
+    lookIds().forEach(function(i){ sel.add(new Option(i[1], i[0])); });
+  }
+  lookIds().forEach(function(i, n){ sel.options[n + 1].textContent = i[1] + (lookOwn[i[0]] ? " · propio" : ""); });
+  sel.value = edId;
+  var d = lookDe(edId), hj = $("#lkHoja"), mi = hj.firstElementChild.style, pc = function(v, t){ return Math.min(48, v/t*100) + "%"; };
+  hj.style.aspectRatio = page.w + " / " + page.h;
+  mi.top = pc(d.mT, page.h); mi.bottom = pc(d.mB, page.h); mi.left = pc(d.mL, page.w); mi.right = pc(d.mR, page.w);
+  $("#lkHojaTxt").textContent = "Área impresa: " + [page.w - d.mL - d.mR, page.h - d.mT - d.mB].map(function(v){ return String(Math.round(v*10)/10).replace(".", ","); }).join(" × ") + " mm";
+  var gen = edId === "gen", own = !gen && !!lookOwn[edId], e = $("#lkEst");
+  e.classList.toggle("propio", own);
+  e.children[0].textContent = gen ? "General" : own ? "Diseño propio" : "Usa el general";
+  e.children[1].textContent = gen ? "Cambia todos los informes sin diseño propio." : own ? "Sus cambios no afectan a los demás." : "Al cambiar algo, este informe tendrá su propio diseño.";
+  $("#lkGen").hidden = !own;
+}
+function lkElegir(id){ edId = id; $("#lkCopBox").hidden = true; $("#lkCopia").setAttribute("aria-expanded", "false"); applyLook(); lkSpSet(); lkSpHint(); }
+function lkTab(v){
+  Array.prototype.forEach.call($("#lkTabs").children, function(b){ b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"); });
+  $("#lkTabInf").hidden = v !== "inf"; $("#lkTabCom").hidden = v !== "com";
+  if(v === "com") lkHeadFit();
 }
 
 /* ============================ guía de membrete (solo pantalla) ============================ */
@@ -3733,14 +3862,14 @@ function pdfNode(el, ctx){
       ih = r.height*PX2PT;
       cols.push({ image:img.src, width:r.width*PX2PT, height:ih });
     }
-    var fs = S*look.cn, th = fs*1.2, top;
+    var fs = look.cnPt, th = fs*1.2, natG = RFONTS[lookBase.font].nat, top;   /* v2.8: letra del diseño general */
     if(el.classList.contains("mb-cen") || el.classList.contains("mb-solo")){
       top = { stack:[] };
       if(cols.length){ cols[0].alignment = el.classList.contains("mb-cen") ? "center" : "left"; top.stack.push(cols[0]); }
-      if(h3) top.stack.push({ text:h3.textContent, fontSize:fs, bold:true, color:C, lineHeight:1.2/ctx.nat, alignment:"center", margin:[0, cols.length ? 4 : 0, 0, 0] });
+      if(h3) top.stack.push({ text:h3.textContent, font:lookBase.font, fontSize:fs, bold:true, color:C, lineHeight:1.2/natG, alignment:"center", margin:[0, cols.length ? 4 : 0, 0, 0] });
     } else {
-      cols.push({ width:"*", text:h3 ? h3.textContent : "", fontSize:fs, bold:true, color:C,
-                  lineHeight:1.2/ctx.nat, margin:[0, Math.max(0, (ih - th)/2), 0, 0] });
+      cols.push({ width:"*", text:h3 ? h3.textContent : "", font:lookBase.font, fontSize:fs, bold:true, color:C,
+                  lineHeight:1.2/natG, margin:[0, Math.max(0, (ih - th)/2), 0, 0] });
       top = { columns:cols, columnGap:12 };
     }
     return { stack:[ top, { canvas:[{ type:"line", x1:0, y1:0, x2:cw, y2:0, lineWidth:look.lnM, lineColor:C }], margin:[0,6,0,0] } ] };
@@ -3887,9 +4016,10 @@ function pdfNode(el, ctx){
     var w = mm2pt(70);
     if(!st.length) st.push({ canvas:[{ type:"line", x1:0, y1:0, x2:w, y2:0, lineWidth:0.75, lineColor:"#000" }] });
     var nm = el.querySelector(".nm"), sp = el.querySelector(".sp"), rg = el.querySelector(".rg");
-    st.push({ text:nm ? nm.textContent : "", bold:true, fontSize:S*0.9, alignment:"center", margin:[0,img ? 0 : 4,0,0] });
-    if(sp) st.push({ text:sp.textContent, fontSize:S*0.8, alignment:"center" });
-    if(rg) st.push({ text:rg.textContent, fontSize:S*0.8, alignment:"center" });
+    var gf = lookBase.font, gl = 1.42/RFONTS[gf].nat;
+    st.push({ text:nm ? nm.textContent : "", font:gf, lineHeight:gl, bold:true, fontSize:look.sigNm, alignment:"center", margin:[0,img ? 0 : 4,0,0] });
+    if(sp) st.push({ text:sp.textContent, font:gf, lineHeight:gl, fontSize:look.sigSp, alignment:"center" });
+    if(rg) st.push({ text:rg.textContent, font:gf, lineHeight:gl, fontSize:look.sigSp, alignment:"center" });
     if(img) st.push(img);
     var ft = el.querySelector(".rb-foot");
     var cols = { columns:[ { width:"*", text:"" }, { width:w, stack:st } ] };
@@ -4685,8 +4815,17 @@ var DIAG = (function(){
 /* ============================ diseño de página ============================ */
 var PKEY = "usg.page.v1";
 var PAGE_DEF = { w:210, h:297, t:20, b:20, l:20, r:20, lh:35, lb:15, lhAll:false };
-var page = Object.assign({}, PAGE_DEF);
-var PG = [["pgW","w"],["pgH","h"],["mgT","t"],["mgB","b"],["mgL","l"],["mgR","r"],["mgLH","lh"],["mgLB","lb"]];
+/* v2.8: pageBase = lo guardado (papel, membrete y márgenes del diseño general); page = lo que usa el informe abierto */
+var pageBase = Object.assign({}, PAGE_DEF), page = Object.assign({}, PAGE_DEF);
+function pageSync(){
+  page = Object.assign({}, pageBase);
+  MG_CTL.forEach(function(c){ page[c.p] = look[c.k]; });
+  /* la zona del membrete no se achica aunque el informe tenga márgenes menores que el diseño general */
+  page.lh = pageBase.lh + Math.max(0, pageBase.t - page.t);
+  page.lb = pageBase.lb + Math.max(0, pageBase.b - page.b);
+  applyPage();
+}
+var PG = [["pgW","w"],["pgH","h"],["mgLH","lh"],["mgLB","lb"]];
 
 function applyPage(){
   var s = document.documentElement.style;
@@ -4706,19 +4845,19 @@ function applyPage(){
   sel.value = Array.prototype.some.call(sel.options, function(o){ return o.value === key; }) ? key : "custom";
 }
 function fillPage(){
-  PG.forEach(function(p){ $("#"+p[0]).value = page[p[1]]; });
+  PG.forEach(function(p){ $("#"+p[0]).value = pageBase[p[1]]; });
   Array.prototype.forEach.call($("#lhScope").children, function(b){
-    b.setAttribute("aria-pressed", (b.dataset.v === "all") === page.lhAll ? "true" : "false");
+    b.setAttribute("aria-pressed", (b.dataset.v === "all") === pageBase.lhAll ? "true" : "false");
   });
 }
-function savePage(){ try{ localStorage.setItem(PKEY, JSON.stringify(page)); }catch(e){} }
+function savePage(){ try{ localStorage.setItem(PKEY, JSON.stringify(pageBase)); }catch(e){} }
 function loadPage(){
   try{
     var raw = localStorage.getItem(PKEY);
     if(raw){
       var o = JSON.parse(raw);
-      PG.forEach(function(p){ if(typeof o[p[1]] === "number" && isFinite(o[p[1]])) page[p[1]] = o[p[1]]; });
-      if(typeof o.lhAll === "boolean") page.lhAll = o.lhAll;
+      ["w","h","t","b","l","r","lh","lb"].forEach(function(k){ if(typeof o[k] === "number" && isFinite(o[k])) pageBase[k] = o[k]; });
+      if(typeof o.lhAll === "boolean") pageBase.lhAll = o.lhAll;
     }
   }catch(e){}
 }
@@ -10372,7 +10511,7 @@ function now(){
 
 buildBand();
 loadCenter();
-loadPage(); fillPage(); applyPage();
+loadPage(); fillPage();
 loadLook(); applyLook(); loadGuide(); paintGuide();
 now();
 recalcAll();
@@ -10443,28 +10582,55 @@ Array.prototype.forEach.call($("#sourceSeg").children, function(b){
 });
 
 /* --- diseño de página --- */
-$("#btnPage").addEventListener("click", function(){ fillPage(); $("#pageDlg").showModal(); });
+$("#btnPage").addEventListener("click", function(){
+  fillPage(); lkTab("inf"); lkElegir(study ? study.id : "gen"); $("#pageDlg").showModal();
+});
+Array.prototype.forEach.call($("#lkTabs").children, function(b){ b.addEventListener("click", function(){ lkTab(b.dataset.v); }); });
+$("#lkEd").addEventListener("change", function(){ lkElegir(this.value); });
+$("#lkGen").addEventListener("click", function(){
+  delete lookOwn[edId]; saveLook(); lkElegir(edId); renderSheet(); toast("El informe volvió al diseño general");
+});
+$("#lkCopia").addEventListener("click", function(){
+  var box = $("#lkCopBox"); box.hidden = !box.hidden;
+  this.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+  $("#lkCopList").innerHTML = lookIds().filter(function(i){ return i[0] !== edId; }).map(function(i){
+    return '<label><input type="checkbox" value="' + i[0] + '">' + esc(i[1]) + (lookOwn[i[0]] ? " · propio (se reemplaza)" : "") + "</label>";
+  }).join("");
+});
+$("#lkCopOk").addEventListener("click", function(){
+  var ch = $("#lkCopList").querySelectorAll("input:checked"), p = perDe(lookDe(edId));
+  if(!ch.length){ toast("Marca al menos un informe"); return; }
+  Array.prototype.forEach.call(ch, function(c){ lookOwn[c.value] = Object.assign({}, p); });
+  saveLook(); lkElegir(edId); renderSheet();
+  toast("Diseño copiado a " + ch.length + (ch.length === 1 ? " informe" : " informes"));
+});
 $("#pageClose").addEventListener("click", function(){ $("#pageDlg").close(); });
 $("#pageReset").addEventListener("click", function(){
-  page = Object.assign({}, PAGE_DEF); fillPage(); applyPage(); savePage();
-  look = Object.assign({}, LOOK_DEF); applyLook(); saveLook(); renderSheet();
+  /* v2.8: solo la pestaña a la vista; los diseños propios de los demás informes no se tocan */
+  if(!$("#lkTabInf").hidden){
+    var DEF = perDe(Object.assign({}, LOOK_DEF, mgBase(PAGE_DEF)));
+    if(edId === "gen"){ MG_CTL.forEach(function(c){ pageBase[c.p] = PAGE_DEF[c.p]; }); savePage(); Object.assign(lookBase, soloLook(DEF)); } else lookOwn[edId] = DEF;
+  } else {
+    ["w","h","lh","lb","lhAll"].forEach(function(k){ pageBase[k] = PAGE_DEF[k]; }); fillPage(); savePage();
+    lookBase = Object.assign({}, LOOK_DEF, soloLook(perDe(lookBase)));
+  }
+  applyLook(); saveLook(); renderSheet();
 });
 Array.prototype.forEach.call($("#lhScope").children, function(b){
-  b.addEventListener("click", function(){ page.lhAll = b.dataset.v === "all"; fillPage(); savePage(); renderSheet(); });
+  b.addEventListener("click", function(){ pageBase.lhAll = b.dataset.v === "all"; fillPage(); savePage(); applyLook(); renderSheet(); });
 });
-$("#lkFont").addEventListener("change", function(){ look.font = this.value; applyLook(); saveLook(); renderSheet(); });
-$("#lkSize").addEventListener("change", function(){ look.size = parseFloat(this.value); applyLook(); saveLook(); renderSheet(); });
+$("#lkFont").addEventListener("change", function(){ lkSetV("font", this.value); });
+$("#lkSize").addEventListener("change", function(){ lkSetV("size", parseFloat(this.value)); });
 Array.prototype.forEach.call(document.querySelectorAll("#lkSwatches .swatch"), function(b){
-  b.addEventListener("click", function(){ look.color = b.dataset.c; applyLook(); saveLook(); });
+  b.addEventListener("click", function(){ lkSetV("color", b.dataset.c); });
 });
-$("#lkColor").addEventListener("input", function(){ look.color = this.value; applyLook(); saveLook(); });
+$("#lkColor").addEventListener("input", function(){ lkSetV("color", this.value); });
 /* v2.2: la muestra del encabezado se ajusta al abrir el cuadro y al cambiar su ancho */
-$("#btnPage").addEventListener("click", function(){ setTimeout(lkHeadFit, 0); });
 window.addEventListener("resize", function(){ if($("#pageDlg").open) lkHeadFit(); });
 /* v2.1: logo, nombre del centro y nombre bajo la firma */
-function lkSet(k, v){ look[k] = v; applyLook(); saveLook(); renderSheet(); }
+var lkSet = lkSetV;
 $("#lkLogo").addEventListener("input", function(){ lkSet("logoH", parseFloat(this.value)); });
-$("#lkCn").addEventListener("input", function(){ lkSet("cn", Math.round(parseFloat(this.value)*10)/10); });
+$("#lkCn").addEventListener("input", function(){ lkSet("cnPt", parseFloat(this.value)); });
 $("#lkSig").addEventListener("input", function(){ lkSet("sigUp", parseInt(this.value, 10)); });
 $("#lkSigM").addEventListener("click", function(){ lkSet("sigUp", Math.max(-10, look.sigUp - 1)); });
 $("#lkSigP").addEventListener("click", function(){ lkSet("sigUp", Math.min(30, look.sigUp + 1)); });
@@ -10480,14 +10646,14 @@ $("#guideDel").addEventListener("click", function(){ lhGuide = ""; saveGuide(); 
 $("#paperPreset").addEventListener("change", function(){
   if(this.value === "custom") return;
   var d = this.value.split("x");
-  page.w = +d[0]; page.h = +d[1];
-  fillPage(); applyPage(); savePage(); renderSheet();
+  pageBase.w = +d[0]; pageBase.h = +d[1];
+  fillPage(); applyLook(); savePage(); renderSheet();
 });
 PG.forEach(function(p){
   $("#"+p[0]).addEventListener("input", function(){
     var v = parseFloat(this.value);
     if(!isFinite(v) || v < 0) return;
-    page[p[1]] = v; applyPage(); savePage(); renderSheet();
+    pageBase[p[1]] = v; applyLook(); savePage(); renderSheet();
   });
 });
 
@@ -10519,7 +10685,7 @@ $("#btnClear").addEventListener("click", function(){
   Array.prototype.forEach.call($("#sourceSeg").children, function(x){
     x.setAttribute("aria-pressed", x.dataset.src === "eco" ? "true" : "false");
   });
-  study = null;
+  study = null; applyLook();
   Array.prototype.forEach.call(document.querySelectorAll(".leaf"), function(l){ l.setAttribute("aria-pressed","false"); });
   $("#picked").className = "picked none";
   $("#picked").textContent = "Escoge un estudio para continuar.";
@@ -10589,8 +10755,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 
 /* ============================ publicación v1.0 ============================ */
 var APP = {
-  version:"2.7", fecha:"25-dic-2026",
+  version:"2.8", fecha:"25-dic-2026",
   novedades:[
+    "2.8 · Diseño y aspecto por informe: cada informe puede tener sus propios márgenes, letra, espacios y grosor de líneas, a partir de un diseño general; se puede copiar a otros informes o volver al general. Papel, logo, color, nombre del centro y firma son comunes, con tamaños fijos para el nombre del centro y las líneas de la firma.",
     "2.7 · Diagrama del útero y los ovarios en los informes ginecológicos: dibujo a escala con los hallazgos, tabla por tamaño, mover las marcas y los ovarios, lápiz y hoja aparte opcional en el informe y el PDF.",
     "2.6 · Ginecológico: redacción de adenomiosis según consensos, DIU, malformaciones müllerianas con esquemas (incluye cuerno rudimentario y ACUM), endometriosis como hallazgo casual, Doppler venoso, textos por patología, márgenes y color de miomas, conclusiones automáticas y barra de avance. Mapeo: #Enzian suma diámetros, superficial con signos y longitud intestinal.",
     "2.5.1: mamas con el léxico BI-RADS v2025: componente de tejido glandular (con patrón fibroglandular), forma lobulada, mixto sólido y quístico, sin patrón posterior combinado, macro y microcalcificaciones, pseudocápsula y halo ecogénicos, Doppler avascular/interno/periférico, elastografía; microquistes agrupados, ganglio intramamario y lesión no masa; \"sugestivo de fibroadenoma\" en la conclusión; ganglios axilares con medidas, cortical y nivel siempre, y criterios v2025 (sin Bedi); BI-RADS 0 dividido.",
