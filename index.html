@@ -254,6 +254,29 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 
 /* ---------- informe ginecológico (módulo 2) ---------- */
 #ginCard .g-field{margin-bottom:14px}
+#dgCard .dg-barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+#dgCard .dg-inc{display:flex;align-items:center;gap:8px;min-height:44px;margin-right:auto}
+#dgCard .dg-inc input{width:20px;height:20px}
+.dg-seg{display:flex;flex-wrap:wrap;gap:4px}.dg-seg.hide{display:none}
+.dg-seg button{min-height:40px;min-width:44px;padding:0 12px;border:1px solid var(--line,#ccd6d0);border-radius:8px;background:#fff;color:#152220;font:inherit;cursor:pointer}
+.dg-seg button[aria-pressed="true"]{background:#0f5f52;color:#fff;border-color:#0f5f52}
+.dg-seg button i{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #fff;vertical-align:middle}
+#dgVistas{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-radius:10px;padding:6px;user-select:none;-webkit-user-select:none}
+#dgVistas svg{display:block;height:auto}#dgVistas .dg-x{flex:66 1 320px;min-width:0}#dgVistas .dg-z{flex:42 1 230px;min-width:0}
+#dgVistas.lapiz svg{touch-action:none;cursor:crosshair}
+.dg-tabla{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.dg-tabla td:first-child{white-space:nowrap}
+.dg-tabla td{padding:5px 6px;border-bottom:1px solid var(--line,#dee6e1);vertical-align:top}
+.dg-tabla i,.dg-it i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;flex:none}
+.sheet .dg-page{color:#000}
+.sheet .dg-tit{text-align:center;font-weight:600;margin:0 0 6pt}
+.sheet .dg-page img{display:block;max-width:100%;height:auto}
+.sheet .dg-cor{margin:0 auto}
+.sheet .dg-fila{display:flex;gap:10pt;margin-top:8pt;align-items:flex-start}
+.sheet .dg-sag{flex:none}
+.sheet .dg-lista{flex:1;min-width:0;font-size:.85em}
+.sheet .dg-it{display:flex;gap:2pt;align-items:baseline;margin-bottom:5pt}
+.sheet .dg-pie{font-size:.75em;color:#555;margin:6pt 0 0}
 #mulWrap .mul-th{display:block;width:52px;margin:0 auto 2px}
 #mulWrap label:has(input[name=mulTipo]){border-radius:10px !important;text-align:center;padding:6px 8px !important}
 #mulDib{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:10px;font-size:13px}
@@ -778,7 +801,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <header class="topbar">
   <span class="mark appmark" id="mark"><img src="data:image/png;base64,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" alt="Informes USG"></span>
   <h1><span class="tl-long">Informes de ultrasonido</span><span class="tl-short">Informes USG</span></h1>
-  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.6</button>
+  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.7</button>
   <span class="who" id="topWho"></span>
   <span class="spacer"></span>
   <button class="btn" id="btnCfg">Configuración</button>
@@ -1463,6 +1486,19 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
       <div class="sub tv-only proc-hide" id="ecSub"><h3>Endometriosis (hallazgo casual)</h3><div class="g-choices"><label><input type="radio" name="ecSiNo" value="no" checked><span>No</span></label><label><input type="radio" name="ecSiNo" value="si"><span>Sí</span></label></div><div id="ecWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">Lugar</span><div class="g-choices"><label><input type="checkbox" name="ecLoc" value="Uterosacro izquierdo"><span>Uterosacro izquierdo</span></label><label><input type="checkbox" name="ecLoc" value="Uterosacro derecho"><span>Uterosacro derecho</span></label><label><input type="checkbox" name="ecLoc" value="Torus uterino"><span>Torus uterino</span></label><label><input type="checkbox" name="ecLoc" value="Fórnix"><span>Fórnix</span></label><label><input type="checkbox" name="ecLoc" value="Parametrio"><span>Parametrio</span></label><label><input type="checkbox" name="ecLoc" value="Vejiga"><span>Vejiga</span></label><label><input type="checkbox" name="ecLoc" value="Recto-sigmoides"><span>Recto-sigmoides</span></label><label><input type="checkbox" name="ecLoc" value="Superficial (saco posterior)"><span>Superficial (saco posterior)</span></label><label><input type="checkbox" name="ecLoc" value="Superficie de ovarios"><span>Superficie de ovarios</span></label></div></div>
 <div class="g-row"><span class="g-lbl">Medida (opcional)</span><div class="row"><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d1"><em>mm</em></div><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d2"><em>mm</em></div><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d3"><em>mm</em></div></div></div>
 <label class="f"><span>Comentarios</span><textarea id="ec_com"></textarea></label></div></div>
+
+      <div class="sub" id="dgCard">
+        <h3>Diagrama del útero y los ovarios</h3>
+        <p class="note" id="dgVacio">Estudio sin hallazgos que dibujar: no se genera diagrama.</p>
+        <div id="dgCuerpo" class="hide">
+          <div class="dg-barra"><label class="dg-inc"><input type="checkbox" id="dgIncluir"> Incluir en el informe (hoja aparte)</label><button type="button" class="btn quiet" id="dgRecolocar">Recolocar</button></div>
+          <div class="dg-barra"><div class="dg-seg" id="dgModo"><button type="button" data-v="mover" aria-pressed="true">Mover</button><button type="button" data-v="lapiz" aria-pressed="false">Lápiz</button></div>
+            <div class="dg-seg hide" id="dgLapiz"><button type="button" data-c="#c62828" aria-pressed="true" aria-label="Rojo"><i style="background:#c62828"></i></button><button type="button" data-c="#1557b0" aria-pressed="false" aria-label="Azul"><i style="background:#1557b0"></i></button><button type="button" data-c="#1b7a3d" aria-pressed="false" aria-label="Verde"><i style="background:#1b7a3d"></i></button><button type="button" data-c="#111111" aria-pressed="false" aria-label="Negro"><i style="background:#111111"></i></button><button type="button" id="dgDeshacer">Deshacer</button><button type="button" id="dgBorrar">Borrar dibujo</button></div></div>
+          <div id="dgVistas"></div>
+          <table class="dg-tabla"><tbody id="dgTabla"></tbody></table>
+          <p class="note" id="dgNota"></p>
+        </div>
+      </div>
 
       <div class="sub">
         <h3>Conclusiones</h3>
@@ -3326,6 +3362,7 @@ function renderSheet(){
   var lkp = $("#lkSigPrev"); if(lkp) lkp.innerHTML = out.slice(sig0).join("");
   lkSpSet(out.slice(sig0).join(""));
 
+  if(study && isGinForm(study.id)) out.push(DIAG.html());
   paginate(out.join(""));
   lkSpHint();
   $("#topWho").textContent = centerSummary() === "Sin configurar" ? "" : centerSummary();
@@ -3625,6 +3662,7 @@ function paginate(html){
 
   newPage();
   blocks.forEach(function(el){
+    if(el.classList.contains("dg-page")){ newPage(); cur.body.appendChild(el); return; }   /* diagrama: hoja aparte */
     var b = cur.body;
     b.appendChild(el);
     if(!over(b)) return;
@@ -3687,6 +3725,7 @@ function pdfNode(el, ctx){
   var cl = el.classList;
   function hline(w, color){ return { canvas:[{ type:"line", x1:0, y1:0, x2:cw, y2:0, lineWidth:w, lineColor:color }] }; }
   if(cl.contains("letterhead")) return { canvas:[], margin:[0, mm2pt(page.lh), 0, 0] };
+  if(cl.contains("dg-page")) return DIAG.pdf(el, ctx);
   if(cl.contains("mb")){
     var img = el.querySelector("img"), h3 = el.querySelector("h3"), cols = [], ih = 0;
     if(img && okImg(img.src)){
@@ -3949,6 +3988,699 @@ function downloadPdf(btn){
     });
   }catch(e){ done(); toast("No se pudo generar el PDF"); }
 }
+
+/* ============================ diagrama del útero y los ovarios (v2.7) ============================ */
+var DiagMotor = class {
+  constructor(){ this.props = {}; this.state = { off:{} }; this.alCambiar = function(){}; }
+  setState(f){ this.state = Object.assign({}, this.state, typeof f === "function" ? f(this.state) : f); this.alCambiar(); }
+  forceUpdate(){ this.alCambiar(); }
+  suave(p, abierta) {
+    const o = [], n = p.length, g = (i) => abierta ? p[Math.max(0, Math.min(n - 1, i))] : p[(i + n) % n];
+    for (let i = 0; i < (abierta ? n - 1 : n); i++) for (let k = 0; k < 8; k++) {
+      const a = g(i - 1), b = g(i), c = g(i + 1), d = g(i + 2), t = k / 8;
+      const f = (j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t);
+      o.push([f(0), f(1)]);
+    }
+    if (abierta) o.push(p[n - 1]);
+    return o;
+  }
+  espejo(h) { return this.suave(h.concat(h.slice(1, -1).reverse().map((q) => [-q[0], q[1]]))); }
+  elipse(x, y, rx, ry) { const o = []; for (let i = 0; i < 48; i++) { const t = i * Math.PI / 24; o.push([x + rx * Math.cos(t), y + ry * Math.sin(t)]); } return o; }
+  tubo(p, w0, w1) {
+    const c = this.suave(p, true), A = [], B = [];
+    c.forEach((q, i) => {
+      const u = c[Math.min(c.length - 1, i + 1)], v = c[Math.max(0, i - 1)], l = Math.hypot(u[0] - v[0], u[1] - v[1]) || 1, t = i / (c.length - 1), w = w0 + (w1 - w0) * t * t;
+      const nx = -(u[1] - v[1]) / l * w, ny = (u[0] - v[0]) / l * w; A.push([q[0] + nx, q[1] + ny]); B.unshift([q[0] - nx, q[1] - ny]);
+    });
+    return A.concat(B);
+  }
+  renderVals() {
+    const base = { L: 78, Lc: 30, A: 42, T: 54, E: 8, pos: 'ant', les: [] };
+    const D = { ...base, ...(this.props.datos || {}) }, off = this.state.off;
+    /* el útero usa las medidas del informe; solo se agranda si el mioma no cabe en ellas */
+    D.les.forEach((l) => {
+      if (l.t === 'P' || l.f === '6' || l.f === '7') return;
+      D.L = Math.max(D.L, D.Lc + l.d[0] + 8); D.A = Math.max(D.A, l.d[1] + D.E + 8); D.T = Math.max(D.T, l.d[2] + (l.p === 'Lateral' ? 24 : 8));
+    });
+    const Lb = D.L - D.Lc, a = D.T / 2, b = D.A / 2, L = D.L, a0 = Math.min(a, 33), e = Math.max(1, D.E / 2);
+    let m = Math.min(16, Lb * 0.26);
+    const cx = Math.min(14, a * 0.6), cz = Math.min(13, b * 0.7);
+    const fuera = (s, c) => [[0, 0], [s * 0.48, 1.3], [s * 0.82, Lb * 0.095], [s * 0.97, Lb * 0.22], [s * 0.92, Lb * 0.38], [s * 0.72, Lb * 0.64], [c * 1.0, Lb * 0.94], [c * 0.9, Lb + D.Lc * 0.35], [c * 1.05, L - 7], [c * 0.82, L - 1], [c * 0.35, L + 0.6], [0, L - 1]];
+    const fueraS = (s, c) => [[0, 0], [s * 0.56, Lb * 0.035], [s * 0.88, Lb * 0.13], [s, Lb * 0.29], [s * 0.94, Lb * 0.48]].concat(fuera(s, c).slice(5));
+    const PA = this.espejo(fuera(a, cx)).filter((q) => q[0] > 0), PB = this.espejo(fueraS(b, cz)).filter((q) => q[0] > 0);
+    const ancho = (P, y) => P.reduce((k, q) => Math.abs(q[1] - y) < Math.abs(k[1] - y) ? q : k)[0];
+    const cavAncho = (y) => { const t = (y - m) / (Lb - m); return t < 0 ? 0 : Math.max(2, a0 * 0.56 * (1 - t)); };
+    const alto = { Alto: 0.3, Medio: 0.52, Bajo: 0.8 }, SX = [], SZ = [], SUB = ['0', '1', '2', '2-5'];
+    const corr = (S, y) => S.reduce((q, s) => q + s.q * Math.exp(-Math.pow((y - s.y) / s.r, 2)), 0);
+    const radial = (l, ei, s, r) => {
+      if (l.me) return ei + l.me + r;
+      const w = s - ei, g = { '0': 0, '1': ei - r * 0.3, '2': ei + r * 0.3, '3': ei + r, '4': ei + w / 2, '5': s - r * 0.3, '6': s + r * 0.35, '7': s + r + 5, '2-5': ei + w / 2 };
+      const c = g[l.f] === undefined ? ei + w / 2 : g[l.f];
+      return l.f === '4' || l.f === '3' ? Math.max(Math.min(c, s - 2 - r), s * 0.15) : c;
+    };
+    const les = D.les.map((l) => {
+      const ry = l.d[0] / 2, rz = l.d[1] / 2, rx = l.d[2] / 2, lado = l.l === 'Derecho' ? -1 : l.l === 'Izquierdo' ? 1 : 0, o = off[l.id] || { x: 0, y: 0, z: 0 };
+      let y = l.a === 'Cervical' ? Lb + D.Lc * 0.45 : Lb * (alto[l.a] || 0.45), x = lado * Math.max(0, Math.min(a * 0.42, a - rx - 2)), z = 0;
+      const R = { ...l, rx, ry, rz };
+      if (l.t === 'P') {
+        y = l.p === 'Fúndico' ? m + ry : Math.max(m + ry, y); x = lado * cavAncho(y) * 0.45; z = l.p === 'Posterior' ? 1.5 : l.p === 'Anterior' ? -1.5 : 0;
+        return { ...R, x: x + o.x, y: y + o.y, z: z + o.z, sub: true };
+      }
+      if (['3', '4', '5'].includes(l.f)) y = Math.max(y, Math.min(ry + 3, L * 0.5));
+      const libre = (ei, s, r, u) => { const q = ei - (Math.abs(u) - r); return Math.max(0, Math.min(q, s - ei - 4)); };
+      const ap = l.p === 'Anterior' || l.p === 'Posterior', sub = SUB.includes(l.f);
+      if (ap && sub) x = lado * cavAncho(y) * 0.6;
+      if (ap) {
+        z = (l.p === 'Anterior' ? -1 : 1) * radial(l, e, ancho(PB, y), rz); x += o.x; y += o.y; z += o.z;
+        if (!sub) {
+          const q = libre(e, ancho(PB, y), rz, z), sg = z < 0 ? -1 : 1;
+          if (q > 0) { SZ.push({ y, r: ry * 1.15, q: -sg * q }); SX.push({ y, r: ry, q: -(Math.sign(x) || 1) * Math.min(q * 0.5, 9) }); }
+        }
+      } else if (l.p === 'Lateral') {
+        x = (lado || 1) * radial(l, cavAncho(y), ancho(PA, y), rx) + o.x; y += o.y; z += o.z;
+        if (!sub) { const q = libre(cavAncho(y), ancho(PA, y), rx, x); if (q > 0) SX.push({ y, r: ry * 1.15, q: -(x < 0 ? -1 : 1) * q }); }
+      } else {
+        y = m - radial(l, 0, m, ry);
+        if (['3', '4', '5'].includes(l.f)) y = Math.max(y, l.f === '5' ? ry * 0.3 : ry + 2);
+        x += o.x; y += o.y; z += o.z;
+        if (['3', '4', '5'].includes(l.f)) m = Math.min(Lb - 14, Math.max(m, y + ry + 2));
+      }
+      return { ...R, x, y, z, sub, halo: !['0', '1', '2', '7'].includes(l.f) };
+    });
+    const h = Lb - m, bs = (S) => (q) => [q[0] + corr(S, q[1]), q[1]];
+    const cavC = this.espejo([[0, m + 1], [a0 * 0.3, m + 0.2], [a0 * 0.6, m - 1], [a0 * 0.34, m + h * 0.38], [a0 * 0.13, m + h * 0.74], [1.6, Lb], [2.6, Lb + D.Lc * 0.5], [1.4, L - 2.2], [0, L - 1.8]]).map(bs(SX));
+    const cavS = this.espejo([[0, m - 1], [e * 0.65, m + 1.5], [e, m + h * 0.3], [e * 0.8, m + h * 0.65], [1.2, Lb], [2, Lb + D.Lc * 0.5], [1.2, L - 2.2], [0, L - 1.8]]).map(bs(SZ));
+    const rad = Math.PI / 180, sg = D.pos === 'ret' ? -1 : 1, fb = 62 * rad * sg, fc = 22 * rad * sg, eje = {}, y0 = -220, y1 = Math.ceil(L) + 60;
+    let px = 0, py = 0;
+    const ang = (y) => { let t = Math.min(1, Math.max(0, (y - Lb + 10) / 20)); t = t * t * (3 - 2 * t); return fb + (fc - fb) * t; };
+    for (let y = y0; y <= y1; y++) { eje[y] = [px, py]; const f = ang(y); px += Math.sin(f); py += Math.cos(f); }
+    const sag = (z, y) => { const i = Math.floor(y), f = ang(y), o = eje[Math.max(y0, Math.min(y1, i))], r = y - i; return [o[0] + Math.sin(f) * r + Math.cos(f) * z, o[1] + Math.cos(f) * r - Math.sin(f) * z]; };
+    const cor = (x, y) => [x, y], LIN = '#7a3f42';
+    /* fondo coronal: vagina, trompas, ovarios */
+    const fC = [], nC = [], fS = [], nS = [], fr = [];
+    const par = (P) => [P, P.map((q) => [-q[0], q[1]])], linea = (Q, P, st, w, o) => Q.push({ P, f: 'none', s: st, w, o: o === undefined ? 1 : o, ab: true });
+    const vw = cx + 6.5;
+    const pared = [[-vw, L - 8], [-vw * 0.86, L - 10], [-cx * 1.08, L - 4], [0, L + 2], [cx * 1.08, L - 4], [vw * 0.86, L - 10], [vw, L - 8], [vw * 0.93, L + 3], [vw, L + 14], [0, L + 14.5], [-vw, L + 14], [-vw * 0.93, L + 3]];
+    fC.push({ P: this.suave(pared), f: '#efb0aa', s: '#7a3f42', w: 1.4 });
+    fC.push({ P: this.suave([[-vw * 0.76, L - 7], [-cx * 1.0, L - 1], [0, L + 4], [cx * 1.0, L - 1], [vw * 0.76, L - 7], [vw * 0.68, L + 3], [vw * 0.74, L + 14], [0, L + 14.3], [-vw * 0.74, L + 14], [-vw * 0.68, L + 3]]), f: '#c96d76', s: '#8d3d48', w: 1 });
+    for (let k = 0; k < 3; k++) {
+      const y = L + 5.5 + k * 3, P = []; for (let j = 0; j <= 14; j++) { const t = j / 14; P.push([-vw * 0.68 + t * vw * 1.36, y + Math.sin(t * 9 + k * 2.1) * 0.45 + Math.sin(t * Math.PI) * 1.1]); }
+      linea(fC, P, '#e39aa0', 2.4, 0.95); linea(fC, P.map((q) => [q[0], q[1] + 0.8]), '#96444e', 0.6, 0.7);
+    }
+    for (let k = 0; k < 9; k++) fC.push({ P: [[-vw * 1.2, L + 9 + k * 0.7], [vw * 1.2, L + 9 + k * 0.7], [vw * 1.2, L + 16], [-vw * 1.2, L + 16]], f: '#ffffff', o: 0.16, s: 'none' });
+    const O = D.ov || {}, HS = D.hs || {}, PO = D.po || {}, nums = [], asas = [];
+    [['D', -1], ['I', 1]].forEach((w) => {
+      const lado = w[0], g = w[1], v = O[lado] || { d: [32, 20, 24] }, q = v.q, h0 = HS[lado], po = PO[lado];
+      const rx = Math.max(v.d[0] / 2, q ? q.d[2] / 2 + 3 : 0), ry = Math.max(v.d[1] / 2, q ? q.d[0] / 2 + 3 : 0);
+      /* ubicación y adherencias, con las mismas opciones del informe */
+      const adh = [].concat((D.adh || {})[lado] || []), loc = (D.loc || {})[lado] || 'fosa', hay = (k) => adh.indexOf(k) >= 0;
+      const atras = hay('torus') || hay('usl') || hay('ovario') || loc === 'retro', junto = !atras && (hay('utero') || loc === 'adosado');
+      let peg = atras, curva = atras; const pared = a + 15 + rx * 2 + 4;
+      let xo = a + 15 + rx + (po ? po.d[0] * 0.25 : 0), yo = Lb * 0.36 + Math.max(0, ry - 14) * 0.45 + (po ? po.d[1] * 0.5 : 0);
+      if (loc === 'lateral') { xo = a + rx + 6; yo = Lb * 0.55; }
+      if (loc === 'alto') yo = -ry * 0.5;
+      if (loc === 'fondo') { xo = rx * 0.6 + 6; yo = -ry - 3; }
+      if (loc === 'retro') { yo = Lb * 0.55; xo = ancho(PA, yo) + rx * 0.15; }
+      if (junto) { yo = Lb * 0.42; xo = ancho(PA, yo) + rx - 1; }
+      if (hay('usl')) { xo = cx + rx + 4; yo = Lb + D.Lc * 0.2; }
+      if (hay('torus')) { xo = rx + 5; yo = Lb * 0.86; }
+      if (hay('ovario')) { xo = rx + 1.5; yo = Lb * 0.78; }
+      if (hay('pared')) xo = pared - rx - 4;
+      const mov = (this.state.off || {})['ov' + lado];
+      if (mov) { xo = Math.max(rx * 0.4, xo + mov.x * g); yo = yo + mov.y; }
+      const top = yo - ry;
+      if (mov && xo < ancho(PA, Math.max(0, Math.min(Lb, yo))) + rx * 0.6) { peg = true; curva = true; }
+      if (!v.no) asas.push({ id: 'ov' + lado, P: this.elipse(xo * g, yo, rx + 1, ry + 1) });
+      const X = (P) => P.map((k) => [k[0] * g, k[1]]), add = (P, f, st, wd, ab) => fC.push({ P: X(P), f, s: st, w: wd || 1.2, ab });
+      const falta = !!D.mul && D.mul.tipo === 'Unicorne' && (D.mul.cuerno || 'no') === 'no' && g !== (D.mul.lado === 'Derecho' ? -1 : 1);
+      const u0 = [a * 0.84, Lb * 0.14], alto = po ? yo - ry - po.d[1] - 3 : top;
+      const fx = curva ? Math.max(a * 0.8, xo + rx + 5) : xo + rx + 5.5, fy = curva ? yo - ry * 0.5 - 2 : yo - ry * 0.45 - 1;
+      const via = curva ? [u0, [a + 6, Lb * 0.04], [a + 13, Lb * 0.22], [a + 12, Lb * 0.48], [fx + 6, fy - 7], [fx, fy]] : [u0, [a + 4, Math.min(Lb * 0.07, alto)], [a + 9, Math.min(Lb * 0.02, alto - 5)], [xo - rx * 0.5, alto - 9.5], [xo + rx * 0.2, alto - 12.5], [xo + rx * 0.95, alto - 9], [fx + 2.5, Math.min(fy - 6, alto - 1)], [fx, fy]];
+      /* ovario movido a mano: la trompa sale por arriba en una sola curva */
+      if (mov || curva) via.splice(0, via.length, u0, [a + 5, Math.min(Lb * 0.05, fy - 5)], [Math.max(a + 10, (a + fx) / 2), Math.min(Lb * 0.03, fy - 10)], [Math.max(a + 14, fx + 4), fy - 7], [fx, fy]);
+      /* tuba sinuosa: fina en el istmo, ancha en la ampolla */
+      const C0 = this.suave(via, true), nor = (P, i) => { const u = P[Math.min(P.length - 1, i + 1)], z = P[Math.max(0, i - 1)], d = Math.hypot(u[0] - z[0], u[1] - z[1]) || 1; return [-(u[1] - z[1]) / d, (u[0] - z[0]) / d]; };
+      const C = C0.map((k, i) => { const t = i / (C0.length - 1), n = nor(C0, i), amp = 0.3 * Math.sin(t * Math.PI * 8.5) * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.08) / 0.84))); return [k[0] + n[0] * amp, k[1] + n[1] * amp]; });
+      const ancho2 = (i) => { const t = i / (C.length - 1), q = Math.min(1, Math.max(0, (t - 0.18) / 0.62)); return 1.7 + 2.1 * q * q * (3 - 2 * q); };
+      const al = (f, de) => C.map((k, i) => { const n = nor(C, i), w = ancho2(i) * f; return [k[0] + n[0] * w, k[1] + n[1] * w]; }).slice(de || 0);
+      if (!v.no && !falta && !curva && loc !== 'fondo' && !adh.length) {
+        add(this.tubo([[a * 0.84, Lb * 0.27], [(a + xo - rx) / 2, yo + 3.5], [xo - rx + 2, yo + 1]], 1.0, 1.7), '#f4ded0', '#9c7a5c', 0.9);
+        add(this.suave([[a * 0.86, Lb * 0.27], [(a + xo - rx) / 2, yo + 3.5], [xo - rx + 2, yo + 1]], true), 'none', '#c9a58a', 0.7, true);
+      }
+      if (h0) {
+        /* hidrosálpinx: trompa distendida y plegada, sin fimbrias */
+        const r = h0.d[1] / 2, l = h0.d[0], x0 = a + 9, yh = Math.min(Lb * 0.04, top - r - 2);
+        add(this.tubo([u0, [a + 4, yh + 2], [x0, yh]], 1.0, 1.3), '#f7c0b7', LIN);
+        const C = this.suave([[x0, yh], [x0 + l * 0.25, yh - r * 0.55], [x0 + l * 0.52, yh - r * 0.1], [x0 + l * 0.78, yh - r * 0.5], [x0 + l, yh + r * 0.35]], true);
+        const A = [], B = [];
+        C.forEach((k, i) => { const u = C[Math.min(C.length - 1, i + 1)], z = C[Math.max(0, i - 1)], m2 = Math.hypot(u[0] - z[0], u[1] - z[1]) || 1, t = i / (C.length - 1), wd = 1.3 + (r - 1.3) * Math.pow(t, 0.7) * (1 - 0.12 * Math.abs(Math.sin(t * 9.4))), nx = -(u[1] - z[1]) / m2 * wd, ny = (u[0] - z[0]) / m2 * wd; A.push([k[0] + nx, k[1] + ny]); B.unshift([k[0] - nx, k[1] - ny]); });
+        const e1 = C[C.length - 1];
+        add(this.elipse(e1[0], e1[1], r, r), h0.c, '#22303a', 1.4); add(A.concat(B), h0.c, '#22303a', 1.4); add(this.elipse(e1[0], e1[1], r - 0.7, r - 0.7), h0.c, 'none');
+        [0.42, 0.68].forEach((t, i) => { const k = C[Math.round(t * (C.length - 1))]; add([[k[0], k[1] - r * (i ? -0.15 : 0.8)], [k[0] + 1.5, k[1] - r * (i ? -0.8 : 0.1)]], 'none', '#22303a', 1.1, true); });
+        nums.push({ x: e1[0] * g, y: e1[1], n: h0.n, c: h0.c });
+      } else if (!falta) {
+        add(al(1).concat(al(-1).reverse()), 'url(#gTr)', LIN, 1.1);
+        add(al(0.5, 4), 'none', '#fff1ee', 1.3, true);
+        [0.05, -0.42].forEach((f) => add(al(f, Math.floor(C.length * 0.38)), 'none', '#c4706c', 0.7, true));
+        /* infundíbulo y fimbrias */
+        const dedo = (ang2, largo, w) => { const dx = Math.sin(ang2), dy = Math.cos(ang2), px = dy, py = -dx, P = [[fx, fy], [fx + dx * largo * 0.55 + px * 0.9, fy + dy * largo * 0.55 + py * 0.9], [fx + dx * largo, fy + dy * largo]];
+          add(this.tubo(P, w, 0.2), 'url(#gTr)', LIN, 0.7);
+          [[0.45, 1], [0.68, -1]].forEach((k) => { const bx = fx + dx * largo * k[0], by = fy + dy * largo * k[0]; add(this.tubo([[bx, by], [bx + (dx * 0.5 + px * k[1]) * 1.7, by + (dy * 0.5 + py * k[1]) * 1.7]], 0.5, 0.15), '#f0a79d', LIN, 0.5); }); };
+        [[-0.82, 7], [0.95, 7.5], [-0.55, 9.5], [0.62, 10], [-0.28, 11], [0.32, 11.5], [0.02, 12]].forEach((k) => dedo(k[0], k[1], 1.3));
+        if (!v.no) add(this.tubo([[fx - 1, fy + 2], [fx - 2, fy + 8], [xo + rx * 0.92, yo - ry * 0.05]], 0.9, 0.5), '#f0a79d', LIN, 0.7);
+        add(this.elipse(fx, fy + 0.3, 1.7, 1.4), 'url(#gTr)', 'none');
+      }
+      if (!v.no) {
+        const borde = []; for (let i = 0; i < 72; i++) { const t = i * Math.PI / 36, k = 1 + (q ? 0.01 : 0.05) * Math.sin(t * 7 + 1) + (q ? 0.006 : 0.025) * Math.sin(t * 11 + 2); borde.push([xo + rx * k * Math.cos(t), yo + ry * k * Math.sin(t)]); }
+        add(borde, 'url(#gOv)', '#8a6a35', 1.3);
+        [[-0.75, 0.35, -0.35, 0.72], [0.3, -0.78, 0.7, -0.5], [-0.8, -0.3, -0.55, -0.65], [0.45, 0.72, 0.75, 0.38]].forEach((k) => add(this.suave([[xo + k[0] * rx, yo + k[1] * ry], [xo + (k[0] + k[2]) * rx * 0.47, yo + (k[1] + k[3]) * ry * 0.47], [xo + k[2] * rx, yo + k[3] * ry]], true), 'none', '#c79f63', 0.8, true));
+        const fol = (k) => { add(this.elipse(xo + k[0] * rx, yo + k[1] * ry, k[2] + 0.5, k[2] + 0.5), '#e9c98f', 'none'); add(this.elipse(xo + k[0] * rx, yo + k[1] * ry, k[2], k[2]), 'url(#gFol)', '#c5a46a', 0.7); };
+        if (q) {
+          const qx = xo + (rx - q.d[2] / 2 - 2) * 0.5, hw = q.d[2] / 2, hh = q.d[0] / 2;
+          add(this.elipse(qx, yo, hw, hh), q.c, '#22303a', 1.4); add(this.elipse(qx, yo, hw, hh), 'url(#gBri)', 'none');
+          if (q.tipo === 'endometrioma') for (let i = 0; i < 34; i++) { const t = i * 2.4, r = Math.sqrt((i + 0.5) / 34) * 0.82; add(this.elipse(qx + r * hw * Math.cos(t), yo + r * hh * Math.sin(t), 0.45, 0.45), '#c79b7c', 'none'); }
+          if (q.tipo === 'teratoma') { add(this.elipse(qx - hw * 0.3, yo + hh * 0.25, hw * 0.36, hh * 0.36), '#fff3cf', '#22303a', 1.2); [-0.5, -0.2, 0.1, 0.4].forEach((k) => add([[qx + k * hw, yo - hh * 0.55], [qx + (k + 0.3) * hw, yo - hh * 0.1]], 'none', '#ffffff', 1.2, true)); }
+          if (q.tipo === 'simple') add([[qx - hw * 0.65, yo - hh * 0.15], [qx - hw * 0.5, yo - hh * 0.55], [qx - hw * 0.15, yo - hh * 0.72]], 'none', '#ffffff', 2.4, true);
+          [[0.8, -0.3, 1.5], [0.78, 0.25, 1.1]].forEach(fol);
+          nums.push({ x: qx * g, y: yo, n: q.n, c: q.c });
+        } else {
+          [[-0.55, -0.1, 3.2], [-0.2, 0.34, 3], [0.14, -0.36, 3.1], [0.5, 0.1, 3.3], [-0.24, -0.45, 2.3], [0.14, 0.12, 2.4], [0.34, 0.5, 2], [-0.54, 0.36, 2]].forEach(fol);
+          add(this.elipse(xo - rx * 0.05, yo - ry * 0.05, rx * 0.14, ry * 0.18), '#f0cf8a', '#b08d4c', 0.8);
+        }
+      }
+      if (peg && !v.no) {
+        const oculto = (P, f, o) => fr.push({ P: X(P), f, o, s: '#5d4326', w: 1.4, da: '5 4' });
+        oculto(this.elipse(xo, yo, rx, ry), '#ffe9bd', 0.16);
+        if (q) oculto(this.elipse(xo + (rx - q.d[2] / 2 - 2) * 0.5, yo, q.d[2] / 2, q.d[0] / 2), q.c, 0.34);
+      }
+      if (!v.no && !adh.length && loc === 'fosa') nC.push([xo * g, yo + ry + 5, 'Ovario']);
+      nC.push([(xo - rx * 0.1) * g, (po ? yo - ry - po.d[1] - 3 : top) - 21, h0 || falta || curva ? '' : 'Trompa']);
+      const hebras = (p0, p1, dx, dy) => [-1.5, -0.5, 0.5, 1.5].forEach((k) => linea(fr, X([[p0[0] + k * dx * 1.2, p0[1] + k * dy * 1.2], [p1[0] + k * dx * 0.7, p1[1] + k * dy * 0.7]]), '#6f4a58', 1.4));
+      if (hay('torus')) hebras([0.5, Lb], [xo - rx + 2.5, yo], 0, 3);
+      if (hay('utero')) hebras([ancho(PA, yo) - 3, yo], [xo - rx + 3, yo], 0, 3.2);
+      if (hay('usl')) { add(this.tubo([[cx * 0.7, Lb + 3], [cx + 6, Lb + D.Lc * 0.55], [cx + 13, L + 2]], 1.3, 1.8), '#e9d6cc', '#9c7a6c', 1); hebras([cx + 4, Lb + D.Lc * 0.4], [xo - rx + 3, yo + ry * 0.3], 1.2, 2.4); }
+      if (hay('ovario') && g > 0) hebras([-(xo - rx) - 2, yo], [xo - rx + 2, yo], 0, 3);
+      if (hay('pared')) { add(this.tubo([[pared + 3, yo - ry - 10], [pared, yo], [pared + 3, yo + ry + 10]], 2.4, 2.4), '#e3c9b8', '#8c6a4f', 1.2); hebras([xo + rx - 2, yo], [pared - 1.5, yo], 0, 3.2); nC.push([g * pared, yo + ry + 15, 'Pared pélvica']); }
+      if (hay('recto') || hay('sigmoides')) {
+        const bx = xo + rx * 0.2, by = yo + ry + 9;
+        add(this.tubo([[bx - 13, by + 8], [bx - 3, by], [bx + 9, by + 1], [bx + 17, by + 9]], 4.4, 4.4), '#efd5c4', '#8c6a4f', 1.2);
+        add(this.suave([[bx - 13, by + 8], [bx - 3, by], [bx + 9, by + 1], [bx + 17, by + 9]], true), 'none', '#d9ab96', 3, true);
+        hebras([xo, yo + ry - 2], [bx, by - 3.5], 3, 0);
+        nC.push([g * (bx + 2), by + 11, hay('recto') ? 'Recto' : 'Sigmoides']);
+      }
+      const rot = adh.length ? 'Ovario adherido' : { retro: 'Ovario retrouterino', lateral: 'Ovario lateral', alto: 'Ovario alto', adosado: 'Ovario adosado', fondo: 'Ovario en fondo' }[loc];
+      if (rot && !v.no) nC.push([g * (xo + rx * 0.2), loc === 'lateral' && !adh.length ? yo + ry + 5 : yo - ry - 5, rot]);
+      if (po) {
+        const px0 = xo - rx * 0.2, py0 = top - po.d[1] / 2 - 1.5;
+        add(this.elipse(px0, py0, po.d[0] / 2, po.d[1] / 2), po.c, '#22303a', 1.6);
+        add([[px0 - po.d[0] * 0.32, py0 - po.d[1] * 0.08], [px0 - po.d[0] * 0.22, py0 - po.d[1] * 0.3], [px0 - po.d[0] * 0.05, py0 - po.d[1] * 0.37]], 'none', '#ffffff', 2.2, true);
+        nums.push({ x: px0 * g, y: py0, n: po.n, c: po.c });
+      }
+    });
+    nC.push([0, L + 18, 'Vagina']);
+    if (!(D.mul && D.mul.tipo === 'Agenesia')) nC.push([0, -6, 'Útero'], [cx + 14, Lb + D.Lc * 0.45, 'Cérvix']);
+    /* fondo sagital: vejiga, vagina, recto */
+    const i0 = sag(0, Lb), c0 = sag(0, L - 5), mas = (P, o) => P.map((k) => [k[0] + o[0], k[1] + o[1]]);
+    const rec = Math.max(34, b + 8) + (sg < 0 ? 22 : 0);
+    const dS = [], ret = sg < 0 ? 16 : 0, I = (P) => mas(P, i0), K = (P) => mas(P, c0), B0 = (P) => mas(P, [i0[0] - ret, i0[1]]);
+    const liso = (P) => this.suave(P, true);
+    const conducto = (P, w0, w1, f, st, luz, wl, pliegue) => {
+      dS.push({ P: this.tubo(P, w0, w1), f, s: st, w: 1.2 });
+      const C = this.suave(P, true);
+      dS.push({ P: this.tubo(P, w0 * wl, w1 * wl), f: luz, s: st, w: 0.6 });
+      for (let i = 3; i < C.length - 2; i += 3) { const u = C[i + 1], z = C[i - 1], d = Math.hypot(u[0] - z[0], u[1] - z[1]) || 1, nx = -(u[1] - z[1]) / d, ny = (u[0] - z[0]) / d, w = w0 + (w1 - w0) * Math.pow(i / C.length, 2);
+        [1, -1].forEach((l2) => linea(dS, [[C[i][0] + nx * w * l2 * 0.92, C[i][1] + ny * w * l2 * 0.92], [C[i][0] + nx * w * l2 * 0.4 + (u[0] - z[0]) / d * 1.2, C[i][1] + ny * w * l2 * 0.4 + (u[1] - z[1]) / d * 1.2]], pliegue, 0.9, 0.8)); }
+    };
+    /* recto y canal anal */
+    conducto(I([[rec + 7, -32], [rec + 5, -12], [rec - 3, 8], [rec - 14, 26], [rec - 19, 38]]), 8, 5.5, '#efd5c4', '#8c6a4f', '#d9ab96', 0.45, '#a9745e');
+    /* uretra, vejiga y vagina */
+    conducto(K([[1.5, -7], [-1, 2], [-4.5, 10], [-7, 16]]), cz * 0.72 + 2.6, cz * 0.6 + 1.6, '#efb0aa', '#7a3f42', '#c96d76', 0.66, '#96444e');
+    for (let k = 0; k < 8; k++) dS.push({ P: K(this.elipse(-7.4, 17, cz * 0.9 + 4 - k * 0.5, 7 - k * 0.7)), f: '#ffffff', o: 0.2, s: 'none' });
+    const V0 = [[-58, 37], [-50, 25], [-34, 19], [-18, 27], [-15, 37], [-24, 45], [-34, 48], [-49, 46]], vc = [-35, 34];
+    dS.push({ P: B0(this.suave(V0)), f: '#f3cfc6', s: '#8d4a50', w: 1.3 });
+    dS.push({ P: B0(this.suave(V0.map((q) => [vc[0] + (q[0] - vc[0]) * 0.74, vc[1] + (q[1] - vc[1]) * 0.68]))), f: 'url(#gVej)', s: '#5d87a8', w: 1 });
+    linea(dS, B0(liso([[-48, 33], [-40, 29], [-33, 31], [-26, 28], [-21, 33]])), '#8fb4d1', 0.8);
+    const frS = [];
+    ['D', 'I'].forEach((k) => {
+      const adh = [].concat((D.adh || {})[k] || []), loc = (D.loc || {})[k], hay = (t) => adh.indexOf(t) >= 0;
+      if (!(hay('torus') || hay('usl') || hay('ovario') || loc === 'retro')) return;
+      const v = (D.ov || {})[k] || { d: [32, 20, 24] }, q = v.q, rz = Math.max(v.d[1] / 2, q ? q.d[1] / 2 + 3 : 0), ry2 = Math.max(v.d[0] / 2 * 0.8, q ? q.d[0] / 2 + 2 : 0);
+      const yy = hay('usl') ? Lb + 9 : hay('torus') ? Lb + 3 : Lb * 0.82, borde = ancho(PB, yy), c = sag(borde + rz + (adh.length ? 1.5 : 0.5), yy);
+      dS.push({ P: this.elipse(c[0], c[1], rz, ry2), f: 'url(#gOv)', s: '#8a6a35', w: 1.3 });
+      if (q) dS.push({ P: this.elipse(c[0], c[1], q.d[1] / 2, q.d[0] / 2), f: q.c, s: '#22303a', w: 1.3 });
+      else [[-0.45, -0.1, 2.4], [0.3, -0.35, 2], [0.15, 0.35, 2.6], [-0.2, 0.45, 1.4]].forEach((f) => dS.push({ P: this.elipse(c[0] + f[0] * rz, c[1] + f[1] * ry2, f[2], f[2]), f: 'url(#gFol)', s: '#a8854a', w: 0.9 }));
+      if (adh.length) [-6, -2, 2, 6].forEach((d) => linea(frS, [sag(borde - 2, yy + d), sag(borde + 5, yy + d * 0.7)], '#6f4a58', 1.4));
+      nS.push([c[0] + 2, c[1] - ry2 - 6, adh.length ? 'Ovario adherido' : 'Ovario retrouterino']);
+    });
+    const u9 = sag(-b - 7, Lb * 0.25), c9 = sag(cz + 13, Lb + D.Lc * 0.62);
+    nS.push([i0[0] - 36 - ret, i0[1] + 36, 'Vejiga'], [i0[0] + rec + 3, i0[1] - 34, 'Recto'], [u9[0], u9[1], 'Útero'], [c9[0], c9[1], 'Cérvix'], [c0[0] - 19, c0[1] + 22, 'Vagina']);
+    if (sg < 0 && b > 35) for (let i = nS.length - 1; i >= 0; i--) if (['Recto', 'Sacro', 'Útero'].includes(nS[i][2])) nS.splice(i, 1);
+    /* adenomiosis, istmocele y DIU */
+    const xC = [], xS = [], aC = [], aS = [], banda = (P, f1, f2, ya, yb, g) => { const A = [], B = []; for (let i = 0; i <= 12; i++) { const y = ya + (yb - ya) * i / 12, c = (f1(y) + f2(y)) / 2, w = (f2(y) - f1(y)) / 2 * Math.pow(Math.sin(Math.PI * (i + 0.4) / 12.8), 0.35); A.push([g * (c - w), y]); B.unshift([g * (c + w), y]); } return A.concat(B); };
+    if (D.ad) {
+      const mete = (Q, P, S, ei, g) => {
+        const ya = Lb * 0.16, yb = Lb * 0.8, lo = (y) => ei(y) + 3, hi = (y) => ancho(P, y) - 2.5;
+        Q.push({ P: banda(P, lo, hi, ya, yb, g), f: '#9b5fb0', o: 0.38, s: 'none' });
+        for (let i = 0; i < 13; i++) { const y = ya + 3 + (yb - ya - 6) * i / 12, t = [0.25, 0.7, 0.45, 0.85, 0.15, 0.6][i % 6], r = [1.5, 0.9, 1.2, 0.8][i % 4]; Q.push({ P: this.elipse(g * (lo(y) + (hi(y) - lo(y)) * t), y, r, r), f: '#ffffff', o: 1, s: '#5e2b73' }); }
+      };
+      D.ad.loc.forEach((k) => {
+        if (k === 'Posterior' || k === 'Anterior') { mete(aS, PB, SZ, () => e, k === 'Anterior' ? -1 : 1); }
+        if (k === 'Lateral derecha' || k === 'Lateral izquierda') mete(aC, PA, SX, (y) => Math.max(cavAncho(y), 3), k === 'Lateral derecha' ? -1 : 1);
+      });
+      if (!aC.length) { mete(aC, PA, SX, (y) => cavAncho(y), -1); mete(aC, PA, SX, (y) => cavAncho(y), 1); }
+    }
+    if (D.ist) {
+      const k = D.ist;
+      xS.push({ P: [[-0.5, Lb - k.L / 2], [-1 - k.prof, Lb - 0.5], [-1 - k.prof, Lb + 1], [-0.5, Lb + k.L / 2]], f: '#ffe14d', s: '#a34700', w: 1.8 });
+      xC.push({ P: this.elipse(0, Lb, k.ancho / 2, k.L / 2), f: '#ffe14d', s: '#a34700', w: 1.8 });
+    }
+    if (D.diu) {
+      const y = m + 3 + (D.diu === 'fondo' ? h * 0.55 : 0), br = D.diu === 'fondo' ? 6 : Math.max(6, a0 * 0.5), y2 = Math.min(y + 32, Lb + 8);
+      [['#ffffff', 5.5], ['#12343b', 3]].forEach((c) => {
+        xC.push({ P: [[-br, y + 1], [0, y], [br, y + 1]], f: 'none', s: c[0], w: c[1], ab: true }, { P: [[0, y], [0, y2]], f: 'none', s: c[0], w: c[1], ab: true });
+        const N = []; for (let k = y; k <= y2; k += 2) N.push([corr(SZ, k), k]); xS.push({ P: N, f: 'none', s: c[0], w: c[1], ab: true });
+      });
+      xC.push({ P: [[-0.6, y2], [-1.6, L + 7]], f: 'none', s: '#12343b', w: 1, ab: true }, { P: [[0.6, y2], [1.4, L + 7]], f: 'none', s: '#12343b', w: 1, ab: true });
+    }
+    const V = [
+      { k: 'x', nombre: 'Vista de frente (corte coronal)', iz: 'D', de: 'I', W: 660, H: 400, M: cor, cu: fuera(a, cx), cav: cavC, fo: fC, nom: nC, ex: xC, ad: aC },
+      { k: 'z', nombre: 'Vista de lado (corte sagital)', iz: 'Anterior', de: 'Posterior', W: 420, H: 400, M: sag, cu: fueraS(b, cz), cav: cavS, fo: fS, nom: nS, ex: xS, ad: aS }
+    ];
+    /* malformaciones müllerianas: cambian el contorno y la cavidad en la vista de frente */
+    let MU = null;
+    if (D.mul) {
+      const k = D.mul.tipo, g = D.mul.lado === 'Derecho' ? -1 : 1, C = (P) => this.suave(P), esp = (P) => P.map((q) => [-q[0], q[1]]).reverse();
+      const horario = (P) => { let t = 0; P.forEach((q, i) => { const r = P[(i + 1) % P.length]; t += q[0] * r[1] - r[0] * q[1]; }); return t < 0 ? P.slice().reverse() : P; };
+      const med = (yd) => this.espejo([[0, yd], [a0 * 0.2, yd - (yd - m) * 0.55], [a0 * 0.62, m - 1], [a0 * 0.44, m + h * 0.42], [a0 * 0.15, m + h * 0.78], [1.6, Lb], [2.6, Lb + D.Lc * 0.5], [1.4, L - 1], [0, L - 0.6]]);
+      const normal = this.espejo(fuera(a, cx));
+      MU = { cu: [normal], cav: [cavC], ex: [], nom: [] };
+      if (k === 'Arcuato') MU.cav = [med(m + (D.mul.ind || 7))];
+      if (k === 'Septado parcial') MU.cav = [med(m + (D.mul.ind || 17))];
+      if (k === 'Septado completo') { const P = C([[0.9, m + 4], [a0 * 0.3, m], [a0 * 0.62, m - 1], [a0 * 0.42, m + h * 0.45], [2.8, Lb], [3, Lb + D.Lc * 0.5], [2, L - 1], [0.9, L - 0.6], [0.9, Lb + D.Lc * 0.5], [0.9, Lb], [0.9, m + h * 0.5]]); MU.cav = [P, esp(P)]; }
+      if (k === 'Bicorne') {
+        const n = D.mul.ext || 16, H = fuera(a, cx);
+        MU.cu = [this.espejo([[0, n], [a * 0.18, n * 0.55], [a * 0.5, -1], [a * 0.86, -1], [a * 1.06, Lb * 0.14]].concat(H.slice(4)))];
+        MU.cav = [med(m + n + 4)];
+      }
+      if (k === 'Didelfo') {
+        const c0 = a * 0.72, c1 = cx * 0.9, w = a * 0.55;
+        const B = C([[c0, -1], [c0 + w * 0.7, Lb * 0.07], [c0 + w * 0.8, Lb * 0.28], [c1 + w * 0.75, Lb * 0.66], [c1 + cx * 0.8, Lb], [c1 + cx * 0.8, L - 4], [c1, L], [c1 - cx * 0.8, L - 4], [c1 - cx * 0.8, Lb], [c0 - w * 0.85, Lb * 0.48], [c0 - w * 0.8, Lb * 0.12]]);
+        const K = C([[c0 - a0 * 0.24, m], [c0, m + 1.5], [c0 + a0 * 0.24, m - 1], [c0 * 0.8 + c1 * 0.2, m + h * 0.4], [c1 + 1.5, Lb], [c1 + 1.6, L - 1], [c1 - 1.2, L - 1], [c1 - 1.2, Lb], [c0 * 0.6 + c1 * 0.4, m + h * 0.45]]);
+        MU.cu = [B, esp(B)]; MU.cav = [K, esp(K)];
+      }
+      const rud = (s0) => C(this.elipse(0, 0, 1, 1).filter((q, i) => i % 6 === 0).map((q) => [s0 * a * 0.78 + q[0] * a * 0.24, Lb * 0.34 + q[1] * Lb * 0.17]));
+      if (k === 'Unicorne') {
+        const X = (P) => P.map((q) => [q[0] * g, q[1]]);
+        MU.cu = [C(X([[a * 0.72, -2], [a * 0.95, Lb * 0.1], [a * 0.68, Lb * 0.45], [cx * 1.1, Lb * 0.82], [cx, Lb + D.Lc * 0.4], [cx * 0.95, L - 4], [0, L], [-cx * 0.95, L - 4], [-cx, Lb + D.Lc * 0.4], [-cx, Lb * 0.88], [-a * 0.12, Lb * 0.55], [a * 0.22, Lb * 0.14]]))];
+        MU.cav = [C(X([[a * 0.7, m * 0.55], [a * 0.66, m + 2], [a * 0.28, Lb * 0.55], [2, Lb], [2.2, L - 1], [-1.4, L - 1], [-1.6, Lb], [-a * 0.02, Lb * 0.56], [a * 0.36, Lb * 0.24]]))];
+        const c = D.mul.cuerno;
+        if (c && c !== 'no') {
+          MU.cu.push(rud(-g), X([[-a * 0.66, Lb * 0.34], [-cx * 0.4, Lb * 0.66], [-cx * 0.4, Lb * 0.84], [-a * 0.7, Lb * 0.46]]));
+          if (c !== 'sin') MU.cav.push(C(this.elipse(-g * a * 0.78, Lb * 0.34, a * 0.09, Lb * 0.09).filter((q, i) => i % 6 === 0)));
+          if (c === 'com') MU.cav.push(X([[-a * 0.76, Lb * 0.34], [-a * 0.04, Lb * 0.64], [-a * 0.04, Lb * 0.69], [-a * 0.8, Lb * 0.39]]));
+          MU.nom.push([-g * a * 0.8, Lb * 0.34 - Lb * 0.24, 'Cuerno rudimentario']);
+        }
+      }
+      if (k === 'Accesorio (ACUM)') {
+        const x = g * a * 0.64, y = Lb * 0.44, r = (D.mul.d || 16) / 2;
+        MU.ex.push({ P: this.elipse(x, y, r, r), f: '#e9968f', s: '#7a3f42', w: 1.6 }, { P: this.elipse(x, y, r * 0.55, r * 0.55), f: '#7b4a2e', s: '#22303a', w: 1.2 });
+      }
+      if (k === 'Agenesia') { MU.cu = [rud(-1), rud(1)]; MU.cav = []; }
+      MU.cu = MU.cu.map(horario); MU.cav = MU.cav.map(horario);
+      V[0].nom = nC.concat(MU.nom); V[0].ex = xC.concat(MU.ex);
+    }
+    const meter = (P, d) => { let A = 0; P.forEach((q, i) => { const r = P[(i + 1) % P.length]; A += q[0] * r[1] - r[0] * q[1]; }); const k = A > 0 ? 1 : -1;
+      return P.map((q, i) => { const u = P[(i + 2) % P.length], v = P[(i - 2 + P.length) % P.length], l = Math.hypot(u[0] - v[0], u[1] - v[1]) || 1; return [q[0] - k * (u[1] - v[1]) / l * d, q[1] + k * (u[0] - v[0]) / l * d]; }); };
+    /* fibras que siguen el contorno y envuelven el fondo */
+    const fib = (P, dentro) => { const Q = [];
+      if (P === null) return Q;
+      [4.4, 6.6, 8.8, 11, 13.2, 15.6].forEach((d, j) => { let run = [], n = 0;
+        meter(P, d).forEach((q, i) => {
+          const ok = P.every((w, h) => h % 2 || Math.hypot(w[0] - q[0], w[1] - q[1]) > d - 0.5) && q[1] > 2.5 && q[1] < Lb + D.Lc * 0.75 && Math.abs(q[0]) > dentro(q[1]) + 1.4 && true;
+          if (ok && ++n % (26 + j * 3) !== 0) run.push(q); else { if (run.length > 3) Q.push(run); run = []; }
+        }); if (run.length > 3) Q.push(run); });
+      return Q; };
+    const contC = this.espejo(fuera(a, cx)), contS = this.espejo(fueraS(b, cz));
+    V[0].fi = D.mul ? [] : fib(contC, (y) => y < m + 1 ? (y > m - 4 ? a0 * 0.6 : 0) : Math.max(cavAncho(y), 2.6)); V[1].fi = fib(contS, (y) => y < m ? 0 : y < Lb ? e + 1.2 : 2);
+    V[0].lente = D.mul || m < 9 ? [] : [this.suave([[-a0 * 0.64, m - 1.6], [-a0 * 0.34, m * 0.42], [0, 4], [a0 * 0.34, m * 0.42], [a0 * 0.64, m - 1.6], [a0 * 0.3, m - 2.8], [0, m - 3], [-a0 * 0.3, m - 2.8]])];
+    V[1].lente = []; V[0].meter = meter; V[1].meter = meter;
+    if (V[0].lente.length) [0.34, 0.54, 0.72].forEach((t, j) => V[0].fi.push(this.suave([[-a0 * 0.45, m - 2.2 - (m - 6) * t * 0.35], [-a0 * 0.15, 4 + (m - 7) * t + 0.6], [a0 * 0.15, 4 + (m - 7) * t], [a0 * 0.45, m - 2.4 - (m - 6) * t * 0.35]], true)));
+    const plicas = []; for (let y = Lb + 4; y < L - 5; y += 3.4) [-1, 1].forEach((g2) => plicas.push([[g2 * 0.5, y + 1.2], [g2 * 1.6, y + 0.8], [g2 * 2.7, y - 0.4]]));
+    V[0].pl = D.mul ? [] : plicas; V[1].pl = D.mul ? [] : plicas; V[1].deco = dS; V[0].frente = fr; V[1].frente = frS;
+    V.forEach((v) => {
+      const mp = (P) => P.map((q) => v.M(q[0], q[1])), lat = v.k === 'x';
+      v.pc = mp(this.espejo(v.cu));
+      v.cus = lat && MU ? MU.cu : [this.espejo(v.cu)]; v.cvs = lat && MU ? MU.cav : [v.cav];
+      v.E = les.map((l) => {
+        const u = lat ? l.x : l.z, r = lat ? l.rx : l.rz, c = v.M(u, l.y), f = lat ? 0 : ang(l.y), C = Math.cos(f), S = Math.sin(f);
+        const el = (g) => this.elipse(0, 0, r + g, l.ry + g).map((q) => [c[0] + q[0] * C + q[1] * S, c[1] - q[0] * S + q[1] * C]);
+        let sub = null;
+        if (l.sub) {
+          const lim = lat ? (l.p === 'Lateral' ? cavAncho(l.y) + 1 : 1e4) : (l.p === 'Anterior' || l.p === 'Posterior' ? e + 1.5 : 1e4), gg = Math.sign(u) || 1;
+          sub = this.elipse(0, 0, r + 2.2, l.ry + 2.2).filter((q) => l.t === 'P' || l.f === '0' || gg * (u + q[0]) <= lim).map((q) => [c[0] + q[0] * C + q[1] * S, c[1] - q[0] * S + q[1] * C]);
+        }
+        return { l, u, r, c, P: el(0), H: l.halo ? el(2) : null, sub, f };
+      });
+      const T = v.pc.concat(...v.cus.map(mp), ...v.fo.map((q) => q.P), lat ? [] : [[c0[0] - 26, c0[1] + 24], [i0[0] + rec + 10, i0[1] - 24], [i0[0] - 62 - ret, i0[1] + 36]], ...v.E.map((q) => q.H || q.P)), X = T.map((q) => q[0]), Y = T.map((q) => q[1]);
+      v.B = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; v.mp = mp;
+    });
+    let fit = { s: V.map((v) => Math.min(3.5, (v.W - 24) / (v.B[2] - v.B[0]), (v.H - 88) / (v.B[3] - v.B[1]))), B: V.map((v) => v.B) };
+    if (this.fijo) fit = this.fijo;
+    const g = this.props.letra || 1, n1 = (q) => Math.round(q * 10) / 10;
+    const vista = this.props.vista;
+    const vistas = V.map((v, vi) => {
+      const s = fit.s[vi], paso = [10, 20, 50].find((q) => q * s >= 34) || 50, B = fit.B[vi], T = (q) => [v.W / 2 + (q[0] - (B[0] + B[2]) / 2) * s, 26 + (v.H - 40) / 2 + (q[1] - (B[1] + B[3]) / 2) * s];
+      const ruta = (P, ab) => 'M' + P.map((q) => T(q).map(n1).join(' ')).join('L') + (ab ? '' : 'Z');
+      const toma = (l) => (ev) => { ev.preventDefault(); ev.currentTarget.setPointerCapture(ev.pointerId); this.fijo = fit; this.ini = { id: l.id, x: ev.clientX, y: ev.clientY, o: off[l.id] || { x: 0, y: 0, z: 0 }, f: v.k === 'z' ? ang(l.y) : 0, w: ev.currentTarget.ownerSVGElement.getBoundingClientRect().width }; };
+      const mueve = (l) => (ev) => {
+        const i = this.ini; if (!i || i.id !== l.id) return;
+        const k = v.W / i.w / s, dx = (ev.clientX - i.x) * k, dy = (ev.clientY - i.y) * k, C = Math.cos(i.f), S = Math.sin(i.f), du = dx * C - dy * S, dv = dx * S + dy * C;
+        this.setState((e0) => ({ off: { ...e0.off, [l.id]: v.k === 'x' ? { ...i.o, x: i.o.x + du, y: i.o.y + dv } : { ...i.o, z: i.o.z + du, y: i.o.y + dv } } }));
+      };
+      const suelta = () => { this.ini = null; this.fijo = null; this.forceUpdate(); };
+      const E = v.E.map((q) => {
+        const P = q.l.t === 'P', plano = P || (v.k === 'x' ? q.l.p === 'Lateral' || q.l.p === 'Fúndico' : q.l.p !== 'Lateral');
+        return { d: ruta(q.P), c: q.l.c || '#1d5fd1', op: plano ? 1 : 0.78, dash: v.k === 'x' && q.l.p === 'Posterior' && !P ? '6 4' : 'none', toma: toma(q.l), mueve: mueve(q.l), suelta };
+      });
+      const manos = v.k === 'x' ? asas.map((q) => ({ d: ruta(q.P), toma: toma(q), mueve: mueve(q), suelta })) : [];
+      const tallos = v.E.filter((q) => (v.k === 'z' ? q.l.p !== 'Lateral' : q.l.p === 'Lateral' || q.l.p === 'Fúndico') && q.l.f === '7').map((q) => ({ P: [q.c, q.l.p === 'Fúndico' ? v.M(q.u, q.l.y + q.l.ry + 8) : v.M(q.u - Math.sign(q.u) * (q.r + 8), q.l.y)], w: n1(5 * s) }));
+      const t = [{ x: v.W / 2, y: 4 + 13 * g, t: 14 * g, p: 700, a: 'middle', n: v.nombre }, { x: 10, y: 10 + 38 * g, t: (v.k === 'x' ? 30 : 15) * g, p: v.k === 'x' ? 800 : 400, a: 'start', n: v.iz }, { x: v.W - 10, y: 10 + 38 * g, t: (v.k === 'x' ? 30 : 15) * g, p: v.k === 'x' ? 800 : 400, a: 'end', n: v.de }, { x: v.k === 'x' ? 12 : v.W - 12, y: v.H - 18, t: 12 * g, p: 400, a: v.k === 'x' ? 'start' : 'end', n: paso + ' mm' }];
+      const tono = (c) => { const h = parseInt((c || '#1d5fd1').slice(1), 16), L2 = 0.299 * (h >> 16) + 0.587 * (h >> 8 & 255) + 0.114 * (h & 255); return L2 > 150 ? ['#152220', '#ffffff'] : ['#ffffff', '#152220']; };
+      const marca = (q, c, n) => { const p = T(c), k = tono(q), fz = 17 * Math.min(g, 1.5); return { x: n1(p[0]), y: n1(p[1] + fz * 0.36), t: fz, n, f: k[0], s: k[1] }; };
+      const num = v.E.filter((q) => q.l.n).map((q) => marca(q.l.c, q.c, q.l.n)).concat(v.k === 'x' ? nums.filter((q) => q.n).map((q) => marca(q.c, [q.x, q.y], q.n)) : []);
+      v.nom.forEach((q) => { const c = T(q); t.push({ x: n1(Math.max(18, Math.min(v.W - 18, c[0]))), y: n1(Math.max(44, Math.min(v.H - 6, c[1] + 3))), t: 9 * g, p: 400, a: 'middle', n: q[2] }); });
+      const capa2 = (q) => ({ d: ruta(v.k === 'z' ? q.P : q.P, q.ab), f: q.f, s: q.s, w: q.w || 1, o: q.o === undefined ? 1 : q.o, da: q.da || 'none' });
+      return {
+        gx: n1(T(v.M(0, Lb * 0.4))[0] - 8), gy: n1(T(v.M(0, Lb * 0.4))[1] - 10), gr: n1(Math.max(a, L * 0.6) * s * 1.05),
+        deco: (v.deco || []).map(capa2), frente: (v.frente || []).map(capa2),
+        fibra: v.fi.map((P) => ({ d: ruta(v.mp(P), true), f: 'none', s: '#c9706c', w: 0.9, o: 0.55 })),
+        miom: v.cus.map((P) => ({ d: ruta(v.mp(v.meter(P, 2.7))) })), lente: v.lente.map((P) => ({ d: ruta(v.mp(P)) })),
+        plica: v.pl.map((P) => ({ d: ruta(v.mp(P), true), f: 'none', s: '#8d3547', w: 0.8, o: 0.55 })),
+        asas: manos, num, k: v.k, nombre: v.nombre, vb: '0 0 ' + v.W + ' ' + v.H, w: this.props.cols === '1fr' && v.k === 'z' && !vista ? '64%' : '100%',
+        fondo: v.fo.map(capa2), cuerpo: v.cus.map((P) => ruta(v.mp(P))).join(''), halos: v.E.filter((q) => q.H).map((q) => ({ d: ruta(q.H) })),
+        zona: v.cvs.map((P) => ({ d: ruta(v.mp(P.filter((q) => q[1] <= Lb + 2))) })).concat(v.E.filter((q) => q.sub && q.sub.length).map((q) => ({ d: ruta(q.sub) }))), zw: n1(3.6 * s),
+        cavs: v.cvs.map((P) => ({ d: ruta(v.mp(P)) })).concat(v.E.filter((q) => q.sub && q.sub.length).map((q) => ({ d: ruta(q.sub) }))),
+        adeno: v.ad.map((q) => ({ d: ruta(v.mp(q.P)), f: q.f, o: q.o, s: q.s })),
+        extra: v.ex.map((q) => ({ d: ruta(v.mp(q.P), q.ab), f: q.f, s: q.s, w: q.w })).concat(tallos.map((q) => ({ d: ruta(q.P, true), f: 'none', s: '#c98a83', w: q.w }))),
+        les: E, txt: t, barra: 'M' + (v.k === 'x' ? 12 : n1(v.W - 12 - paso * s)) + ' ' + (v.H - 12) + 'v6h' + n1(paso * s) + 'v-6'
+      };
+    }).filter((v) => (!vista || (vista === 'coronal') === (v.k === 'x')) && !(v.k === 'z' && D.mul && D.mul.tipo === 'Agenesia'));
+    return { vistas, cols: vista || vistas.length < 2 ? '1fr' : this.props.cols || '1.571fr 1fr' };
+  }
+};
+
+var DIAG = (function(){
+  var motor = new DiagMotor(), vistas = [], datos = null, filas = [], trazos = [], modo = "mover", color = "#c62828",
+      img = {}, pend = "", claveLista = "", lesAnt = "", ovAnt = {}, trazo = null, sec = 0;
+  var PAL = ["#1d5fd1","#1f9e5a","#f28c1c","#7d3cc0","#0f9aa8","#5c6773"];
+  function num(id){ var el = q("#" + id), v = el ? parseFloat(el.value) : NaN; return isFinite(v) && v > 0 ? v : null; }
+  function tres(a){ var d = a.filter(function(x){ return x; }); if(!d.length) return null; var m = d.reduce(function(s,x){ return s + x; }, 0) / d.length; return a.map(function(x){ return x || Math.round(m); }); }
+  function med(d){ return d ? d.map(function(x){ return fmtMed(x); }).join(" x ") + " mm" : "sin medidas"; }
+  function vol(d){ return d ? d[0]*d[1]*d[2] : 0; }
+  function cap(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; }
+
+  /* lee el formulario; devuelve null si el estudio no tiene nada que dibujar */
+  function leer(){
+    var D = { les:[], ov:{}, loc:{}, hs:{}, po:{} }, F = [], otros = [], hay = false;
+    var ap = num("ut_AP"), t = num("ut_T"), lb = num("ut_L"), lc = num("cx_longitud"), e = num("e_grosor");
+    D.Lc = lc || 30; D.L = (lb || 48) + D.Lc; D.A = ap || 42; D.T = t || 54; D.E = e || 8;
+    D.medidas = !!(lb && ap && t);
+    D.pos = /^Retro/.test(radioVal("posicionBase")) ? "ret" : "ant";
+
+    var U = [];
+    if(radioVal("miomasSiNo") === "si") datosMiomas().forEach(function(m){
+      var d = tres(m.d.map(function(x){ return parseFloat(x) || 0; }));
+      U.push({ t:"M", p:m.p || "Anterior", a:m.a || "Medio", l:m.l || "Central", f:m.f || "4", d:d || [15,15,15], me:parseFloat(m.me) || 0, v:vol(d),
+        h:"Mioma" + (m.f ? " (FIGO " + m.f + ")" : ""), u:cap([m.p, m.a, m.l].filter(Boolean).join(", ").toLowerCase()) || "Sin ubicación precisada", m:med(d) });
+    });
+    if(radioVal("e_lesionSiNo") === "si") datosLesionesEndo(q("#eLesList")).forEach(function(x){
+      var d = tres(x.d.map(function(v){ return parseFloat(v) || 0; })), mio = x.t === "Mioma submucoso";
+      var p = x.pared === "Posterior" ? "Posterior" : x.pared === "Anterior" ? "Anterior" : /^Lateral/.test(x.pared) ? "Lateral" : "Fúndico";
+      var a = /superior/.test(x.alt) ? "Alto" : /inferior|Istmo/.test(x.alt) ? "Bajo" : /Canal/.test(x.alt) ? "Cervical" : "Medio";
+      var l = /derech/i.test(x.pared + " " + x.cu) ? "Derecho" : /izquierd/i.test(x.pared + " " + x.cu) ? "Izquierdo" : "Central";
+      U.push({ t:mio ? "M" : "P", p:p, a:a, l:l, f:mio ? (x.figo || "0") : "", d:d || [10,8,10], v:vol(d),
+        h:x.t || "Lesión intracavitaria", u:[x.pared, x.alt, x.cu].filter(Boolean).join(", ") || "Cavidad endometrial", m:med(d) });
+    });
+    U.sort(function(a,b){ return b.v - a.v; });
+    var n = 0;
+    U.forEach(function(x){
+      x.n = ++n; x.c = PAL[(n-1) % PAL.length]; x.id = "u" + n; hay = true;
+      D.les.push(x); F.push({ n:x.n, c:x.c, h:x.h, u:x.u, m:x.m });
+    });
+
+    ["D","I"].forEach(function(k){
+      var lado = k === "D" ? "derecho" : "izquierdo", vis = radioVal("ov_vis_" + k) || "si";
+      var d = tres([num("ov_L_" + k) || 0, num("ov_AP_" + k) || 0, num("ov_T_" + k) || 0]) || [30,20,24];
+      var est = radioVal("tr_est_" + k);
+      if(est && est !== "sin" && typeof TR_NOMBRE !== "undefined" && TR_NOMBRE[est]){
+        var td = tres([num("tr_d1_" + k) || 0, num("tr_d2_" + k) || 0, num("tr_d3_" + k) || 0]);
+        D.hs[k] = { d:td ? [Math.max.apply(0,td), Math.min.apply(0,td)] : [40,15], c:"#9db2ee", n:++n };
+        F.push({ n:n, c:"#9db2ee", h:TR_NOMBRE[est], u:"Trompa " + (k === "D" ? "derecha" : "izquierda"), m:med(td) }); hay = true;
+      }
+      if(radioVal("pq_si_" + k) === "si"){
+        var pd = tres([num("pq_d1_" + k) || 0, num("pq_d2_" + k) || 0, num("pq_d3_" + k) || 0]);
+        D.po[k] = { d:pd || [20,20,20], c:"#9fdcbc", n:++n };
+        F.push({ n:n, c:"#9fdcbc", h:"Quiste paraovárico", u:"Lado " + lado, m:med(pd) }); hay = true;
+      }
+      var o = { d:d };
+      if(vis !== "si"){ o.no = true; D.ov[k] = o; if(vis === "oof"){ hay = true; otros.push({ h:"Ovario " + lado, u:"Ausente (ooforectomía)", m:"" }); } return; }
+      var loc = radioVal("ov_loc_" + k) || "fosa", otra = (q("#ov_locOtra_" + k) || {}).value || "", txt = "";
+      if(loc === "otra"){ loc = /fondo (del )?[uú]ter|fondo uterino/i.test(otra) ? "fondo" : /douglas|detr[aá]s|retro|saco posterior/i.test(otra) ? "retro" : "fosa"; txt = otra.trim(); }
+      var fijo = radioVal("ov_mov_" + k) === "no";
+      D.loc[k] = loc;
+      if(loc !== "fosa" || txt || fijo){
+        var u = txt || { fosa:"En fosa ovárica", retro:"Retrouterino", lateral:"Lateral al útero", alto:"En posición alta", adosado:"Adosado al útero" }[loc];
+        hay = true; otros.push({ h:"Ovario " + lado, u:cap(u) + (fijo ? ", no móvil" : ""), m:med(d) });
+      }
+      var Q = [];
+      qa("#ov_hallazgos_" + k + " .g-subgrid").forEach(function(w){
+        var imp = w.querySelector(".h_impresion").value, tipo = w.querySelector(".h_tipo").value;
+        var ld = tres([".h_d1",".h_d2",".h_d3"].map(function(c){ return parseFloat(w.querySelector(c).value) || 0; }));
+        var es = /Endometrioma/.test(imp) ? "endometrioma" : /Teratoma/.test(imp) ? "teratoma" : /simple|seroso|Paraov/i.test(imp) || (!imp && tipo === "unilocular") ? "simple" : "otro";
+        var c = es === "endometrioma" ? "#7b4a2e" : es === "teratoma" ? "#c2447f" : es === "simple" ? "#7fcbe6" : "#b9a04c";
+        var nombre = imp && imp !== "No clasificable" && imp !== "Otro" ? imp : "Lesión " + tipo;
+        if(imp === "Hidrosálpinx"){ D.hs[k] = { d:ld ? [Math.max(ld[0],ld[1],ld[2]), Math.min(ld[0],ld[1],ld[2])] : [40,15], c:"#9db2ee", n:++n }; c = "#9db2ee"; }
+        else if(imp === "Paraovárico"){ D.po[k] = { d:ld || [20,20,20], c:"#9fdcbc", n:++n }; c = "#9fdcbc"; }
+        else Q.push({ d:ld || [20,20,20], c:c, tipo:es, v:vol(ld), h:nombre, m:med(ld) });
+        if(imp === "Hidrosálpinx" || imp === "Paraovárico") F.push({ n:n, c:c, h:nombre, u:"Lado " + lado, m:med(ld) });
+        hay = true;
+      });
+      Q.sort(function(a,b){ return b.v - a.v; });
+      Q.forEach(function(x, i){ x.n = ++n; F.push({ n:x.n, c:x.c, h:x.h, u:"Ovario " + lado, m:x.m + (i ? " (no dibujada)" : "") }); });
+      if(Q.length) o.q = Q[0];
+      D.ov[k] = o;
+
+    });
+
+    if(radioVal("adenoSiNo") === "si" && (checkedVals("#adenoDir").length || checkedVals("#adenoInd").length)){
+      var al = checkedVals("#adenoLoc"); D.ad = { loc:al }; hay = true;
+      F.push({ c:"#9b5fb0", h:"Adenomiosis", u:al.join(", ") || "Miometrio", m:"" });
+    }
+    if(radioVal("istmoceleSiNo") === "si"){
+      var iL = num("ist_L"), iA = num("ist_ancho"), iP = num("ist_prof"); hay = true;
+      D.ist = { L:iL || 6, ancho:iA || 8, prof:iP || 4 };
+      F.push({ c:"#e8c400", h:"Istmocele", u:"Cicatriz de cesárea", m:[iL,iA,iP].some(Boolean) ? [iL,iA,iP].map(function(x){ return x ? fmtMed(x) : "?"; }).join(" x ") + " mm" : "sin medidas" });
+    }
+    if(radioVal("diuSiNo") === "si"){
+      D.diu = radioVal("diuPos") === "fondo" ? "fondo" : "adecuada"; hay = true;
+      F.push({ c:"#12343b", h:"DIU", u:D.diu === "fondo" ? "En el fondo" : "En adecuada posición", m:"" });
+    }
+    if(radioVal("mulSiNo") === "si"){
+      var mt = radioVal("mulTipo");
+      if(mt){
+        hay = true;
+        var lad = radioVal("mulLado");
+        if(mt !== "Otra") D.mul = { tipo:mt, lado:lad === "izquierda" ? "Izquierdo" : "Derecho", cuerno:radioVal("mulCuerno") || "no",
+          ind:num("mul_ind") || 0, ext:num("mul_ext") || 0, d:num("acum_d1") || 0 };
+        F.push({ c:"#7a3f42", h:"Malformación mülleriana", u:mt + (mt === "Unicorne" ? MUL_CUERNO[radioVal("mulCuerno")] || "" : ""), m:"" });
+      }
+    }
+    otros.forEach(function(x){ F.push({ c:"#d5ab70", h:x.h, u:x.u, m:x.m }); });
+    return hay ? { D:D, F:F } : null;
+  }
+
+  /* dibujo de una vista como texto SVG (igual en pantalla, hoja y PDF) */
+  function A(o){ return Object.keys(o).map(function(k){ return ' ' + k + '="' + esc(String(o[k] === undefined ? "" : o[k])) + '"'; }).join(""); }
+  function path(o){ return "<path" + A(o) + "/>"; }
+  function rad(id, o, stops){ return '<radialGradient id="' + id + '"' + A(o) + '>' + stops.map(function(s){ return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s.length > 2 ? ' stop-opacity="' + s[2] + '"' : "") + "/>"; }).join("") + "</radialGradient>"; }
+  function svg(v, pref, extra){
+    var u = { gradientUnits:"userSpaceOnUse", cx:v.gx, cy:v.gy, r:v.gr }, c = { cx:"40%", cy:"32%", r:"72%" };
+    var ref = function(id){ return "url(#" + pref + id + ")"; };
+    var G = function(id, o, s){ return rad(pref + id, o, s); };
+    var capa = function(L){ return L.map(function(p){ var f = String(p.f || "none").replace("url(#", "url(#" + pref);
+      return path({ d:p.d, fill:f, "fill-opacity":p.o === undefined ? 1 : p.o, stroke:p.s, "stroke-width":p.w, "stroke-dasharray":p.da && p.da !== "none" ? p.da : "", "stroke-linejoin":"round", "stroke-linecap":"round" }); }).join(""); };
+    var s = "<defs>" + G("cav", u, [[0,"#e27a86"],[1,"#b83f56"]]) + G("ut", u, [[0,"#efb4ab"],[0.55,"#dd8f87"],[1,"#c8736f"]]) + G("mi", u, [[0,"#fdebe6"],[0.55,"#f8cfc6"],[1,"#eaaaa2"]]) +
+      G("gOv", c, [[0,"#fff5de"],[0.6,"#f5dcae"],[1,"#d5ab70"]]) + G("gFol", c, [[0,"#ffffff"],[0.65,"#f4f1ea"],[1,"#cdbb98"]]) +
+      G("gBri", { cx:"36%", cy:"30%", r:"72%" }, [[0,"#ffffff",0.6],[0.35,"#ffffff",0.18],[0.75,"#ffffff",0],[1,"#000000",0.22]]) +
+      G("gTr", c, [[0,"#fbd3cb"],[1,"#e8978d"]]) + G("gLig", c, [[0,"#fbeae2"],[1,"#eccabb"]]) + G("gVej", c, [[0,"#f2f9ff"],[1,"#b9d8f0"]]) + "</defs>";
+    s += capa(v.deco) + capa(v.fondo);
+    s += path({ d:v.cuerpo, fill:ref("ut"), stroke:"#7a3f42", "stroke-width":2.8, "stroke-linejoin":"round" });
+    v.halos.forEach(function(h){ s += path({ d:h.d, fill:ref("ut"), stroke:"#7a3f42", "stroke-width":2.8 }); });
+    s += path({ d:v.cuerpo, fill:ref("ut") });
+    v.halos.forEach(function(h){ s += path({ d:h.d, fill:ref("ut") }); });
+    v.miom.forEach(function(h){ s += path({ d:h.d, fill:ref("mi"), stroke:"#b5625f", "stroke-width":1.3, "stroke-linejoin":"round" }); });
+    v.zona.forEach(function(h){ s += path({ d:h.d, fill:"#e59a93", stroke:"#e59a93", "stroke-width":v.zw, "stroke-linejoin":"round" }); });
+    s += capa(v.fibra);
+    v.lente.forEach(function(h){ s += path({ d:h.d, fill:"#fbdcd5", stroke:"#b5625f", "stroke-width":1.2 }); });
+    v.adeno.forEach(function(h){ s += path({ d:h.d, fill:h.f, "fill-opacity":h.o, stroke:h.s, "stroke-width":1.3 }); });
+    v.cavs.forEach(function(h){ s += path({ d:h.d, fill:ref("cav"), stroke:"#7d2236", "stroke-width":2.4, "stroke-linejoin":"round" }); });
+    v.cavs.forEach(function(h){ s += path({ d:h.d, fill:ref("cav") }); });
+    s += capa(v.plica);
+    s += capa(v.extra.map(function(p){ return { d:p.d, f:p.f, s:p.s, w:p.w }; }));
+    s += '<g opacity="0.88">' + capa(v.frente) + "</g>";
+    (v.asas || []).forEach(function(h, i){ s += path({ d:h.d, fill:"#000000", "fill-opacity":0, "data-asa":i, style:modo === "mover" ? "cursor:grab;touch-action:none" : "" }); });
+    v.les.forEach(function(h, i){
+      s += path({ d:h.d, fill:h.c, "fill-opacity":h.op, stroke:"#22303a", "stroke-width":1.6, "stroke-dasharray":h.dash === "none" ? "" : h.dash, "data-les":i, style:modo === "mover" ? "cursor:grab;touch-action:none" : "" });
+      s += path({ d:h.d, fill:ref("gBri"), style:"pointer-events:none" });
+    });
+    var T = function(t, f, st, w, a, x){ var o = { x:t.x, y:t.y, "font-size":t.t, "font-weight":w, "text-anchor":a, "font-family":"Helvetica, Arial, sans-serif", style:"pointer-events:none" };
+      return "<text" + A(Object.assign({}, o, { fill:st, stroke:st, "stroke-width":3 })) + ">" + esc(String(t.n)) + "</text><text" + A(Object.assign({}, o, { fill:f })) + ">" + esc(String(t.n)) + "</text>"; };
+    v.txt.forEach(function(t){ s += T(t, "#22303a", "#ffffff", t.p, t.a); });
+    v.num.forEach(function(t){ s += T(t, t.f, t.s, 800, "middle"); });
+    s += path({ d:v.barra, stroke:"#152220", "stroke-width":2, fill:"none" });
+    return s + (extra || "");
+  }
+  function lapiz(k){
+    return trazos.filter(function(t){ return t.k === k; }).map(function(t){
+      return path({ d:"M" + t.p.map(function(p){ return p[0] + " " + p[1]; }).join("L") + (t.p.length === 1 ? "l0.1 0.1" : ""), fill:"none", stroke:t.c, "stroke-width":2.6, "stroke-linecap":"round", "stroke-linejoin":"round" });
+    }).join("");
+  }
+
+  function calcular(){
+    motor.props = { datos:datos };
+    vistas = motor.renderVals().vistas;
+  }
+  function pintar(){
+    var caja = q("#dgVistas"); if(!caja || !datos) return;
+    calcular();
+    caja.innerHTML = vistas.map(function(v){
+      return '<svg class="dg-' + v.k + '" data-k="' + v.k + '" viewBox="' + v.vb + '" role="img" aria-label="' + esc(v.nombre) + '">' + svg(v, "dg" + v.k + "-", lapiz(v.k)) + "</svg>";
+    }).join("");
+  }
+  motor.alCambiar = function(){ pintar(); };
+
+  /* la hoja y el PDF usan una imagen PNG del mismo dibujo */
+  function clave(){ return JSON.stringify([datos, motor.state.off, trazos]); }
+  function rasterizar(){
+    var k = clave(); if(k === claveLista || k === pend) return;
+    pend = k; calcular();
+    Promise.all(vistas.map(function(v){
+      return new Promise(function(ok, mal){
+        var wh = v.vb.split(" ").slice(2).map(Number), im = new Image();
+        im.onload = function(){ var c = document.createElement("canvas"); c.width = wh[0]*3; c.height = wh[1]*3; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); ok({ k:v.k, src:c.toDataURL("image/png") }); };
+        im.onerror = mal;
+        im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + wh[0]*3 + '" height="' + wh[1]*3 + '" viewBox="' + v.vb + '">' + svg(v, "r" + (++sec) + "-", lapiz(v.k)) + "</svg>");
+      });
+    })).then(function(L){
+      if(k !== pend) return;
+      img = {}; L.forEach(function(o){ img[o.k] = o.src; }); claveLista = k; pend = ""; renderSheet();
+    }, function(){ pend = ""; toast("No se pudo preparar el diagrama para imprimir"); });
+  }
+  function incluye(){ var c = q("#dgIncluir"); return !!(c && c.checked && datos); }
+  function repintarHoja(){ if(incluye()) renderSheet(); }
+
+  function update(){
+    var card = q("#dgCard"); if(!card) return;
+    var r = leer();
+    datos = r ? r.D : null; filas = r ? r.F : [];
+    q("#dgVacio").classList.toggle("hide", !!r);
+    q("#dgCuerpo").classList.toggle("hide", !r);
+    if(!r){ q("#dgVistas").innerHTML = ""; return; }
+    q("#dgNota").textContent = datos.medidas ? "A escala: útero " + fmtMed(datos.L - datos.Lc) + " x " + fmtMed(datos.A) + " x " + fmtMed(datos.T) + " mm, endometrio " + fmtMed(datos.E) + " mm." : "Faltan medidas del útero: se dibuja con un tamaño de referencia.";
+    var firma = JSON.stringify(datos.les.map(function(x){ return [x.t, x.p, x.a, x.l, x.f, x.d]; }));
+    if(firma !== lesAnt){ lesAnt = firma; Object.keys(motor.state.off).forEach(function(k){ if(k.charAt(0) === "u") delete motor.state.off[k]; }); }
+    ["D","I"].forEach(function(k){ var f = JSON.stringify([datos.loc[k], datos.ov[k] && datos.ov[k].no]); if(f !== ovAnt[k]){ ovAnt[k] = f; delete motor.state.off["ov" + k]; } });
+    q("#dgTabla").innerHTML = tabla();
+    pintar();
+  }
+  function tabla(){
+    return filas.map(function(f){
+      return '<tr><td><i style="background:' + f.c + '"></i>' + (f.n || "") + "</td><td><b>" + esc(f.h) + "</b></td><td>" + esc(f.u) + "</td><td>" + esc(f.m) + "</td></tr>";
+    }).join("");
+  }
+
+  /* bloque de la hoja aparte, después de la firma */
+  function html(){
+    if(!incluye()) return "";
+    if(clave() !== claveLista){ rasterizar(); if(!img.x) return ""; }
+    var alto = page.h - page.t - page.b - ($("#letterhead").checked ? page.lh + page.lb : 0);
+    var f = Math.max(0.6, Math.min(1, (alto - filas.length*3) / 225));
+    return '<div class="dg-page"><p class="dg-tit">DIAGRAMA DEL ÚTERO Y LOS OVARIOS</p>' +
+      '<img class="dg-cor" src="' + img.x + '" style="width:' + Math.round(f*100) + '%" alt="Vista de frente">' +
+      '<div class="dg-fila">' + (img.z ? '<img class="dg-sag" src="' + img.z + '" style="width:' + Math.round(f*54) + '%" alt="Vista de lado">' : "") +
+      '<div class="dg-lista">' + filas.map(function(x){ return '<div class="dg-it"><i style="background:' + x.c + '"></i><div><b>' + (x.n ? x.n + ". " : "") + esc(x.h) + "</b><br>" + esc(x.u) + (x.m ? "<br>" + esc(x.m) : "") + "</div></div>"; }).join("") + "</div></div>" +
+      '<p class="dg-pie">' + (datos.medidas ? "Dibujo a escala según las medidas del informe. " : "") + "Es una representación para explicar los hallazgos.</p></div>";
+  }
+  function pdf(el, ctx){
+    var S = look.size, P = 0.75, cor = el.querySelector(".dg-cor"), sag = el.querySelector(".dg-sag");
+    var w = function(e){ return e.getBoundingClientRect().width * P; };
+    var lista = qa(".dg-it", el).map(function(it){
+      var i = it.querySelector("i").style.backgroundColor.match(/\d+/g), hex = "#" + i.slice(0,3).map(function(n){ return ("0" + (+n).toString(16)).slice(-2); }).join("");
+      var d = it.querySelector("div"), partes = d.innerHTML.split("<br>").map(function(t){ var x = document.createElement("span"); x.innerHTML = t; return x.textContent; });
+      return { columns:[ { width:10, canvas:[{ type:"ellipse", x:4, y:S*0.55, r1:3.5, r2:3.5, color:hex }] },
+        { width:"*", text:[{ text:partes[0] + "\n", bold:true }, { text:partes.slice(1).join("\n") }] } ], columnGap:4, fontSize:S*0.85, margin:[0,0,0,5] };
+    });
+    var st = [ { text:el.querySelector(".dg-tit").textContent, bold:true, color:look.color, alignment:"center", margin:[0,0,0,6] },
+      { image:cor.src, width:w(cor), alignment:"center" } ];
+    st.push(sag ? { columns:[ { width:w(sag), image:sag.src }, { width:"*", stack:lista } ], columnGap:10, margin:[0,8,0,0] } : { stack:lista, margin:[0,8,0,0] });
+    st.push({ text:el.querySelector(".dg-pie").textContent, fontSize:S*0.75, color:"#555555", margin:[0,6,0,0] });
+    return { stack:st, pageBreak:"before" };
+  }
+
+  function punto(svgEl, ev){
+    var m = svgEl.getScreenCTM().inverse(), p = svgEl.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; p = p.matrixTransform(m);
+    return [Math.round(p.x*10)/10, Math.round(p.y*10)/10];
+  }
+  function wire(){
+    var caja = q("#dgVistas"); if(!caja) return;
+    document.addEventListener("click", function(ev){
+      if(pend && incluye() && ev.target.closest("#btnPdf, #btnShare, #btnPrint")){ ev.preventDefault(); ev.stopImmediatePropagation(); toast("Preparando el diagrama, toque de nuevo en un momento"); }
+    }, true);
+    var arr = null;
+    caja.addEventListener("pointerdown", function(ev){
+      var s = ev.target.closest("svg"); if(!s) return;
+      if(modo === "lapiz"){
+        ev.preventDefault(); caja.setPointerCapture(ev.pointerId);
+        trazo = { k:s.dataset.k, c:color, p:[punto(s, ev)], el:s }; trazos.push(trazo); return;
+      }
+      var i = ev.target.getAttribute("data-les"), j = ev.target.getAttribute("data-asa"); if(i === null && j === null) return;
+      var v = vistas.filter(function(x){ return x.k === s.dataset.k; })[0];
+      caja.setPointerCapture(ev.pointerId); arr = i !== null ? v.les[+i] : v.asas[+j];
+      arr.toma({ preventDefault:function(){ ev.preventDefault(); }, clientX:ev.clientX, clientY:ev.clientY, pointerId:ev.pointerId, currentTarget:{ setPointerCapture:function(){}, ownerSVGElement:s } });
+    });
+    caja.addEventListener("pointermove", function(ev){
+      if(trazo){
+        var s = caja.querySelector('svg[data-k="' + trazo.k + '"]'); trazo.p.push(punto(s, ev));
+        var viejo = s.querySelector("path.dg-vivo"); if(viejo) viejo.remove();
+        var n = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        n.setAttribute("class", "dg-vivo"); n.setAttribute("d", "M" + trazo.p.map(function(p){ return p.join(" "); }).join("L"));
+        n.setAttribute("fill", "none"); n.setAttribute("stroke", trazo.c); n.setAttribute("stroke-width", "2.6"); n.setAttribute("stroke-linecap", "round"); n.setAttribute("stroke-linejoin", "round");
+        s.appendChild(n); return;
+      }
+      if(arr) arr.mueve({ clientX:ev.clientX, clientY:ev.clientY });
+    });
+    function fin(){
+      if(trazo){ delete trazo.el; trazo = null; pintar(); repintarHoja(); return; }
+      if(arr){ arr.suelta(); arr = null; repintarHoja(); }
+    }
+    caja.addEventListener("pointerup", fin); caja.addEventListener("pointercancel", fin);
+    q("#dgRecolocar").addEventListener("click", function(){ motor.setState({ off:{} }); repintarHoja(); });
+    qa("#dgModo button").forEach(function(b){ b.addEventListener("click", function(){
+      modo = b.dataset.v; qa("#dgModo button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      q("#dgLapiz").classList.toggle("hide", modo !== "lapiz"); caja.classList.toggle("lapiz", modo === "lapiz"); pintar();
+    }); });
+    qa("#dgLapiz [data-c]").forEach(function(b){ b.addEventListener("click", function(){
+      color = b.dataset.c; qa("#dgLapiz [data-c]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    }); });
+    q("#dgDeshacer").addEventListener("click", function(){ trazos.pop(); pintar(); repintarHoja(); });
+    q("#dgBorrar").addEventListener("click", function(){ trazos = []; pintar(); repintarHoja(); });
+  }
+  function clear(){
+    trazos = []; img = {}; claveLista = ""; lesAnt = ""; ovAnt = {}; pend = ""; datos = null; motor.state = { off:{} };
+    var b = q('#dgModo button[data-v="mover"]'); if(b) b.click();
+  }
+  return { update:update, html:html, pdf:pdf, wire:wire, clear:clear };
+})();
 
 /* ============================ diseño de página ============================ */
 var PKEY = "usg.page.v1";
@@ -5247,6 +5979,7 @@ function regenerarInforme(){
   if (!concManual) q('#conclusionesTexto').value = sugerenciaGin();
   q('#concAuto').classList.toggle('hide', !concManual);
   pintarPasos();
+  DIAG.update();
   if (typeof ENDO !== "undefined" && ENDO && ENDO.active()){ ENDO.update(); return; }
   if (ginPreviewManual){ renderSheet(); return; }
   var istmocele = seccionIstmocele();
@@ -5523,6 +6256,7 @@ function limpiarGin(){
   if (esProc()) procMedioInicio(study.id);
   MENO = false; if (q('#pMenoAnios')) q('#pMenoAnios').value = ''; menoSync();
   ginPreviewManual = false; concManual = false;
+  DIAG.clear();
   qa('#ginCard select[id^="mul_"]').forEach(function(x){ x.selectedIndex = 0; });
   regenerarInforme();
 }
@@ -5646,6 +6380,7 @@ function wireGinForm(){
   q('#dv_txt').addEventListener('input', function(){ q('#dv_txt').dataset.manual = "1"; });
 
   wireProc();
+  DIAG.wire();
   q('#ginCard').addEventListener('input', regenerarInforme);
   q('#ginCard').addEventListener('change', regenerarInforme);
 
@@ -9854,8 +10589,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 
 /* ============================ publicación v1.0 ============================ */
 var APP = {
-  version:"2.6", fecha:"25-dic-2026",
+  version:"2.7", fecha:"25-dic-2026",
   novedades:[
+    "2.7 · Diagrama del útero y los ovarios en los informes ginecológicos: dibujo a escala con los hallazgos, tabla por tamaño, mover las marcas y los ovarios, lápiz y hoja aparte opcional en el informe y el PDF.",
     "2.6 · Ginecológico: redacción de adenomiosis según consensos, DIU, malformaciones müllerianas con esquemas (incluye cuerno rudimentario y ACUM), endometriosis como hallazgo casual, Doppler venoso, textos por patología, márgenes y color de miomas, conclusiones automáticas y barra de avance. Mapeo: #Enzian suma diámetros, superficial con signos y longitud intestinal.",
     "2.5.1: mamas con el léxico BI-RADS v2025: componente de tejido glandular (con patrón fibroglandular), forma lobulada, mixto sólido y quístico, sin patrón posterior combinado, macro y microcalcificaciones, pseudocápsula y halo ecogénicos, Doppler avascular/interno/periférico, elastografía; microquistes agrupados, ganglio intramamario y lesión no masa; \"sugestivo de fibroadenoma\" en la conclusión; ganglios axilares con medidas, cortical y nivel siempre, y criterios v2025 (sin Bedi); BI-RADS 0 dividido.",
     "2.5: nuevo informe de ecografía de mamas: indicación con botones, tejido de fondo, lesiones por mama con el léxico BI-RADS y categoría sugerida, esquema de reloj que se dibuja con lo escrito y se puede arrastrar (sale en el informe y el PDF), ganglios axilares con la clasificación de Bedi, conclusiones y sugerencias automáticas.",
