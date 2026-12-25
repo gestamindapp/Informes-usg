@@ -269,6 +269,42 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 .dg-tabla td:first-child{white-space:nowrap}
 .dg-tabla td{padding:5px 6px;border-bottom:1px solid var(--line,#dee6e1);vertical-align:top}
 .dg-tabla i,.dg-it i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;flex:none}
+/* v2.9: imágenes del estudio */
+.sheet .im-page{color:#000}
+.sheet .im-tit{text-align:center;font-weight:600;color:var(--rc,inherit);margin:0}
+.sheet .im-sub{text-align:center;font-size:.85em;margin:0 0 8pt;padding-bottom:3pt;border-bottom:.75pt solid var(--rc,#000)}
+.sheet .im-fila{display:flex;gap:4mm}
+.sheet .im-cel{flex:none;display:flex;align-items:center;justify-content:center}
+.sheet .im-cel img{display:block;flex:none;max-width:none}
+.im-top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.im-top .btn.solid{min-height:44px;display:inline-flex;align-items:center;padding:0 16px}
+#imAdd.ocupado{opacity:.6;pointer-events:none}
+#imAdd:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+#imRes{margin-left:auto;font-size:13px;color:var(--muted)}
+#imPor button{font-weight:600;min-width:52px;background:var(--surface);color:var(--ink)}
+#imPor button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#imLista{display:grid;gap:8px}
+.im-it{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border:1px solid var(--line2);border-radius:8px;background:var(--surface2);padding:9px}
+.im-min{width:96px;height:72px;flex:none;display:flex;align-items:center;justify-content:center;background:#0b0d0d;border-radius:4px;overflow:hidden}
+.im-min img{max-width:100%;max-height:100%;display:block}
+.im-bts{display:flex;flex:1 1 280px;gap:6px}
+.im-bts .btn{min-height:44px;justify-content:center}
+.im-bts .btn:disabled{opacity:.4}
+.im-bts .warn{margin-left:auto;border-color:transparent}
+#imRec{max-width:min(760px,96vw);padding:18px}
+#imCard #imBox{border-top:0;margin-top:0;padding-top:0}
+#imRec h3{margin-bottom:12px}
+.im-marca{text-align:center;background:#0b0d0d;padding:14px;border-radius:6px;overflow:hidden}
+#imLienzo{position:relative;display:inline-block;vertical-align:top;line-height:0}
+#imCan{display:block;max-width:100%;max-height:52vh}
+#imMarco{position:absolute;border:2px solid #fff;box-shadow:0 0 0 2000px rgba(0,0,0,.6);touch-action:none;cursor:move}
+#imMarco button{position:absolute;width:44px;height:44px;padding:0;border:0;background:transparent;touch-action:none}
+#imMarco button::after{content:"";position:absolute;left:13px;top:13px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #000}
+#imMarco [data-z=ai]{left:-23px;top:-23px;cursor:nwse-resize}#imMarco [data-z=ad]{right:-23px;top:-23px;cursor:nesw-resize}
+#imMarco [data-z=bi]{left:-23px;bottom:-23px;cursor:nesw-resize}#imMarco [data-z=bd]{right:-23px;bottom:-23px;cursor:nwse-resize}
+.im-pie{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.im-pie .btn{min-height:44px}
+@media (max-width:520px){ .im-pie{display:grid;grid-template-columns:1fr 1fr} .im-pie .spacer{display:none} .im-pie .btn{justify-content:center} }
+#imTodasL{display:flex;gap:9px;align-items:center;min-height:44px}#imTodasL input{width:20px;height:20px;accent-color:var(--accent)}
 .sheet .dg-page{color:#000}
 .sheet .dg-tit{text-align:center;font-weight:600;margin:0 0 6pt}
 .sheet .dg-page img{display:block;max-width:100%;height:auto}
@@ -821,7 +857,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <header class="topbar">
   <span class="mark appmark" id="mark"><img src="data:image/png;base64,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" alt="Informes USG"></span>
   <h1><span class="tl-long">Informes de ultrasonido</span><span class="tl-short">Informes USG</span></h1>
-  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.8</button>
+  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.9</button>
   <span class="who" id="topWho"></span>
   <span class="spacer"></span>
   <button class="btn" id="btnCfg">Configuración</button>
@@ -1050,7 +1086,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
     <header><h2>Informe · Ecografía ginecológica transvaginal</h2></header>
     <div class="body">
 
-      <nav id="ginSteps" class="tv-only proc-hide" aria-label="Avance del informe"></nav>
+      <nav id="ginSteps" aria-label="Avance del informe"></nav>
 
       <div class="ind-box">
         <span class="ind-title">Indicación del estudio</span>
@@ -1500,13 +1536,6 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
         <label class="f"><span>Comentario — Evaluación dinámica</span><textarea id="c_dinamica"></textarea></label>
       </div>
 
-      <div class="sub tv-only proc-hide" id="dvSub"><h3>Doppler venoso pélvico</h3><div class="g-choices"><label><input type="radio" name="dvSiNo" value="no" checked><span>No realizado</span></label><label><input type="radio" name="dvSiNo" value="si"><span>Realizado</span></label></div><div id="dvWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">Resultado</span><div class="g-choices"><label><input type="radio" name="dvRes" value="sin" checked><span>Sin dilatación</span></label><label><input type="radio" name="dvRes" value="leve"><span>Dilatación leve</span></label><label><input type="radio" name="dvRes" value="varices"><span>Várices pélvicas</span></label></div></div>
-<label class="f"><span>Descripción (editable)</span><textarea id="dv_txt" rows="5"></textarea></label><div class="g-choices" style="margin-top:8px"><label><input type="checkbox" id="dvC1"><span>Considerar congestión pélvica</span></label><label><input type="checkbox" id="dvC2"><span>Considerar mialgia de piso pélvico</span></label></div></div></div>
-
-      <div class="sub tv-only proc-hide" id="ecSub"><h3>Endometriosis (hallazgo casual)</h3><div class="g-choices"><label><input type="radio" name="ecSiNo" value="no" checked><span>No</span></label><label><input type="radio" name="ecSiNo" value="si"><span>Sí</span></label></div><div id="ecWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">Lugar</span><div class="g-choices"><label><input type="checkbox" name="ecLoc" value="Uterosacro izquierdo"><span>Uterosacro izquierdo</span></label><label><input type="checkbox" name="ecLoc" value="Uterosacro derecho"><span>Uterosacro derecho</span></label><label><input type="checkbox" name="ecLoc" value="Torus uterino"><span>Torus uterino</span></label><label><input type="checkbox" name="ecLoc" value="Fórnix"><span>Fórnix</span></label><label><input type="checkbox" name="ecLoc" value="Parametrio"><span>Parametrio</span></label><label><input type="checkbox" name="ecLoc" value="Vejiga"><span>Vejiga</span></label><label><input type="checkbox" name="ecLoc" value="Recto-sigmoides"><span>Recto-sigmoides</span></label><label><input type="checkbox" name="ecLoc" value="Superficial (saco posterior)"><span>Superficial (saco posterior)</span></label><label><input type="checkbox" name="ecLoc" value="Superficie de ovarios"><span>Superficie de ovarios</span></label></div></div>
-<div class="g-row"><span class="g-lbl">Medida (opcional)</span><div class="row"><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d1"><em>mm</em></div><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d2"><em>mm</em></div><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d3"><em>mm</em></div></div></div>
-<label class="f"><span>Comentarios</span><textarea id="ec_com"></textarea></label></div></div>
-
       <div class="sub" id="dgCard">
         <h3>Diagrama del útero y los ovarios</h3>
         <p class="note" id="dgVacio">Estudio sin hallazgos que dibujar: no se genera diagrama.</p>
@@ -1519,6 +1548,15 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
           <p class="note" id="dgNota"></p>
         </div>
       </div>
+
+      <div class="sub tv-only proc-hide" id="dvSub"><h3>Doppler venoso pélvico</h3><div class="g-choices"><label><input type="radio" name="dvSiNo" value="no" checked><span>No realizado</span></label><label><input type="radio" name="dvSiNo" value="si"><span>Realizado</span></label></div><div id="dvWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">Resultado</span><div class="g-choices"><label><input type="radio" name="dvRes" value="sin" checked><span>Sin dilatación</span></label><label><input type="radio" name="dvRes" value="leve"><span>Dilatación leve</span></label><label><input type="radio" name="dvRes" value="varices"><span>Várices pélvicas</span></label></div></div>
+<label class="f"><span>Descripción (editable)</span><textarea id="dv_txt" rows="5"></textarea></label><div class="g-choices" style="margin-top:8px"><label><input type="checkbox" id="dvC1"><span>Considerar congestión pélvica</span></label><label><input type="checkbox" id="dvC2"><span>Considerar mialgia de piso pélvico</span></label></div></div></div>
+
+      <div class="sub tv-only proc-hide" id="ecSub"><h3>Endometriosis (hallazgo casual)</h3><div class="g-choices"><label><input type="radio" name="ecSiNo" value="no" checked><span>No</span></label><label><input type="radio" name="ecSiNo" value="si"><span>Sí</span></label></div><div id="ecWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">Lugar</span><div class="g-choices"><label><input type="checkbox" name="ecLoc" value="Uterosacro izquierdo"><span>Uterosacro izquierdo</span></label><label><input type="checkbox" name="ecLoc" value="Uterosacro derecho"><span>Uterosacro derecho</span></label><label><input type="checkbox" name="ecLoc" value="Torus uterino"><span>Torus uterino</span></label><label><input type="checkbox" name="ecLoc" value="Fórnix"><span>Fórnix</span></label><label><input type="checkbox" name="ecLoc" value="Parametrio"><span>Parametrio</span></label><label><input type="checkbox" name="ecLoc" value="Vejiga"><span>Vejiga</span></label><label><input type="checkbox" name="ecLoc" value="Recto-sigmoides"><span>Recto-sigmoides</span></label><label><input type="checkbox" name="ecLoc" value="Superficial (saco posterior)"><span>Superficial (saco posterior)</span></label><label><input type="checkbox" name="ecLoc" value="Superficie de ovarios"><span>Superficie de ovarios</span></label></div></div>
+<div class="g-row"><span class="g-lbl">Medida (opcional)</span><div class="row"><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d1"><em>mm</em></div><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d2"><em>mm</em></div><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d3"><em>mm</em></div></div></div>
+<label class="f"><span>Comentarios</span><textarea id="ec_com"></textarea></label></div></div>
+
+      <div id="imSlotGin"></div>
 
       <div class="sub">
         <h3>Conclusiones</h3>
@@ -2631,6 +2669,24 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
   </section>
 
 
+  <!-- IMÁGENES DEL ESTUDIO (v2.9): en los ginecológicos el bloque #imBox pasa a #imSlotGin -->
+  <section class="card hide" id="imCard">
+    <header><h2>Imágenes</h2></header>
+    <div class="body">
+      <div class="sub" id="imBox">
+        <h3>Imágenes del estudio</h3>
+        <div class="im-top">
+          <label class="btn solid file" id="imAdd">Agregar imágenes<input type="file" id="imFile" accept="image/*,.dcm" multiple></label>
+          <span class="note" style="margin:0">Desde archivos, USB o fotos. Puedes elegir varias.</span>
+          <span id="imRes" role="status"></span>
+        </div>
+        <div class="im-top"><span class="note" style="margin:0">Imágenes por hoja</span><div class="dg-seg" id="imPor" role="group" aria-label="Imágenes por hoja"><button type="button" data-v="2">2</button><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button></div></div>
+        <div id="imLista"></div>
+        <p class="note">Salen en hoja aparte, después de la firma. No se guardan: se borran con Limpiar o al cerrar la app.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="card" id="previewCard" style="overflow:hidden">
     <header>
       <h2>Vista previa del informe</h2>
@@ -2653,6 +2709,14 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
   <span class="spacer"></span>
   <button class="btn solid" id="btnGo" disabled hidden>Continuar al informe</button>
 </div>
+
+<dialog id="imRec" aria-labelledby="imRecT">
+  <h3 id="imRecT">Recortar imagen</h3>
+  <div class="im-marca"><div id="imLienzo"><canvas id="imCan"></canvas><div id="imMarco"><button type="button" data-z="ai" aria-label="Esquina superior izquierda"></button><button type="button" data-z="ad" aria-label="Esquina superior derecha"></button><button type="button" data-z="bi" aria-label="Esquina inferior izquierda"></button><button type="button" data-z="bd" aria-label="Esquina inferior derecha"></button></div></div></div>
+  <p class="note">Arrastra las esquinas con el mouse o el dedo. Lo oscuro no sale en el informe.</p>
+  <label id="imTodasL"><input type="checkbox" id="imTodas"> Aplicar lo mismo a todas las imágenes de este tamaño</label>
+  <div class="im-pie"><button type="button" class="btn" id="imGirar">Girar</button><button type="button" class="btn quiet" id="imOrig">Volver al original</button><span class="spacer"></span><button type="button" class="btn" id="imCancelar">Cancelar</button><button type="button" class="btn solid" id="imAplicar">Aplicar</button></div>
+</dialog>
 
 <dialog id="pageDlg">
   <header><h2>Diseño y aspecto del informe</h2></header>
@@ -3134,6 +3198,7 @@ function pick(node, path){
   $("#ginCard").classList.toggle("proc", node.id === "hsn" || node.id === "hycosy");
   $("#ginCard").classList.toggle("hyc", node.id === "hycosy");
   if (typeof procMontar === "function") procMontar(node.id);
+  IMGS.montar();
   if(isGinForm(node.id)){ regenerarInforme(); }
   $("#fertCard").classList.toggle("hide", node.id !== "tv-fert");
   $("#obsCard").classList.toggle("hide", node.id !== "tv-obs");
@@ -3425,6 +3490,7 @@ function renderSheet(){
   lkSpSet();
 
   if(study && isGinForm(study.id)) out.push(DIAG.html());
+  out.push(IMGS.html());
   paginate(out.join(""));
   lkSpHint();
   $("#topWho").textContent = centerSummary() === "Sin configurar" ? "" : centerSummary();
@@ -3791,7 +3857,7 @@ function paginate(html){
 
   newPage();
   blocks.forEach(function(el){
-    if(el.classList.contains("dg-page")){ newPage(); cur.body.appendChild(el); return; }   /* diagrama: hoja aparte */
+    if(el.classList.contains("dg-page") || el.classList.contains("im-page")){ newPage(); cur.body.appendChild(el); return; }   /* diagrama: hoja aparte */
     var b = cur.body;
     b.appendChild(el);
     if(!over(b)) return;
@@ -3855,6 +3921,7 @@ function pdfNode(el, ctx){
   function hline(w, color){ return { canvas:[{ type:"line", x1:0, y1:0, x2:cw, y2:0, lineWidth:w, lineColor:color }] }; }
   if(cl.contains("letterhead")) return { canvas:[], margin:[0, mm2pt(page.lh), 0, 0] };
   if(cl.contains("dg-page")) return DIAG.pdf(el, ctx);
+  if(cl.contains("im-page")) return IMGS.pdf(el, ctx);
   if(cl.contains("mb")){
     var img = el.querySelector("img"), h3 = el.querySelector("h3"), cols = [], ih = 0;
     if(img && okImg(img.src)){
@@ -4118,6 +4185,206 @@ function downloadPdf(btn){
     });
   }catch(e){ done(); toast("No se pudo generar el PDF"); }
 }
+
+/* ============================ imágenes del estudio (v2.9) ============================
+   Viven solo en memoria: nunca se guardan en el navegador. En la hoja se usan direcciones blob:
+   (livianas, la hoja se rehace con cada tecla); el PDF usa la copia en data:. */
+var IMGS = (function(){
+  var L = [], por = 6, sec = 0, turno = 0, ed = null;
+  var MAXO = 2400, MAXS = 1600;   /* lado mayor de la original y de la que va al informe */
+
+  function lienzo(w, h){ var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+  function cargar(src){
+    return new Promise(function(ok, mal){ var im = new Image(); im.onload = function(){ ok(im); }; im.onerror = mal; im.src = src; });
+  }
+  function aBlob(c){ return new Promise(function(ok, mal){ c.toBlob(function(b){ if(b) ok(b); else mal(new Error("blob")); }, "image/jpeg", 0.92); }); }
+  function soltar(m){ URL.revokeObjectURL(m.o); if(m.u !== m.o) URL.revokeObjectURL(m.u); }
+
+  function leer(file){
+    var u = URL.createObjectURL(file);
+    return cargar(u).then(function(im){
+      var k = Math.min(1, MAXO / Math.max(im.naturalWidth, im.naturalHeight));
+      if(!im.naturalWidth) throw new Error("vacía");
+      var c = lienzo(im.naturalWidth*k, im.naturalHeight*k), x = c.getContext("2d");
+      x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      return aBlob(c).then(function(b){ return { id:++sec, o:URL.createObjectURL(b), ow:c.width, oh:c.height, rot:0, r:[0,0,1,1] }; });
+    }).then(function(m){ URL.revokeObjectURL(u); return derivar(m, 0, [0,0,1,1]); }, function(e){ URL.revokeObjectURL(u); throw e; });
+  }
+  function girada(im, w, h, rot, max){
+    var g = rot % 180 !== 0, W = g ? h : w, H = g ? w : h, k = Math.min(1, max / Math.max(W, H));
+    var c = lienzo(W*k, H*k), x = c.getContext("2d");
+    x.translate(c.width/2, c.height/2); x.rotate(rot*Math.PI/180); x.drawImage(im, -w*k/2, -h*k/2, w*k, h*k);
+    return c;
+  }
+  /* arma la imagen que va al informe: original girada y recortada */
+  function derivar(m, rot, r){
+    return cargar(m.o).then(function(im){
+      var g = girada(im, m.ow, m.oh, rot, MAXO), sw = g.width*(r[2]-r[0]), sh = g.height*(r[3]-r[1]);
+      var k = Math.min(1, MAXS / Math.max(sw, sh)), c = lienzo(sw*k, sh*k);
+      c.getContext("2d").drawImage(g, g.width*r[0], g.height*r[1], sw, sh, 0, 0, c.width, c.height);
+      var d = c.toDataURL("image/jpeg", 0.92);
+      return aBlob(c).then(function(b){
+        var nu = URL.createObjectURL(b);
+        return cargar(nu).then(function(){
+          if(m.u) URL.revokeObjectURL(m.u);
+          m.u = nu; m.d = d; m.w = c.width; m.h = c.height; m.rot = rot; m.r = r.slice();
+          return m;
+        });
+      });
+    });
+  }
+
+  function agregar(files){
+    var T = turno, malas = [], dcm = 0, n = 0, p = Promise.resolve();
+    var b = $("#imAdd"); b.classList.add("ocupado");
+    files.forEach(function(f){
+      p = p.then(function(){
+        if(T !== turno) return;
+        if(/\.(dcm|dicom)$/i.test(f.name) || f.type === "application/dicom"){ dcm++; return; }
+        return leer(f).then(function(m){ if(T !== turno){ soltar(m); return; } L.push(m); n++; pintar(); }, function(){ malas.push(f.name); });
+      });
+    });
+    return p.then(function(){
+      b.classList.remove("ocupado");
+      if(T !== turno) return;
+      if(n) cambio();
+      if(dcm) toast("Los archivos DICOM todavía no se pueden abrir: exporta las imágenes en JPG");
+      else if(malas.length) toast(malas.length === 1 ? "No se pudo abrir " + malas[0] : "No se pudieron abrir " + malas.length + " archivos");
+    });
+  }
+  function cambio(){ pintar(); renderSheet(); if(study && isGinForm(study.id)) pintarPasos(); }
+
+  function pintar(){
+    var n = L.length, h = Math.ceil(n / por);
+    $("#imRes").textContent = n ? n + (n === 1 ? " imagen, " : " imágenes, ") + h + (h === 1 ? " hoja" : " hojas") : "Sin imágenes";
+    Array.prototype.forEach.call($("#imPor").children, function(b){ b.setAttribute("aria-pressed", +b.dataset.v === por ? "true" : "false"); });
+    $("#imLista").innerHTML = L.map(function(m, i){
+      function bt(a, t, x){ return '<button type="button" class="btn' + (a === "quitar" ? " quiet warn" : "") + '" data-a="' + a + '" data-id="' + m.id + '" aria-label="' + t + " imagen " + (i+1) + '"' + (x ? " disabled" : "") + ">" + t + "</button>"; }
+      return '<div class="im-it"><div class="im-min"><img src="' + m.u + '" alt="Imagen ' + (i+1) + '"></div><div class="im-bts">' +
+        bt("subir", "Subir", i === 0) + bt("bajar", "Bajar", i === n-1) + bt("recortar", "Recortar") + bt("quitar", "Quitar") + "</div></div>";
+    }).join("");
+  }
+  function buscar(id){ for(var i = 0; i < L.length; i++) if(L[i].id === id) return i; return -1; }
+
+  /* ---- hojas aparte, después de la firma ---- */
+  function html(){
+    if(!study || !L.length) return "";
+    var gap = 4, cols = por === 2 ? 1 : 2, filas = por === 2 ? 2 : por/2;
+    var cw = page.w - page.l - page.r, alto = page.h - page.t - page.b - ($("#letterhead").checked ? page.lh + page.lb : 0);
+    var w = (cw - gap*(cols-1)) / cols, tope = Math.max(12, (alto - 20 - gap*(filas-1)) / filas), out = "";
+    var dn = $("#pDocNum").value.trim(), sub = [$("#pName").value.trim(), dn ? $("#pDocType").value + " " + dn : "", human($("#pExamDate").value)].filter(Boolean).join(" · ");
+    for(var i = 0; i < L.length; i += por){
+      var H = L.slice(i, i + por), g = "";
+      for(var f = 0; f < H.length; f += cols){
+        var R = H.slice(f, f + cols), rh = Math.min(tope, Math.max.apply(null, R.map(function(m){ return w*m.h/m.w; })));
+        g += '<div class="im-fila" style="height:' + rh.toFixed(2) + "mm;margin-bottom:" + gap + 'mm">' + R.map(function(m){
+          var k = Math.min(w/m.w, rh/m.h);
+          return '<div class="im-cel" style="width:' + w.toFixed(2) + 'mm"><img data-im="' + m.id + '" src="' + m.u + '" alt="Imagen del estudio" style="width:' + (m.w*k).toFixed(2) + "mm;height:" + (m.h*k).toFixed(2) + 'mm"></div>';
+        }).join("") + "</div>";
+      }
+      out += '<div class="im-page"><p class="im-tit">IMÁGENES DEL ESTUDIO</p><p class="im-sub">' + esc(sub) + "</p>" + g + "</div>";
+    }
+    return out;
+  }
+  function mm(v){ return mm2pt(parseFloat(v) || 0); }
+  function pdf(el, ctx){
+    var S = look.size, sub = el.querySelector(".im-sub").textContent;
+    var st = [{ text:el.querySelector(".im-tit").textContent, bold:true, color:look.color, alignment:"center" }];
+    if(sub) st.push({ text:sub, fontSize:S*0.85, alignment:"center" });
+    st.push({ canvas:[{ type:"line", x1:0, y1:0, x2:ctx.cw, y2:0, lineWidth:0.75, lineColor:look.color }], margin:[0,3,0,8] });
+    Array.prototype.forEach.call(el.querySelectorAll(".im-fila"), function(f){
+      var rh = mm(f.style.height);
+      st.push({ columnGap:mm2pt(4), margin:[0,0,0,mm2pt(4)], columns:Array.prototype.map.call(f.children, function(c){
+        var im = c.querySelector("img"), m = L[buscar(+im.dataset.im)], w = mm(im.style.width), h = mm(im.style.height), cw = mm(c.style.width);
+        var y = (rh - h)/2;
+        return { width:cw, stack:[{ image:m.d, width:w, height:h, margin:[(cw-w)/2, y, 0, y] }] };
+      }) });
+    });
+    return { stack:st, pageBreak:"before" };
+  }
+
+  /* ---- recortar ---- */
+  function abrir(m){
+    ed = { m:m, rot:m.rot, r:m.r.slice() };
+    var igual = L.filter(function(x){ return x !== m && x.ow === m.ow && x.oh === m.oh; }).length;
+    $("#imTodas").checked = igual > 0; $("#imTodasL").hidden = !igual;
+    $("#imRecT").textContent = "Recortar imagen " + (L.indexOf(m) + 1) + " de " + L.length;
+    $("#imRec").showModal();
+    dibujar();
+  }
+  function dibujar(){
+    var E = ed; if(!E) return;
+    cargar(E.m.o).then(function(im){
+      if(ed !== E) return;
+      var g = girada(im, E.m.ow, E.m.oh, E.rot, 1200), c = $("#imCan");
+      c.width = g.width; c.height = g.height; c.getContext("2d").drawImage(g, 0, 0); marco();
+    });
+  }
+  function marco(){
+    var r = ed.r, s = $("#imMarco").style;
+    s.left = r[0]*100 + "%"; s.top = r[1]*100 + "%"; s.width = (r[2]-r[0])*100 + "%"; s.height = (r[3]-r[1])*100 + "%";
+  }
+  var MIN = 0.1;
+  function mover(z, r0, dx, dy){
+    var r = r0.slice(), t = function(v, a, b){ return Math.max(a, Math.min(b, v)); };
+    if(z === "m"){ dx = t(dx, -r0[0], 1-r0[2]); dy = t(dy, -r0[1], 1-r0[3]); r = [r0[0]+dx, r0[1]+dy, r0[2]+dx, r0[3]+dy]; }
+    else {
+      if(z.indexOf("i") >= 0) r[0] = t(r0[0]+dx, 0, r0[2]-MIN); else r[2] = t(r0[2]+dx, r0[0]+MIN, 1);
+      if(z.indexOf("a") >= 0) r[1] = t(r0[1]+dy, 0, r0[3]-MIN); else r[3] = t(r0[3]+dy, r0[1]+MIN, 1);
+    }
+    ed.r = r; marco();
+  }
+  function aplicar(){
+    var E = ed, T = turno; if(!E) return;
+    var S = [E.m]; if($("#imTodas").checked) S = L.filter(function(x){ return x === E.m || (x.ow === E.m.ow && x.oh === E.m.oh); });
+    var b = $("#imAplicar"); b.disabled = true;
+    S.reduce(function(p, m){ return p.then(function(){ if(T === turno) return derivar(m, E.rot, E.r); }); }, Promise.resolve()).then(function(){
+      b.disabled = false; $("#imRec").close(); if(T === turno) cambio();
+    }, function(){ b.disabled = false; toast("No se pudo recortar la imagen"); });
+  }
+
+  function montar(){
+    var gin = !!(study && isGinForm(study.id)), c = $("#imBox");
+    var d = gin ? $("#imSlotGin") : $("#imCard .body"); if(c.parentNode !== d) d.appendChild(c);
+    $("#imCard").classList.toggle("hide", !study || gin);
+  }
+  function clear(){ turno++; L.forEach(soltar); L = []; por = 6; if($("#imRec").open) $("#imRec").close(); montar(); pintar(); }
+
+  function wire(){
+    $("#imFile").addEventListener("change", function(){ var F = Array.prototype.slice.call(this.files); this.value = ""; if(F.length) agregar(F); });
+    $("#imPor").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b){ por = +b.dataset.v; cambio(); } });
+    $("#imLista").addEventListener("click", function(e){
+      var b = e.target.closest("button"); if(!b) return;
+      var i = buscar(+b.dataset.id), a = b.dataset.a, m = L[i]; if(!m) return;
+      if(a === "recortar"){ abrir(m); return; }
+      L.splice(i, 1);
+      if(a === "quitar") soltar(m); else L.splice(i + (a === "subir" ? -1 : 1), 0, m);
+      cambio();
+      if(a !== "quitar"){ var n = $('#imLista [data-id="' + m.id + '"][data-a="' + a + '"]'); if(n && n.disabled) n = $('#imLista [data-id="' + m.id + '"]:not([disabled])'); if(n) n.focus(); }
+    });
+    var M = $("#imMarco"), arr = null;
+    M.addEventListener("pointerdown", function(e){
+      if(!ed) return; e.preventDefault();
+      var z = e.target.dataset.z || "m", c = $("#imLienzo").getBoundingClientRect();
+      arr = { z:z, x:e.clientX, y:e.clientY, w:c.width, h:c.height, r:ed.r.slice() }; M.setPointerCapture(e.pointerId);
+    });
+    M.addEventListener("pointermove", function(e){ if(arr && ed) mover(arr.z, arr.r, (e.clientX-arr.x)/arr.w, (e.clientY-arr.y)/arr.h); });
+    ["pointerup","pointercancel"].forEach(function(t){ M.addEventListener(t, function(){ arr = null; }); });
+    M.addEventListener("keydown", function(e){
+      var k = { ArrowLeft:[-.01,0], ArrowRight:[.01,0], ArrowUp:[0,-.01], ArrowDown:[0,.01] }[e.key], z = e.target.dataset.z;
+      if(k && z && ed){ e.preventDefault(); mover(z, ed.r, k[0], k[1]); }
+    });
+    $("#imGirar").addEventListener("click", function(){ var r = ed.r; ed.rot = (ed.rot + 90) % 360; ed.r = [1-r[3], r[0], 1-r[1], r[2]]; dibujar(); });
+    $("#imOrig").addEventListener("click", function(){ ed.rot = 0; ed.r = [0,0,1,1]; dibujar(); });
+    $("#imCancelar").addEventListener("click", function(){ $("#imRec").close(); });
+    $("#imAplicar").addEventListener("click", aplicar);
+    $("#imRec").addEventListener("close", function(){ ed = null; arr = null; });
+    $("#dgIncluir").addEventListener("change", function(){ pintarPasos(); });
+    montar(); pintar();
+  }
+  return { wire:wire, html:html, pdf:pdf, clear:clear, montar:montar, hay:function(){ return L.length > 0; } };
+})();
+IMGS.wire();
 
 /* ============================ diagrama del útero y los ovarios (v2.7) ============================ */
 var DiagMotor = class {
@@ -6085,14 +6352,16 @@ var PASOS = [
   ["Útero", "#ginUterusSlot", function(){ return !!(q('#ut_L').value && q('#ut_AP').value && q('#ut_T').value); }],
   ["Endometrio", "#e_grosor", function(){ return !!q('#e_grosor').value; }],
   ["Ovarios", "#ov_vis_anchor", function(){ return ['D','I'].every(function(l){ return radioVal('ov_vis_'+l) !== 'si' || !!(q('#ov_L_'+l) && q('#ov_L_'+l).value); }); }],
+  ["Diagrama", "#dgCard", function(){ var c = q('#dgIncluir'); return !!(c && c.checked && !q('#dgCuerpo').classList.contains("hide")); }],
   ["Extras", "#dvSub", function(){ return radioVal('dvSiNo') === 'si' || radioVal('ecSiNo') === 'si'; }],
+  ["Imágenes", "#imBox", function(){ return IMGS.hay(); }],
   ["Revisar", "#conclusionesTexto", function(){ return false; }]
 ];
 function pintarPasos(){
   var n = q('#ginSteps'); if (!n) return;
   var tb = q('.topbar'); if (tb) n.style.top = tb.offsetHeight + "px";
   if (!n.children.length) PASOS.forEach(function(p){
-    var b = document.createElement("button"); b.type = "button";
+    var b = document.createElement("button"); b.type = "button"; if (p[0] === "Extras") b.className = "tv-only proc-hide";   /* v2.9: barra en los cuatro ginecológicos */
     b.addEventListener("click", function(){ var el = q(p[1]) || q('#ov_hallazgos_D'); if (!el) return; var d = el.closest('.g-field,.sub,.ind-box') || el;
       d.style.scrollMarginTop = (parseInt(n.style.top, 10) || 0) + n.offsetHeight + 8 + "px"; d.scrollIntoView({ behavior:"smooth", block:"start" }); });
     n.appendChild(b);
@@ -10685,7 +10954,7 @@ $("#btnClear").addEventListener("click", function(){
   Array.prototype.forEach.call($("#sourceSeg").children, function(x){
     x.setAttribute("aria-pressed", x.dataset.src === "eco" ? "true" : "false");
   });
-  study = null; applyLook();
+  study = null; applyLook(); IMGS.clear();
   Array.prototype.forEach.call(document.querySelectorAll(".leaf"), function(l){ l.setAttribute("aria-pressed","false"); });
   $("#picked").className = "picked none";
   $("#picked").textContent = "Escoge un estudio para continuar.";
@@ -10755,8 +11024,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 
 /* ============================ publicación v1.0 ============================ */
 var APP = {
-  version:"2.8", fecha:"25-dic-2026",
+  version:"2.9", fecha:"25-dic-2026",
   novedades:[
+    "2.9 · Imágenes en todos los informes: se agregan desde archivos, USB o fotos, se ordenan y recortan, y salen en hoja aparte después de la firma (2, 4 o 6 por hoja). No se guardan. Barra de avance con los botones Diagrama e Imágenes, ahora también en la pélvica, la histerosonografía y la HyCoSy; el diagrama pasa antes de Doppler venoso y endometriosis.",
     "2.8 · Diseño y aspecto por informe: cada informe puede tener sus propios márgenes, letra, espacios y grosor de líneas, a partir de un diseño general; se puede copiar a otros informes o volver al general. Papel, logo, color, nombre del centro y firma son comunes, con tamaños fijos para el nombre del centro y las líneas de la firma.",
     "2.7 · Diagrama del útero y los ovarios en los informes ginecológicos: dibujo a escala con los hallazgos, tabla por tamaño, mover las marcas y los ovarios, lápiz y hoja aparte opcional en el informe y el PDF.",
     "2.6 · Ginecológico: redacción de adenomiosis según consensos, DIU, malformaciones müllerianas con esquemas (incluye cuerno rudimentario y ACUM), endometriosis como hallazgo casual, Doppler venoso, textos por patología, márgenes y color de miomas, conclusiones automáticas y barra de avance. Mapeo: #Enzian suma diámetros, superficial con signos y longitud intestinal.",
