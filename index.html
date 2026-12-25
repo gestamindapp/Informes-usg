@@ -254,6 +254,16 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 
 /* ---------- informe ginecológico (módulo 2) ---------- */
 #ginCard .g-field{margin-bottom:14px}
+#mulWrap .mul-th{display:block;width:52px;margin:0 auto 2px}
+#mulWrap label:has(input[name=mulTipo]){border-radius:10px !important;text-align:center;padding:6px 8px !important}
+#mulDib{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:10px;font-size:13px}
+#mulDib.hide{display:none}
+#mulDibSvg{width:170px}
+#mulDib>div:last-child{flex:1;min-width:180px}
+#mulDib small{color:var(--muted)}
+#ginSteps{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;background:var(--surface,#fff);padding:6px 0;margin-bottom:8px}
+#ginSteps button{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:20px;background:var(--surface2);color:inherit;padding:4px 11px;cursor:pointer}
+#ginSteps button.ok{border-color:var(--accent);color:var(--accent)}
 #ginCard .pel-only{display:none}
 #ginCard.pel .pel-only{display:revert}
 #ginCard.pel .tv-only{display:none}
@@ -768,7 +778,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <header class="topbar">
   <span class="mark appmark" id="mark"><img src="data:image/png;base64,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" alt="Informes USG"></span>
   <h1><span class="tl-long">Informes de ultrasonido</span><span class="tl-short">Informes USG</span></h1>
-  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.5.1</button>
+  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.6</button>
   <span class="who" id="topWho"></span>
   <span class="spacer"></span>
   <button class="btn" id="btnCfg">Configuración</button>
@@ -997,6 +1007,8 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
     <header><h2>Informe · Ecografía ginecológica transvaginal</h2></header>
     <div class="body">
 
+      <nav id="ginSteps" class="tv-only proc-hide" aria-label="Avance del informe"></nav>
+
       <div class="ind-box">
         <span class="ind-title">Indicación del estudio</span>
         <div class="ind-chips" data-for="ginIndicacion"><button type="button" class="ind-chip" data-ind="Control ginecológico">Control ginecológico</button><button type="button" class="ind-chip" data-ind="Sangrado uterino anormal">Sangrado uterino anormal</button><button type="button" class="ind-chip" data-ind="Sangrado posmenopáusico">Sangrado posmenopáusico</button><button type="button" class="ind-chip pel-only" data-ind="Paciente sin inicio de vida sexual">Paciente sin inicio de vida sexual</button><button type="button" class="ind-chip" data-ind="Dolor pélvico">Dolor pélvico</button><button type="button" class="ind-chip" data-ind="Infertilidad">Infertilidad</button><button type="button" class="ind-chip" data-ind="Control de DIU">Control de DIU</button><button type="button" class="ind-chip" data-ind="Seguimiento de hallazgo previo">Seguimiento de hallazgo previo</button><button type="button" class="ind-chip" data-ind="Amenorrea">Amenorrea</button><button type="button" class="ind-chip" data-ind="Masa pélvica">Masa pélvica</button></div>
@@ -1011,6 +1023,8 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
         <div class="g-row"><span class="g-lbl">Contenido</span><div class="g-choices"><label><input type="radio" name="vej_cont" value="anecoico" checked><span>Anecoico</span></label><label><input type="radio" name="vej_cont" value="ecos"><span>Con ecos</span></label><label><input type="radio" name="vej_cont" value="imagen"><span>Con imagen</span></label></div></div>
         <textarea id="vej_img" class="hide" placeholder="Describe la imagen (ej.: imagen ecogénica de 6 mm con sombra acústica, móvil con los cambios de posición)"></textarea>
       </div>
+
+      <div class="g-field pel-only"><div class="g-choices"><label><input type="checkbox" id="pelNina"><span>Eco pélvica de niña</span></label></div></div>
 
       <div id="ginUterusSlot"><div id="sharedUterus">
       <h3 style="font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:11px">Útero</h3>
@@ -1096,6 +1110,19 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
           <div class="g-warn hide" id="adenoWarn">Marca al menos un signo de adenomiosis. Mientras no haya signos, la adenomiosis no aparece en el informe.</div>
         </div>
       </div>
+
+      <div class="g-field">
+<span class="g-title">Malformación mülleriana</span><div class="g-choices"><label><input type="radio" name="mulSiNo" value="no" checked><span>No</span></label><label><input type="radio" name="mulSiNo" value="si"><span>Sí</span></label></div><div id="mulWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">ASRM 2021</span><div class="g-choices"><label><input type="radio" name="mulTipo" value="Arcuato"><span>Arcuato</span></label><label><input type="radio" name="mulTipo" value="Septado parcial"><span>Septado parcial</span></label><label><input type="radio" name="mulTipo" value="Septado completo"><span>Septado completo</span></label><label><input type="radio" name="mulTipo" value="Bicorne"><span>Bicorne</span></label><label><input type="radio" name="mulTipo" value="Didelfo"><span>Didelfo</span></label><label><input type="radio" name="mulTipo" value="Unicorne"><span>Unicorne</span></label><label><input type="radio" name="mulTipo" value="Agenesia"><span>Agenesia</span></label><label><input type="radio" name="mulTipo" value="Accesorio (ACUM)"><span>Accesorio (ACUM)</span></label><label><input type="radio" name="mulTipo" value="Otra"><span>Otra</span></label></div></div>
+<div id="mulCuernoW" class="hide"><div class="g-row"><span class="g-lbl">Cuerno rudimentario</span><div class="g-choices"><label><input type="radio" name="mulCuerno" value="no" checked><span>Sin cuerno</span></label><label><input type="radio" name="mulCuerno" value="com"><span>Cavitado comunicante</span></label><label><input type="radio" name="mulCuerno" value="nocom"><span>Cavitado no comunicante</span></label><label><input type="radio" name="mulCuerno" value="sin"><span>Sin cavidad</span></label></div></div>
+</div><div id="mulAcumW" class="hide"><div class="g-row"><span class="g-lbl">Pared</span><div class="g-choices"><label><input type="radio" name="mulLado" value="derecha"><span>Lateral derecha</span></label><label><input type="radio" name="mulLado" value="izquierda"><span>Lateral izquierda</span></label></div></div>
+<div class="g-row"><span class="g-lbl">Medidas</span><div class="row"><div class="unit" style="max-width:120px"><input type="number" step="0.1" min="0" id="acum_d1"><em>mm</em></div><div class="unit" style="max-width:120px"><input type="number" step="0.1" min="0" id="acum_d2"><em>mm</em></div><div class="unit" style="max-width:120px"><input type="number" step="0.1" min="0" id="acum_d3"><em>mm</em></div></div></div>
+</div><div id="mulDib" class="hide"><div id="mulDibSvg"></div><div><b id="mulDibT"></b><div id="mulDibC"></div><small>Esquema orientativo en vista coronal. No se imprime.</small></div></div>
+<div class="mul-med"><div class="g-row"><span class="g-lbl">Indentación interna</span><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="mul_ind"><em>mm</em></div></div>
+<div class="g-row"><span class="g-lbl">Ángulo</span><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="mul_ang"><em>°</em></div></div>
+<div class="g-row"><span class="g-lbl">Indentación externa</span><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="mul_ext"><em>mm</em></div></div>
+</div><div class="g-row"><span class="g-lbl">Código ESHRE</span><div class="g-choices"><label><input type="checkbox" id="mulEsh"><span>Añadir</span></label></div></div>
+<div id="mulEshWrap" class="hide"><div class="g-row"><span class="g-lbl">ESHRE-ESGE</span><div class="row"><select id="mul_U" style="max-width:110px"><option>U0</option><option>U1a</option><option>U1b</option><option>U1c</option><option>U2a</option><option>U2b</option><option>U3a</option><option>U3b</option><option>U3c</option><option>U4a</option><option>U4b</option><option>U5a</option><option>U5b</option><option>U6</option></select><select id="mul_C" style="max-width:110px"><option>C0</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><select id="mul_V" style="max-width:110px"><option>V0</option><option>V1</option><option>V2</option><option>V3</option><option>V4</option></select></div></div>
+</div><label class="f"><span>Descripción adicional</span><textarea id="mul_com"></textarea></label><div class="g-warn hide" id="mulWarn"></div></div></div>
 
       <div class="g-field gin-only proc-hide">
         <span class="g-title">Líquido libre en fondo de saco de Douglas</span>
@@ -1290,6 +1317,11 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
           </div>
         </div>
 
+        <div class="g-field">
+<span class="g-title">DIU</span><div class="g-choices"><label><input type="radio" name="diuSiNo" value="no" checked><span>No</span></label><label><input type="radio" name="diuSiNo" value="si"><span>Sí</span></label></div><div id="diuWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">Posición</span><div class="g-choices"><label><input type="radio" name="diuPos" value="adecuada" checked><span>Adecuada posición</span></label><label><input type="radio" name="diuPos" value="fondo"><span>En fondo, sobre el OCI</span></label></div></div>
+<div id="diuMmW"><div class="g-row"><span class="g-lbl">Distancia al fondo</span><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="diu_mm"><em>mm</em></div></div>
+</div><label class="f"><span>Comentario del DIU</span><textarea id="diu_com"></textarea></label></div></div>
+
         <label class="f"><span>Comentario — Endometrio</span><textarea id="c_endometrio"></textarea></label>
       </div>
       </div></div>
@@ -1425,25 +1457,18 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
         <label class="f"><span>Comentario — Evaluación dinámica</span><textarea id="c_dinamica"></textarea></label>
       </div>
 
-      <div class="sub">
-        <h3>Impresión diagnóstica sugerida</h3>
-        <div class="g-sugg">
-          <pre id="ginSuggTxt"></pre>
-          <button type="button" class="btn" id="ginAccept">Aceptar sugerencia</button>
-          <div class="g-warn hide" id="ginAsk">La caja Conclusiones ya tiene texto.
-            <div class="row" style="margin-top:8px">
-              <button type="button" class="btn" id="ginRepl">Reemplazar todo</button>
-              <button type="button" class="btn" id="ginPrep">Agregar al inicio</button>
-              <button type="button" class="btn quiet" id="ginAskNo">Cancelar</button>
-            </div>
-          </div>
-        </div>
-        <p class="note">Solo se ve en pantalla. Al aceptarla pasa a Conclusiones, donde puedes completarla.</p>
-      </div>
+      <div class="sub tv-only proc-hide" id="dvSub"><h3>Doppler venoso pélvico</h3><div class="g-choices"><label><input type="radio" name="dvSiNo" value="no" checked><span>No realizado</span></label><label><input type="radio" name="dvSiNo" value="si"><span>Realizado</span></label></div><div id="dvWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">Resultado</span><div class="g-choices"><label><input type="radio" name="dvRes" value="sin" checked><span>Sin dilatación</span></label><label><input type="radio" name="dvRes" value="leve"><span>Dilatación leve</span></label><label><input type="radio" name="dvRes" value="varices"><span>Várices pélvicas</span></label></div></div>
+<label class="f"><span>Descripción (editable)</span><textarea id="dv_txt" rows="5"></textarea></label><div class="g-choices" style="margin-top:8px"><label><input type="checkbox" id="dvC1"><span>Considerar congestión pélvica</span></label><label><input type="checkbox" id="dvC2"><span>Considerar mialgia de piso pélvico</span></label></div></div></div>
+
+      <div class="sub tv-only proc-hide" id="ecSub"><h3>Endometriosis (hallazgo casual)</h3><div class="g-choices"><label><input type="radio" name="ecSiNo" value="no" checked><span>No</span></label><label><input type="radio" name="ecSiNo" value="si"><span>Sí</span></label></div><div id="ecWrap" class="hide g-sub2"><div class="g-row"><span class="g-lbl">Lugar</span><div class="g-choices"><label><input type="checkbox" name="ecLoc" value="Uterosacro izquierdo"><span>Uterosacro izquierdo</span></label><label><input type="checkbox" name="ecLoc" value="Uterosacro derecho"><span>Uterosacro derecho</span></label><label><input type="checkbox" name="ecLoc" value="Torus uterino"><span>Torus uterino</span></label><label><input type="checkbox" name="ecLoc" value="Fórnix"><span>Fórnix</span></label><label><input type="checkbox" name="ecLoc" value="Parametrio"><span>Parametrio</span></label><label><input type="checkbox" name="ecLoc" value="Vejiga"><span>Vejiga</span></label><label><input type="checkbox" name="ecLoc" value="Recto-sigmoides"><span>Recto-sigmoides</span></label><label><input type="checkbox" name="ecLoc" value="Superficial (saco posterior)"><span>Superficial (saco posterior)</span></label><label><input type="checkbox" name="ecLoc" value="Superficie de ovarios"><span>Superficie de ovarios</span></label></div></div>
+<div class="g-row"><span class="g-lbl">Medida (opcional)</span><div class="row"><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d1"><em>mm</em></div><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d2"><em>mm</em></div><div class="unit" style="max-width:140px"><input type="number" step="0.1" min="0" id="ec_d3"><em>mm</em></div></div></div>
+<label class="f"><span>Comentarios</span><textarea id="ec_com"></textarea></label></div></div>
 
       <div class="sub">
         <h3>Conclusiones</h3>
-        <textarea id="conclusionesTexto" rows="5" placeholder="Toca &quot;Aceptar sugerencia&quot; y completa aquí a mano."></textarea>
+        <textarea id="conclusionesTexto" rows="9"></textarea>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn quiet hide" id="concAuto">Volver a automáticas</button></div>
+        <p class="note" id="concNota">Se escriben solas. Si las editas, se respeta tu texto.</p>
       </div>
 
       <div class="sub">
@@ -4400,8 +4425,10 @@ function addHallazgo(lado, cont, silent){
     '<option value="Teratoma / quiste dermoide típico">Teratoma / quiste dermoide típico</option>' +
     '<option value="Cistoadenoma seroso simple">Cistoadenoma seroso simple</option>' +
     '<option value="Quiste hemorrágico">Quiste hemorrágico</option><option value="Cuerpo lúteo">Cuerpo lúteo</option>' +
+    '<option value="Quiste simple / folicular">Quiste simple / folicular</option><option value="Quiste de inclusión peritoneal">Quiste de inclusión peritoneal</option>' +
     (cont ? '<option value="Hidrosálpinx">Hidrosálpinx</option><option value="Paraovárico">Paraovárico</option>' : '') +
     '<option value="No clasificable">No clasificable</option><option value="Otro">Otro</option></select></div>' +
+    '<div class="g-field"><span class="g-title">O-RADS (opcional, va en conclusiones)</span><select class="h_orads"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>' +
     '<div class="g-autotext"><div class="g-lbl"><span>Descripción automática (editable)</span>' +
     '<button type="button" class="h_regen">regenerar</button></div><textarea class="h_texto" rows="3"></textarea></div>';
   (cont || q('#ov_hallazgos_'+lado)).appendChild(wrap);
@@ -4454,7 +4481,29 @@ function autoTexto(wrap, lado, force){
   frase += ", " + medidaTxt + ".";
   if (impresion) frase += " En relación a: " + impresion + ".";
 
-  ta.value = frase;
+  ta.value = plantillaLesion(wrap, { imp:impresion, tipo:tipo, pap:papilas, asc:ascitis, pared:pared, cs:cs, cont:contenido, sombra:sombra, d:[d1,d2,d3] }) || frase;
+}
+/* v2.6: textos asignados por patología (documento del Dr. Villamizar); si lo marcado los contradice, queda la descripción genérica */
+function plantillaLesion(wrap, x){
+  var med = "";
+  if (x.d[0] && x.d[1] && x.d[2]){
+    var v = wrap.querySelector('.h_vol_val').textContent.trim();
+    med = " de " + medTxt(x.d) + " mm" + (v && v !== "—" ? ", con un volumen de " + v + " cc" : "");
+  } else if (x.d.some(Boolean)) med = " de " + medTxt(x.d) + " mm";
+  if (x.imp === "Quiste de inclusión peritoneal")
+    return (x.tipo === "unilocular" || x.tipo === "multilocular") && x.pap === "0" && !x.sombra && !x.asc ?
+      "Hacia la topografía anexial se observa una lesión multiloculada" + med + ". Con septos delgados que se movilizan con la presión del transductor. No hay áreas sólidas." : "";
+  if (x.tipo !== "unilocular" || x.pap !== "0" || x.asc || x.pared === "irregular") return "";
+  var sinFlujo = x.cs === "" || x.cs === "1";
+  if (x.imp === "Endometrioma típico" && sinFlujo && !x.sombra && (!x.cont || x.cont === "ecogenicidad en vidrio esmerilado"))
+    return "En su interior se observa una lesión uniloculada" + med + ", con ecos en vidrio esmerilado, sin septos ni papilas en su interior y sin flujo a la evaluación con Doppler.";
+  if (x.imp === "Quiste simple / folicular" && sinFlujo && !x.sombra && (!x.cont || x.cont === "anecoico"))
+    return "En su interior se observa una lesión uniloculada, anecoica" + med + ", sin septos ni papilas y sin flujo a la evaluación con el Doppler.";
+  if (x.imp === "Quiste hemorrágico" && x.cs !== "1" && !x.sombra && (!x.cont || x.cont === "hemorrágico" || x.cont === "mixto"))
+    return "En su interior se observa una lesión uniloculada" + med + ", con ecos reticulares en su interior que se movilizan con la presión con el transductor, sin septos ni papilas y con flujo periférico a la evaluación con el Doppler.";
+  if (x.imp === "Teratoma / quiste dermoide típico" && sinFlujo)
+    return "Se observa una lesión uniloculada" + med + ". Ecogenicidad mixta, sombra acústica presente y ausencia de flujo al Doppler.";
+  return "";
 }
 
 function capPrimera(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
@@ -4489,6 +4538,8 @@ function seccionUtero(){
   if (radioVal('miomasSiNo') === 'si') lines = lines.concat(textoMiomas());
   var aden = textoAdenomiosis();
   if (aden) lines.push(aden);
+  if (UT_MODE !== "endo" && esPelvica() && q('#pelNina').checked) lines.push("Útero con forma tubular. Relación diámetro AP del cuerpo/AP del cérvix menor de 1.");
+  var mu = secMuller(); if (mu) lines.push(mu);
   f = [];
   if (radioVal('douglas') === "Sí" && UT_MODE !== "endo" && !esProc()){
     var dc = radioVal('douglasCant'), dt = radioVal('douglasTipo');
@@ -4513,8 +4564,8 @@ function seccionIstmocele(){
   if (L) medidas.push("longitud " + fmtMed(L) + " mm");
   if (A) medidas.push("ancho " + fmtMed(A) + " mm");
   if (P) medidas.push("profundidad " + fmtMed(P) + " mm");
-  if (rmt) medidas.push("RMT " + fmtMed(rmt) + " mm");
-  if (amt) medidas.push("AMT " + fmtMed(amt) + " mm");
+  if (rmt) medidas.push("miometrio residual " + fmtMed(rmt) + " mm");
+  if (amt) medidas.push("miometrio adyacente " + fmtMed(amt) + " mm");
   if (vesic) medidas.push("distancia al repliegue vesicouterino " + fmtMed(vesic) + " mm");
   if (oce) medidas.push("distancia al OCE " + fmtMed(oce) + " mm");
 
@@ -4599,6 +4650,7 @@ function seccionEndometrio(){
   }
   var cs = radioVal('e_colorScore'); var pat = radioVal('e_patronVascular');
   if (cs || pat) f.push("Doppler endometrial: color score " + (cs||"no evaluado") + (pat? ", patrón: "+pat : "") + ".");
+  var du = secDIU(); if (du) f.push(du);
   var com = q('#c_endometrio').value.trim();
   if (com) f.push(com);
   /* v1.5: si hay una lista (pólipos o miomas submucosos múltiples), lo que sigue va en línea aparte */
@@ -4717,7 +4769,10 @@ function addMioma(){
       '<label class="f"><span>Longitudinal (mm)</span><input type="number" step="0.1" class="m-d1"></label>' +
       '<label class="f"><span>Anteroposterior (mm)</span><input type="number" step="0.1" class="m-d2"></label>' +
       '<label class="f"><span>Transverso (mm)</span><input type="number" step="0.1" class="m-d3"></label>' +
-    '</div><div class="g-vol"><span>Volumen: <b class="m-vol">—</b> cc</span></div>';
+    '</div><div class="g-vol"><span>Volumen: <b class="m-vol">—</b> cc</span></div>' +
+    '<div class="grid g2" style="margin:8px 0"><label class="f"><span>Distancia al endometrio (mm)</span><input type="number" step="0.1" min="0" class="m-me"></label>' +
+    '<label class="f"><span>Distancia a la serosa (mm)</span><input type="number" step="0.1" min="0" class="m-ms"></label></div>' +
+    row("Score color", "sc", ["1","2","3","4"]);
   list.appendChild(w);
   renumber(list, "Mioma");
   toggleableRadios(w);
@@ -4732,20 +4787,25 @@ function datosMiomas(){
   return Array.prototype.map.call(q('#mioList').children, function(w){
     var d = [w.querySelector(".m-d1").value, w.querySelector(".m-d2").value, w.querySelector(".m-d3").value];
     var v = volCC(d[0], d[1], d[2]);
-    return { p:itemVal(w,"p"), a:itemVal(w,"a"), l:itemVal(w,"l"), f:itemVal(w,"f"), d:d, vol:v };
-  }).filter(function(m){ return m.p || m.a || m.l || m.f || m.d.some(Boolean); });
+    return { p:itemVal(w,"p"), a:itemVal(w,"a"), l:itemVal(w,"l"), f:itemVal(w,"f"), d:d, vol:v, me:(w.querySelector(".m-me")||{}).value || "", ms:(w.querySelector(".m-ms")||{}).value || "", sc:itemVal(w,"sc") };
+  }).filter(function(m){ return m.p || m.a || m.l || m.f || m.me || m.ms || m.sc || m.d.some(Boolean); });
 }
 function partesMioma(m){
   var p = [m.p, m.a, m.l].filter(Boolean).map(function(x){ return x.toLowerCase(); });
   if (m.f) p.push("FIGO tipo " + m.f);
   if (m.d.some(Boolean)) p.push("de " + medTxt(m.d) + " mm" + volP(m.vol));
+  var dm = [];
+  if (m.me) dm.push("a " + fmtMed(m.me) + " mm del endometrio");
+  if (m.ms) dm.push("a " + fmtMed(m.ms) + " mm de la serosa");
+  if (dm.length) p.push(dm.join(" y "));
+  if (m.sc) p.push("score de color " + m.sc);
   return p;
 }
 /* v1.9: la redacción de los miomas se comparte con la obstétrica (otros hallazgos); "distribuidos" */
 function fraseMiomas(M){
   var out = [];
   if (M.length === 1){
-    out.push("Miometrio heterogéneo ocupado por una imagen hipoecoica que proyecta sombra acústica, compatible con mioma " +
+    out.push("Miometrio heterogéneo alterado por un nódulo hipoecoico que proyecta sombra acústica compatible con mioma " +
       partesMioma(M[0]).join(", ") + ".");
   } else if (M.length > 1){
     out.push("Miometrio heterogéneo ocupado por imágenes hipoecoicas que proyectan sombra acústica, compatibles con miomas distribuidos así:");
@@ -4764,13 +4824,21 @@ function textoMiomas(){
 function listaY(a){ return a.length > 1 ? a.slice(0,-1).join(", ") + " y " + a[a.length-1] : (a[0] || ""); }
 function textoAdenomiosis(){
   var aw = q('#adenoWarn');
-  if (radioVal('adenoSiNo') !== 'si'){ if (aw) aw.classList.add('hide'); return "Miometrio sin signos ecográficos de adenomiosis."; }
+  if (radioVal('adenoSiNo') !== 'si'){ if (aw) aw.classList.add('hide');
+    var het = checkedVals('[data-group="aspectoGeneral"]').indexOf("Parénquima heterogéneo") >= 0 || radioVal('miomasSiNo') === 'si';
+    return het ? "" : "Miometrio sin signos ecográficos de adenomiosis."; }
   var dir = checkedVals('#adenoDir'), ind = checkedVals('#adenoInd');
   if (aw) aw.classList.toggle('hide', dir.length + ind.length > 0);
   if (!dir.length && !ind.length) return "";
   var low = function(a){ return a.map(function(x){ return x.toLowerCase(); }); };
-  var t = dir.length ? "Hallazgos compatibles con adenomiosis: " + listaY(low(dir.concat(ind))) + "."
-                     : "Signos indirectos de adenomiosis: " + listaY(low(ind)) + ".";
+  var signos = low(dir.concat(ind)), vt = signos.indexOf("vascularización translesional") >= 0;
+  signos = signos.filter(function(x){ return x !== "vascularización translesional"; });
+  var hayMio = radioVal('miomasSiNo') === 'si';
+  var lista = listaY(signos).replace(/ y (?=i|hi(?!e))/g, " e ");
+  var t = hayMio ? "Además, el miometrio presenta " : "Miometrio heterogéneo, con ";
+  if (signos.length) t += lista + (vt ? ", y vascularización translesional al Doppler" : "");
+  else t += "vascularización translesional al Doppler";
+  t += ". " + (dir.length ? "Hallazgos compatibles con adenomiosis." : "Signos indirectos de adenomiosis.");
   var c = [], tipo = radioVal('adenoTipo'), qs = radioVal('adenoQuistes'), loc = checkedVals('#adenoLoc'),
       capa = checkedVals('#adenoCapa'), ext = radioVal('adenoExt');
   if (tipo) c.push("tipo " + tipo.toLowerCase());
@@ -4848,6 +4916,17 @@ function datosLesionesEndo(list){
 }
 /* frase completa de una lesión (una sola lesión, o lesiones sueltas) */
 function fraseLesionEndo(x, num){
+  if (x.t === "Pólipo" && !num){
+    var v = volCC(x.d[0], x.d[1], x.d[2]);
+    var r = "En su interior se observa una imagen " + (x.eco && x.eco !== "Hiperecogénica" ? x.eco.toLowerCase() : "ecogénica");
+    if (x.d.some(Boolean)) r += " de " + medTxt(x.d) + " mm" + (v === null ? "" : ", volumen de " + fmt(v) + " cc");
+    var u = lineaLesionEndo({ pared:x.pared, alt:x.alt, cu:x.cu, d:[], base:x.base, db:x.db, sl:x.sl, df:x.df, doci:x.doci }, "").slice(2, -1);
+    if (u !== "Sin datos registrados") r += ", " + u.charAt(0).toLowerCase() + u.slice(1);
+    if (x.dop === "Pediculada") r += ", con pedículo vascular a la evaluación con el Doppler";
+    if (x.dop === "Múltiples vasos") r += ", con múltiples vasos a la evaluación con el Doppler";
+    if (x.dop === "Sin flujo") r += ", sin flujo a la evaluación con el Doppler";
+    return r + ", compatible con pólipo.";
+  }
   var t = "Lesión focal intracavitaria" + (num ? " " + num : "");
   if (x.t === "Pólipo") t += " compatible con pólipo";
   if (x.t === "Mioma submucoso") t += " compatible con mioma submucoso" + (x.figo ? " FIGO tipo " + x.figo : "");
@@ -4972,20 +5051,25 @@ function sugIota(cont, lado){
     var imp = w.querySelector('.h_impresion') ? w.querySelector('.h_impresion').value : "";
     if (imp === "Hidrosálpinx") return "Hidrosálpinx " + lado;
     if (imp === "Paraovárico") return "Quiste paraovárico " + lado;
-    if (imp && imp !== "Otro" && imp !== "No clasificable") return imp + " en ovario " + lado;
-    return "Lesión anexial en ovario " + lado;
+    var o = w.querySelector('.h_orads') && w.querySelector('.h_orads').value, sf = o ? " (O-RADS " + o + ")" : "";
+    if (imp && imp !== "Otro" && imp !== "No clasificable") return imp + " en ovario " + lado + sf;
+    return "Lesión anexial en ovario " + lado + sf;
   });
 }
 function sugerenciaGin(){
   var a = esProc() ? sugProc("cav") : [];
   a = a.concat(sugMiomas());
   var ad = sugAdeno(); if (ad) a.push(ad);
+  var mu = sugMuller(); if (mu) a.push(mu);
   a = a.concat(sugLesiones(q('#eLesList')));
+  if (radioVal('diuSiNo') === 'si') a.push("DIU en adecuada posición");
   if (radioVal('e_liquidoSiNo') === 'si') a.push("Líquido intracavitario");
   var ist = sugIstmocele(); if (ist) a.push(ist);
   a = a.concat(sugIota(q('#ov_hallazgos_D'), "derecho"), sugIota(q('#ov_hallazgos_I'), "izquierdo"));
   a = a.concat(sugAnexos());
   if (esProc()) a = a.concat(sugProc("tub"));
+  if (sopBilateral()) a.push("Morfología ovárica poliquística bilateral");
+  a = a.concat(sugDoppler(), sugEndoCasual());
   var me = menoEndoAlerta();
   if (me) a.push("Engrosamiento endometrial en paciente posmenopáusica " + (me === "con" ? "con" : "sin") + " sangrado");
   if (!a.length) return "Estudio ecográfico ginecológico dentro de límites normales.";
@@ -4994,6 +5078,155 @@ function sugerenciaGin(){
 
 function notaCriterios(){
   return "Nota: la terminología y los criterios descriptivos empleados en este informe se basan en los consensos internacionales vigentes — MUSA para la evaluación del miometrio, IETA para la evaluación endometrial, IOTA para la valoración de los hallazgos anexiales e IDEA para la evaluación dinámica de deslizamiento de órganos pélvicos.";
+}
+
+/* ---------- v2.6: müllerianas, DIU, Doppler venoso, endometriosis casual, pasos ---------- */
+var concManual = false;
+function mulCodigo(){ return q('#mulEsh').checked ? "ESHRE-ESGE " + q('#mul_U').value + q('#mul_C').value + q('#mul_V').value : ""; }
+function mulSvg(k){
+  var O = "M15 22Q50 8 85 22Q88 45 62 70L60 100L40 100L38 70Q12 45 15 22Z", C = "M27 27Q50 27 73 27Q58 50 54 70L52 95L48 95L46 70Q42 50 27 27Z";
+  var o = function(d){ return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2"/>'; };
+  var f = function(d){ return '<path d="' + d + '" fill="currentColor" opacity=".5"/>'; };
+  var U = o("M55 10Q80 6 80 26Q76 50 60 70L60 100L40 100L40 70Q44 32 55 10Z") + f("M62 17L72 21Q62 50 53 70L52 95L48 95L47 70Q53 40 62 17Z");
+  var H = function(cav, com){ return U + '<ellipse cx="21" cy="40" rx="13" ry="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M31 52L44 64" stroke="currentColor" stroke-width="' + (com ? 6 : 2) + '"/>' +
+    (cav ? '<ellipse cx="21" cy="40" rx="4" ry="8" fill="currentColor"/>' : '') + (com ? '<path d="M23 46L50 70" stroke="currentColor" stroke-width="2.5"/>' : ''); };
+  var D = {
+    "Arcuato": o(O) + f("M27 27Q50 42 73 27Q58 50 54 70L52 95L48 95L46 70Q42 50 27 27Z"),
+    "Septado parcial": o(O) + f("M27 27L44 26L50 54L56 26L73 27Q58 50 54 70L52 95L48 95L46 70Q42 50 27 27Z"),
+    "Septado completo": o(O) + f("M27 27L46 26L49 95L47 95L45 70Q40 50 27 27Z") + f("M73 27L54 26L51 95L53 95L55 70Q60 50 73 27Z"),
+    "Bicorne": o("M8 24Q25 6 42 20L50 40L58 20Q75 6 92 24Q88 48 62 70L60 100L40 100L38 70Q12 48 8 24Z") + f("M18 25L32 22L50 60L68 22L82 25Q62 50 54 70L52 95L48 95L46 70Q38 50 18 25Z"),
+    "Didelfo": o("M6 22Q22 8 40 20Q46 40 44 60L46 100L30 100L28 68Q8 45 6 22Z") + o("M94 22Q78 8 60 20Q54 40 56 60L54 100L70 100L72 68Q92 45 94 22Z") + f("M14 25L34 24L39 95L36 95Z") + f("M86 25L66 24L61 95L64 95Z"),
+    "Unicorne": U, "com": H(1,1), "nocom": H(1,0), "sin": H(0,0),
+    "Accesorio (ACUM)": o(O) + f(C) + '<circle cx="76" cy="45" r="11" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="76" cy="45" r="5" fill="currentColor"/>',
+    "Agenesia": '<g stroke-dasharray="4 3">' + o("M16 40a10 14 0 1 0 1 0Z") + o("M84 40a10 14 0 1 0 1 0Z") + '</g>'
+  };
+  return D[k] ? '<svg viewBox="0 0 100 108" width="100%" aria-hidden="true">' + D[k] + '</svg>' : "";
+}
+var MUL_DESC = { "Arcuato":"Indentación suave y ancha. Variante normal.", "Septado parcial":"Indentación mayor de 10 mm y ángulo menor de 90°.",
+  "Septado completo":"Tabique que llega hasta el cérvix.", "Bicorne":"Hendidura externa del fondo mayor de 10 mm.", "Didelfo":"Dos cuerpos y dos cérvix.",
+  "Unicorne":"Un solo cuerno, sin rudimento.", "com":"Cuerno con cavidad unida a la principal (ESHRE U4a).", "nocom":"Cavidad aislada: riesgo de hematómetra o embarazo en el cuerno (ESHRE U4a).",
+  "sin":"Rudimento sólido (ESHRE U4b).", "Accesorio (ACUM)":"Útero normal con una cavidad aparte en la pared lateral.", "Agenesia":"No se identifica cuerpo uterino." };
+function mulDibujo(t){
+  qa('input[name=mulTipo]').forEach(function(i){
+    var sp = i.nextElementSibling; if (sp.querySelector('.mul-th') || !mulSvg(i.value)) return;
+    var x = document.createElement('span'); x.className = 'mul-th'; x.innerHTML = mulSvg(i.value); sp.insertBefore(x, sp.firstChild);
+  });
+  var cu = radioVal('mulCuerno'), k = t === "Unicorne" && cu && cu !== "no" ? cu : t;
+  q('#mulCuernoW').classList.toggle('hide', t !== "Unicorne");
+  q('#mulAcumW').classList.toggle('hide', t !== "Accesorio (ACUM)");
+  q('#mulWrap .mul-med').classList.toggle('hide', t === "Accesorio (ACUM)");
+  var svg = mulSvg(k);
+  q('#mulDib').classList.toggle('hide', !svg);
+  q('#mulDibSvg').innerHTML = svg; q('#mulDibT').textContent = t; q('#mulDibC').textContent = MUL_DESC[k] || "";
+}
+var MUL_CUERNO = { com:" con cuerno rudimentario cavitado comunicante", nocom:" con cuerno rudimentario cavitado no comunicante", sin:" con cuerno rudimentario sin cavidad" };
+function mulSync(){
+  var si = radioVal('mulSiNo') === 'si', t = radioVal('mulTipo');
+  q('#mulWrap').classList.toggle('hide', !si);
+  q('#mulEshWrap').classList.toggle('hide', !q('#mulEsh').checked);
+  mulDibujo(t);
+  var i = parseFloat(q('#mul_ind').value), a = parseFloat(q('#mul_ang').value), w = "";
+  if (si && /^Septado/.test(t) && ((isFinite(i) && i <= 10) || (isFinite(a) && a >= 90))) w = "Según ASRM 2021, útero septado requiere indentación mayor de 10 mm y ángulo menor de 90°. Revisa. (No se imprime.)";
+  if (si && t === "Arcuato" && isFinite(i) && i >= 10) w = "Con indentación de 10 mm o más no corresponde arcuato. Revisa. (No se imprime.)";
+  q('#mulWarn').textContent = w; q('#mulWarn').classList.toggle('hide', !w);
+}
+function secMuller(){
+  mulSync();
+  if (radioVal('mulSiNo') !== 'si') return "";
+  var t = radioVal('mulTipo'), i = q('#mul_ind').value, a = q('#mul_ang').value, e = q('#mul_ext').value, f = "";
+  var int = "indentación interna en el fondo de la cavidad uterina" + (i ? " de " + fmtMed(i) + " mm" : "");
+  if (t === "Arcuato") f = "Se observa una " + int + (i ? "" : " menor de 10 mm") + " (útero arcuato, variante normal).";
+  else if (/^Septado/.test(t)) f = "Se observa una " + int + (a ? ", con ángulo de " + fmtMed(a) + "°" : "") + ", compatible con útero " + t.toLowerCase() + ".";
+  else if (t === "Bicorne") f = "Se observa una indentación externa del fondo uterino" + (e ? " de " + fmtMed(e) + " mm" : "") + (i ? " e " + int : "") + ", compatible con útero bicorne.";
+  else if (t === "Didelfo") f = "Se observan dos hemiúteros con cavidades y cérvix independientes, compatible con útero didelfo.";
+  else if (t === "Unicorne") f = "Se observa una cavidad uterina única y lateralizada, compatible con útero unicorne" + (MUL_CUERNO[radioVal('mulCuerno')] || "") + ".";
+  else if (t === "Accesorio (ACUM)"){
+    var md = [q('#acum_d1').value, q('#acum_d2').value, q('#acum_d3').value].filter(Boolean), ld = radioVal('mulLado');
+    f = "En la pared " + (ld ? "lateral " + ld : "lateral") + " del útero se observa una lesión cavitada" + (md.length ? " de " + md.map(fmtMed).join(" x ") + " mm" : "") +
+        ", con manto miometrial y contenido ecogénico, sin comunicación con la cavidad endometrial, compatible con útero accesorio cavitado (ACUM).";
+  }
+  else if (t === "Agenesia") f = "No se identifica un cuerpo uterino de características habituales, hallazgo compatible con agenesia mülleriana.";
+  var com = q('#mul_com').value.trim();
+  if (mulCodigo()) f += (f ? " " : "") + "Clasificación " + mulCodigo() + ".";
+  if (com) f += (f ? " " : "") + dotEnd(com);
+  return f;
+}
+function sugMuller(){
+  if (radioVal('mulSiNo') !== 'si') return "";
+  var t = radioVal('mulTipo'), c = mulCodigo();
+  var n = !t || t === "Otra" ? "Malformación mülleriana" : t === "Accesorio (ACUM)" ? "Útero accesorio cavitado (ACUM)" : t === "Unicorne" ? "Útero unicorne" + (MUL_CUERNO[radioVal('mulCuerno')] || "") + " (ASRM 2021)" : t === "Agenesia" ? "Agenesia mülleriana (ASRM 2021)" : "Útero " + t.toLowerCase() + (t === "Arcuato" ? ", variante normal" : "") + " (ASRM 2021)";
+  return n + (c ? " (" + c + ")" : "");
+}
+function secDIU(){
+  var si = radioVal('diuSiNo') === 'si', pos = radioVal('diuPos');
+  q('#diuWrap').classList.toggle('hide', !si);
+  q('#diuMmW').classList.toggle('hide', pos === 'fondo');
+  if (!si) return "";
+  var d = q('#diu_mm').value, f = "Se realiza visualización ecográfica de cavidad endometrial encontrando dispositivo ";
+  f += pos === 'fondo' ? "en fondo endometrial y por encima de orificio cervical interno." : "en adecuada posición" + (d ? " a " + fmtMed(d) + " mm de fondo endometrial" : "") + ".";
+  var com = q('#diu_com').value.trim();
+  return f + (com ? " " + dotEnd(com) : "");
+}
+var DV_TXT = {
+  sin:"Se observan venas arcuatas, plexos venosos parauterinos y paraováricos sin dilatación significativa. No se observa reflujo.",
+  leve:"Se observan venas arcuatas y plexos venosos parauterinos con dilatación hasta 5 mm, paraováricos sin dilatación significativa. No se observa reflujo.",
+  varices:"Se realiza exploración en posición semisentada y durante maniobra de Valsalva de los vasos pélvicos observando:\nDilatación de plexos venosos parauterinos con diámetros mayores de 6 mm, flujo lento, con predominio en vasculatura del lado derecho. Trombos no móviles en el lado izquierdo.\nVenas arcuatas con diámetros menores de 6 mm.\nPlexos venosos paraováricos con dilatación menores de 6 mm.\nNo se observa dilatación ni reflujo de venas ováricas (se realiza evaluación por vía transabdominal y transvaginal)."
+};
+function dvOn(){ return UT_MODE !== "endo" && !esPelvica() && !esProc() && radioVal('dvSiNo') === 'si'; }
+function ecOn(){ return UT_MODE !== "endo" && !esPelvica() && !esProc() && radioVal('ecSiNo') === 'si'; }
+function syncExtras(){
+  q('#dvWrap').classList.toggle('hide', radioVal('dvSiNo') !== 'si');
+  q('#ecWrap').classList.toggle('hide', radioVal('ecSiNo') !== 'si');
+  var t = q('#dv_txt'); if (t.dataset.manual !== "1") t.value = DV_TXT[radioVal('dvRes')] || "";
+}
+function secDoppler(){ return dvOn() ? q('#dv_txt').value.trim() : ""; }
+function sugDoppler(){
+  if (!dvOn()) return [];
+  var a = [{ sin:"Doppler venoso pélvico sin dilatación significativa ni reflujo", leve:"Dilatación leve de plexos venosos parauterinos", varices:"Várices pélvicas" }[radioVal('dvRes')]].filter(Boolean);
+  if (q('#dvC1').checked) a.push("Considerar síndrome de congestión pélvica como causa asociada al dolor");
+  if (q('#dvC2').checked) a.push("Considerar mialgia de piso pélvico como causa asociada al dolor");
+  return a;
+}
+var EC_SITIO = { "Uterosacro izquierdo":"el ligamento uterosacro izquierdo", "Uterosacro derecho":"el ligamento uterosacro derecho", "Torus uterino":"el torus uterino",
+  "Fórnix":"el fórnix", "Parametrio":"el parametrio", "Vejiga":"la vejiga", "Recto-sigmoides":"el recto-sigmoides" };
+function secEndoCasual(){
+  if (!ecOn()) return "";
+  var L = checkedVals('#ecWrap'), f = [];
+  var nod = L.filter(function(x){ return EC_SITIO[x]; }).map(function(x){ return EC_SITIO[x]; });
+  var d = [q('#ec_d1').value, q('#ec_d2').value, q('#ec_d3').value].filter(Boolean);
+  var med = d.length ? " de " + d.map(fmtMed).join(" x ") + " mm" : "";
+  if (d.length === 3){ var v = volCC(d[0], d[1], d[2]); if (v !== null) med += volP(v); }
+  if (nod.length) f.push("En " + listaY(nod) + (nod.length > 1 ? " se observan lesiones hipoecoicas" : " se observa una lesión hipoecoica") + med + ", con bordes irregulares y áreas ecogénicas en su interior.");
+  if (L.indexOf("Superficial (saco posterior)") >= 0) f.push("En el fondo de saco posterior se observan líneas y puntos hiperecogénicos en relación con endometriosis superficial.");
+  if (L.indexOf("Superficie de ovarios") >= 0) f.push("En la superficie de ambos ovarios se visualizan imágenes puntiformes y lineales hiperecogénicas que pueden estar en relación con foco de endometriosis superficial; sin embargo, este no es un hallazgo específico de endometriosis.");
+  var com = q('#ec_com').value.trim(); if (com) f.push(dotEnd(com));
+  return f.join(" ");
+}
+function sugEndoCasual(){ return ecOn() ? ["Hallazgos sugestivos de endometriosis. Se recomienda ecografía de mapeo de endometriosis"] : []; }
+function sopBilateral(){
+  if (esPelvica() || menoOn()) return false;
+  return ['D','I'].every(function(l){
+    return radioVal('ov_vis_'+l) === 'si' && !!q('#ov_parWrap_'+l+' input[value="Morfología poliquística"]:checked') && parseFloat((q('#ov_folAntrales_'+l)||{}).value) >= 20;
+  });
+}
+var PASOS = [
+  ["Datos", "#ginCard .ind-box", function(){ return !!q('#ginIndicacion').value.trim(); }],
+  ["Útero", "#ginUterusSlot", function(){ return !!(q('#ut_L').value && q('#ut_AP').value && q('#ut_T').value); }],
+  ["Endometrio", "#e_grosor", function(){ return !!q('#e_grosor').value; }],
+  ["Ovarios", "#ov_vis_anchor", function(){ return ['D','I'].every(function(l){ return radioVal('ov_vis_'+l) !== 'si' || !!(q('#ov_L_'+l) && q('#ov_L_'+l).value); }); }],
+  ["Extras", "#dvSub", function(){ return radioVal('dvSiNo') === 'si' || radioVal('ecSiNo') === 'si'; }],
+  ["Revisar", "#conclusionesTexto", function(){ return false; }]
+];
+function pintarPasos(){
+  var n = q('#ginSteps'); if (!n) return;
+  var tb = q('.topbar'); if (tb) n.style.top = tb.offsetHeight + "px";
+  if (!n.children.length) PASOS.forEach(function(p){
+    var b = document.createElement("button"); b.type = "button";
+    b.addEventListener("click", function(){ var el = q(p[1]) || q('#ov_hallazgos_D'); if (!el) return; var d = el.closest('.g-field,.sub,.ind-box') || el;
+      d.style.scrollMarginTop = (parseInt(n.style.top, 10) || 0) + n.offsetHeight + 8 + "px"; d.scrollIntoView({ behavior:"smooth", block:"start" }); });
+    n.appendChild(b);
+  });
+  PASOS.forEach(function(p, i){ var ok = false; try{ ok = p[2](); }catch(e){} n.children[i].textContent = (ok ? "✓ " : "") + p[0]; n.children[i].classList.toggle("ok", ok); });
 }
 
 var ginPreviewManual = false;
@@ -5010,7 +5243,10 @@ function regenerarInforme(){
   menoSyncEndo();
   if (q('#tr_txt_D')){ anxTexto('D'); anxTexto('I'); }
   if (q('#ov_pcomWarn_D')){ ovPcom('D'); ovPcom('I'); }
-  if (q('#ginSuggTxt')) q('#ginSuggTxt').textContent = sugerenciaGin();
+  syncExtras();
+  if (!concManual) q('#conclusionesTexto').value = sugerenciaGin();
+  q('#concAuto').classList.toggle('hide', !concManual);
+  pintarPasos();
   if (typeof ENDO !== "undefined" && ENDO && ENDO.active()){ ENDO.update(); return; }
   if (ginPreviewManual){ renderSheet(); return; }
   var istmocele = seccionIstmocele();
@@ -5026,7 +5262,10 @@ function regenerarInforme(){
     istmocele ? ("ISTMOCELE\n" + istmocele) : "",
     cx ? ("CÉRVIX\n" + cx) : "",
     en ? ("ENDOMETRIO\n" + en) : "",
-    (anx.length ? "OVARIOS Y ANEXOS\n" : "OVARIOS\n") + seccionOvario('D') + "\n" + seccionOvario('I') + (anx.length ? "\n" + anx.join("\n") : ""),
+    (anx.length ? "OVARIOS Y ANEXOS\n" : "OVARIOS\n") + seccionOvario('D') + "\n" + seccionOvario('I') + (anx.length ? "\n" + anx.join("\n") : "") +
+      (sopBilateral() ? "\nAmbos ovarios se observan aumentados de tamaño, con estroma denso y más de 20 folículos en su interior." : ""),
+    secDoppler() ? ("DOPPLER VENOSO PÉLVICO\n" + secDoppler()) : "",
+    secEndoCasual() ? ("ENDOMETRIOSIS\n" + secEndoCasual()) : "",
     din ? ("EVALUACIÓN DINÁMICA\n" + din) : "",
   ].concat(pr, [
     "CONCLUSIONES\n" + (q('#conclusionesTexto').value.trim() || "(pendiente)"),
@@ -5283,7 +5522,8 @@ function limpiarGin(){
   q('#pr_fr').value = '5'; procSync();
   if (esProc()) procMedioInicio(study.id);
   MENO = false; if (q('#pMenoAnios')) q('#pMenoAnios').value = ''; menoSync();
-  ginPreviewManual = false;
+  ginPreviewManual = false; concManual = false;
+  qa('#ginCard select[id^="mul_"]').forEach(function(x){ x.selectedIndex = 0; });
   regenerarInforme();
 }
 
@@ -5400,19 +5640,10 @@ function wireGinForm(){
 
   q('#previewText').addEventListener('input', function(){ ginPreviewManual = true; });
   q('#btnRegenerar').addEventListener('click', function(){ ginPreviewManual = false; regenerarInforme(); });
-  function ponerConclusion(modo){
-    var ta = q('#conclusionesTexto'), sg = sugerenciaGin(), cur = ta.value.trim();
-    ta.value = modo === "prep" && cur ? sg + "\n" + cur : sg;
-    q('#ginAsk').classList.add('hide');
-    regenerarInforme();
-  }
-  q('#ginAccept').addEventListener('click', function(){
-    if (q('#conclusionesTexto').value.trim()) q('#ginAsk').classList.remove('hide');
-    else ponerConclusion("repl");
-  });
-  q('#ginRepl').addEventListener('click', function(){ ponerConclusion("repl"); });
-  q('#ginPrep').addEventListener('click', function(){ ponerConclusion("prep"); });
-  q('#ginAskNo').addEventListener('click', function(){ q('#ginAsk').classList.add('hide'); });
+  q('#conclusionesTexto').addEventListener('input', function(){ concManual = true; });
+  q('#concAuto').addEventListener('click', function(){ concManual = false; regenerarInforme(); });
+  qa('input[name=dvRes]').forEach(function(r){ r.addEventListener('change', function(){ q('#dv_txt').dataset.manual = "0"; }); });
+  q('#dv_txt').addEventListener('input', function(){ q('#dv_txt').dataset.manual = "1"; });
 
   wireProc();
   q('#ginCard').addEventListener('input', regenerarInforme);
@@ -8428,7 +8659,7 @@ var OBSS = (function(){
     return s$$("#sMioList .mio-item").map(function(w){
       var d = [w.querySelector(".m-d1").value, w.querySelector(".m-d2").value, w.querySelector(".m-d3").value];
       return { p:itemVal(w,"p"), a:itemVal(w,"a"), l:itemVal(w,"l"), f:itemVal(w,"f"), d:d, vol:volCC(d[0], d[1], d[2]) };
-    }).filter(function(m){ return m.p || m.a || m.l || m.f || m.d.some(Boolean); });
+    }).filter(function(m){ return m.p || m.a || m.l || m.f || m.me || m.ms || m.sc || m.d.some(Boolean); });
   }
   function ohLineas(){
     if(!ohOn()) return [];
@@ -8621,6 +8852,9 @@ var ENDO = (function(){
   var SUPERF = [["Fondo de saco posterior","el fondo de saco posterior"],["Fondo de saco anterior (vesicouterino)","el fondo de saco anterior (vesicouterino)"],
     ["Peritoneo pélvico lateral derecho","el peritoneo pélvico lateral derecho"],["Peritoneo pélvico lateral izquierdo","el peritoneo pélvico lateral izquierdo"],["Otra","otra"]];
 
+  var SUP_SIG = [["Tejido hipoecogénico","tejido hipoecogénico"],["Focos hiperecogénicos","focos hiperecogénicos"],["Quiste único","un quiste solitario"],
+    ["Quistes agrupados","quistes agrupados"],["Bolsillo peritoneal","bolsillo peritoneal con vesículas"],["Adherencias finas","adherencias velamentosas"]];
+
   /* tipos: A = nódulo general, B = intestinal, kid = riñón, opt = sí/no opcional, ner = nervioso
      enz: compartimento #Enzian; pair: grupo para nombrar en plural cuando ambos lados están sin lesiones */
   var MAP = [
@@ -8779,7 +9013,8 @@ var ENDO = (function(){
         if(it.t === "ner"){
           h += '<div class="g-sub2 hide en-nods"><input type="text" class="en-nerD" placeholder="Descripción (nervio, lado, extensión)"></div>';
         } else if(it.t !== "kid"){
-          h += '<div class="g-sub2 hide en-nods"><div class="en-list"></div><button type="button" class="btn g-addbtn en-addnod">Agregar otro nódulo</button></div>';
+          h += '<div class="g-sub2 hide en-nods"><div class="en-list"></div><button type="button" class="btn g-addbtn en-addnod">Agregar otro nódulo</button>' +
+            (it.t === "B" ? '<label class="f en-totW hide" style="margin-top:8px;max-width:280px"><span>Longitud total del segmento afectado (mm)</span><input type="number" step="0.1" min="0" class="en-tot"></label>' : '') + '</div>';
         }
         h += '</div>';
       });
@@ -8787,6 +9022,7 @@ var ENDO = (function(){
     h += '<h4 class="en-h4">Endometriosis superficial</h4>';
     h += row("Endometriosis superficial", chipsHTML("enSup", [["no","No",1],["si","Sí"]]));
     h += '<div class="g-sub2 hide" id="enSupW">' + chipsHTML("enSupLoc", SUPERF.map(function(x){ return x[0]; }), "checkbox", "enSupLoc") +
+         '<div class="g-title" style="margin:10px 0 6px">Signos vistos</div>' + chipsHTML("enSupSig", SUP_SIG.map(function(x){ return x[0]; }), "checkbox", "enSupSig") +
          '<input type="text" id="enSupOtra" class="hide" placeholder="Otra localización" style="margin-top:8px">' +
          '<div class="en-list" id="enSupList" style="margin-top:10px"></div>' +
          '<button type="button" class="btn g-addbtn" id="enSupAdd">Agregar implante</button>' +
@@ -8799,7 +9035,7 @@ var ENDO = (function(){
       '<button type="button" class="revert" id="enEnzRev" title="Volver al cálculo automático" aria-label="Volver al cálculo automático">' +
       '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3"/></svg></button></div>';
     h += '<p class="note">Se calcula con los hallazgos: solo los compartimentos afectados. T y P se marcan a mano.</p>';
-    h += row("T derecho", chipsHTML("enT_D", ["0","1","2","3"])) + row("T izquierdo", chipsHTML("enT_I", ["0","1","2","3"])) + row("P (peritoneo)", chipsHTML("enP", ["0","1","2","3"]));
+    h += row("T derecho", chipsHTML("enT_D", ["0","1","2","3"])) + row("T izquierdo", chipsHTML("enT_I", ["0","1","2","3"]));
     e$("#enEnz").innerHTML = h;
   }
 
@@ -8897,6 +9133,8 @@ var ENDO = (function(){
     return e$$('.en-st[data-k="' + k + '"] .en-nod').map(nodData);
   }
   function stState(k){ return rv("enSt_" + k); }
+  /* v2.6: longitud total del segmento intestinal cuando hay varios focos (IDEA) */
+  function totLen(k){ var el = e$('.en-st[data-k="' + k + '"] .en-tot'); return el && el.value && nodulos(k).length > 1 ? Number(el.value) : 0; }
 
   /* ---------------- frases ---------------- */
   function medVol(x){
@@ -9067,6 +9305,7 @@ var ENDO = (function(){
           N.forEach(function(x, i){
             bullets.push("- " + it.name + (N.length > 1 ? " (nódulo " + (i+1) + ")" : "") + ": " + fraseNodulo(it, x, i));
           });
+          var tl = totLen(it.k); if(tl) bullets.push("- " + it.name + ": longitud total del segmento afectado " + fmtMed(tl) + " mm.");
           return;
         }
         if(it.t !== "opt" || it.normal) normal.push(it);
@@ -9090,8 +9329,9 @@ var ENDO = (function(){
         return d.length ? d.join(" x ") + " mm" : "";
       }).filter(Boolean);
       var sd = e$("#enSupDesc").value.trim();
-      out.push("ENDOMETRIOSIS SUPERFICIAL — " + (locs.length ? "En " + listaY(locs) + " se observan" : "Se observan") +
-               " líneas y puntos hiperecogénicos en relación con endometriosis superficial" +
+      var sig = cv("#enSupSig").map(function(v){ var m = SUP_SIG.filter(function(x){ return x[0] === v; })[0]; return m ? m[1] : ""; }).filter(Boolean);
+      out.push("ENDOMETRIOSIS SUPERFICIAL — " + (locs.length ? "En " + listaY(locs) + " se observan " : "Se observan ") +
+               (sig.length ? listaY(sig) + ", hallazgos compatibles con endometriosis superficial" : "hallazgos compatibles con endometriosis superficial") +
                (imps.length ? (imps.length > 1 ? ", con implantes de " : ", con implante de ") + listaY(imps) : "") + "." +
                (sd ? " " + dot(cap(sd)) : ""));
     }
@@ -9111,18 +9351,17 @@ var ENDO = (function(){
   }
   function enzianAuto(){
     var parts = [];
-    var P = rv("enP"); if(P && P !== "0") parts.push("P" + P);
+    function sumGrade(list, fn){ var t = 0, hay = false; list.forEach(function(mm){ if(mm !== null){ t += mm; hay = true; } }); return fn(hay ? t : null); }
     function oSide(s){
       if(!endOn(s)) return 0;
       var ws = e$$("#enEndL_" + s + " .en-endo"); if(!ws.length) return "?";
-      var g = 0; ws.forEach(function(w){ g = worst(g, gradeO(maxD([w.querySelector(".ed1").value, w.querySelector(".ed2").value, w.querySelector(".ed3").value]))); });
-      return g;
+      return sumGrade(Array.prototype.map.call(ws, function(w){ return maxD([w.querySelector(".ed1").value, w.querySelector(".ed2").value, w.querySelector(".ed3").value]); }), gradeO);
     }
     var oD = oSide("D"), oI = oSide("I");
     if(oD !== 0 || oI !== 0) parts.push("O" + oD + "/" + oI);
     var tD = rv("enT_D") || "0", tI = rv("enT_I") || "0";
     if(tD !== "0" || tI !== "0") parts.push("T" + tD + "/" + tI);
-    var A = 0, BD = 0, BI = 0, C = 0, FB = false, FU = [], FI = [], FO = [];
+    var bD = [], bI = [], A = 0, BD = 0, BI = 0, C = 0, FB = false, FU = [], FI = [], FO = [];
     Object.keys(ITEMS).forEach(function(k){
       var it = ITEMS[k]; if(!it.enz) return;
       var st = stState(k);
@@ -9130,15 +9369,17 @@ var ENDO = (function(){
       if(st !== "si") return;
       var g = lesionGrade(k);
       if(it.enz === "A") A = worst(A, g);
-      if(it.enz === "BD") BD = worst(BD, g);
-      if(it.enz === "BI") BI = worst(BI, g);
-      if(it.enz === "BDI"){ BD = worst(BD, g); BI = worst(BI, g); }
-      if(it.enz === "C") C = worst(C, g);
+      var mx = nodulos(k).map(function(x){ return x.max; }); if(!mx.length) mx = [null];
+      if(it.enz === "BD" || it.enz === "BDI") bD = bD.concat(mx);
+      if(it.enz === "BI" || it.enz === "BDI") bI = bI.concat(mx);
+      if(it.enz === "C"){ var tl = totLen(k); C = worst(C, tl ? gradeABC(tl) : g); }
       if(it.enz === "FB") FB = true;
       if(it.enz === "FU") FU.push(it.side);
       if(it.enz === "FI" && FI.indexOf(it.name.toLowerCase()) < 0) FI.push(it.name.toLowerCase());
       if(it.enz === "FO") FO.push(it.name.toLowerCase());
     });
+    if(bD.length) BD = sumGrade(bD, gradeABC);
+    if(bI.length) BI = sumGrade(bI, gradeABC);
     if(A !== 0) parts.push("A" + A);
     if(BD !== 0 || BI !== 0) parts.push("B" + BD + "/" + BI);
     if(C !== 0) parts.push("C" + C);
@@ -9264,6 +9505,7 @@ var ENDO = (function(){
       });
     });
     e$("#enSupW").classList.toggle("hide", rv("enSup") !== "si");
+    e$$("#endoCard .en-st").forEach(function(b){ var w = b.querySelector(".en-totW"); if(w) w.classList.toggle("hide", b.querySelectorAll(".en-nod").length < 2); });
     e$$("#enSupList .en-imp").forEach(function(w){
       var v = volCC(w.querySelector(".nd1").value, w.querySelector(".nd2").value, w.querySelector(".nd3").value);
       w.querySelector(".nvol").textContent = v === null ? "—" : (v < 0.1 ? v.toFixed(2) : fmt(v));
@@ -9612,8 +9854,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 
 /* ============================ publicación v1.0 ============================ */
 var APP = {
-  version:"2.5.1", fecha:"11-dic-2026",
+  version:"2.6", fecha:"25-dic-2026",
   novedades:[
+    "2.6 · Ginecológico: redacción de adenomiosis según consensos, DIU, malformaciones müllerianas con esquemas (incluye cuerno rudimentario y ACUM), endometriosis como hallazgo casual, Doppler venoso, textos por patología, márgenes y color de miomas, conclusiones automáticas y barra de avance. Mapeo: #Enzian suma diámetros, superficial con signos y longitud intestinal.",
     "2.5.1: mamas con el léxico BI-RADS v2025: componente de tejido glandular (con patrón fibroglandular), forma lobulada, mixto sólido y quístico, sin patrón posterior combinado, macro y microcalcificaciones, pseudocápsula y halo ecogénicos, Doppler avascular/interno/periférico, elastografía; microquistes agrupados, ganglio intramamario y lesión no masa; \"sugestivo de fibroadenoma\" en la conclusión; ganglios axilares con medidas, cortical y nivel siempre, y criterios v2025 (sin Bedi); BI-RADS 0 dividido.",
     "2.5: nuevo informe de ecografía de mamas: indicación con botones, tejido de fondo, lesiones por mama con el léxico BI-RADS y categoría sugerida, esquema de reloj que se dibuja con lo escrito y se puede arrastrar (sale en el informe y el PDF), ganglios axilares con la clasificación de Bedi, conclusiones y sugerencias automáticas.",
     "2.4: obstétrica transvaginal con fórmula de la LCN a elegir (Hadlock 1992 de inicio, Robinson 1975 o Intergrowth-21st 2014) y del saco (Hellman 1969 o Daya 1991). Sin embrión, la edad por diámetro medio del saco se imprime. Opción para mostrar la fórmula en el informe. El encabezado dice \"1 día\" (antes \"1 días\").",
