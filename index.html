@@ -677,18 +677,18 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 #obssCard .sugg .same{font-size:12.5px;color:var(--accent)}
 #obssCard .s-pc{display:block;font-size:12.5px;color:var(--accent);font-weight:600;min-height:1em;margin-top:3px}
 /* v1.9: otros hallazgos (miomas con el mismo bloque del ginecológico) */
-#obssCard .g-subgrid{border:1px dashed var(--line);border-radius:9px;padding:12px;margin-bottom:12px;position:relative;background:var(--sunken)}
-#obssCard .g-subgrid .g-rm{position:absolute;top:8px;right:8px;padding:3px 10px;font-size:11.5px}
-#obssCard .g-subgrid .g-num{font-size:13px;font-weight:600;margin-bottom:10px}
-#obssCard .g-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
-#obssCard .g-row>.g-lbl{font-size:12.5px;color:var(--muted)}
-@media (max-width:560px){ #obssCard .g-row{grid-template-columns:1fr} }
-#obssCard .g-vol{margin-top:8px;background:var(--auto-bg);border:1px solid var(--auto-line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink)}
-#obssCard .g-vol b{color:var(--auto)}
+#obssCard .g-sub2,#obsCard .g-sub2{border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin:10px 0 4px}
+#obssCard .g-subgrid,#obsCard .g-subgrid{border:1px dashed var(--line);border-radius:9px;padding:12px;margin-bottom:12px;position:relative;background:var(--sunken)}
+#obssCard .g-subgrid .g-rm,#obsCard .g-subgrid .g-rm{position:absolute;top:8px;right:8px;padding:3px 10px;font-size:11.5px}
+#obssCard .g-subgrid .g-num,#obsCard .g-subgrid .g-num{font-size:13px;font-weight:600;margin-bottom:10px}
+#obssCard .g-row,#obsCard .g-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+#obssCard .g-row>.g-lbl,#obsCard .g-row>.g-lbl{font-size:12.5px;color:var(--muted)}
+@media (max-width:560px){ #obssCard .g-row,#obsCard .g-row{grid-template-columns:1fr} }
+#obssCard .g-vol,#obsCard .g-vol{margin-top:8px;background:var(--auto-bg);border:1px solid var(--auto-line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink)}
+#obssCard .g-vol b,#obsCard .g-vol b{color:var(--auto)}
 #obssCard .oh-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 #obssCard .oh-grp{font-size:12.5px;color:var(--muted);margin:12px 0 6px}
 #obssCard .oh-body{border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin:10px 0 4px}
-#obssCard #sOhMio{margin:4px 0 10px}
 #obssCard .s-pc.low,#obssCard .s-pc.high{color:var(--danger)}
 #obssCard .s-an{border:1px solid var(--line);border-radius:10px;padding:2px 12px;background:var(--surface);margin-bottom:6px}
 #obssCard .s-anr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 12px;align-items:center;padding:7px 0}
@@ -879,7 +879,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <header class="topbar">
   <span class="mark appmark" id="mark"><img src="data:image/png;base64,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" alt="Informes USG"></span>
   <h1><span class="tl-long">Informes de ultrasonido</span><span class="tl-short">Informes USG</span></h1>
-  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.12.1</button>
+  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.13</button>
   <span class="who" id="topWho"></span>
   <span class="spacer"></span>
   <button class="btn" id="btnCfg">Configuración</button>
@@ -1920,15 +1920,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
             <label><input type="radio" name="oUtPos" value="posición neutral"><span>Neutral</span></label>
           </div>
         </div>
-        <div class="g-cols2">
-          <div class="g-field">
-            <span class="g-title">Miomas</span>
-            <div class="g-choices">
-              <label><input type="radio" name="oMio" value="no" checked><span>No</span></label>
-              <label><input type="radio" name="oMio" value="si"><span>Sí</span></label>
-            </div>
-            <textarea id="oMioTxt" class="hide" style="margin-top:8px" placeholder="Mioma intramural de 18 mm en cara posterior"></textarea>
-          </div>
+        <div id="oMioBox"></div>
           <div class="g-field">
             <span class="g-title">Cesárea previa</span>
             <div class="row">
@@ -1939,7 +1931,6 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
               <label class="f hide" id="oCesNWrap" style="flex-direction:row;align-items:center;gap:6px"><span>N.º</span><input type="number" id="oCesN" min="1" max="9" inputmode="numeric" style="width:70px"></label>
             </div>
           </div>
-        </div>
 
         <div class="g-field">
           <span class="g-title">Localización del saco gestacional</span>
@@ -2506,6 +2497,11 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
       </div>
 
       <div class="sub">
+        <h3>Miomas</h3>
+        <div id="sMioBox"></div>
+      </div>
+
+      <div class="sub">
         <h3>Otros hallazgos</h3>
         <div class="g-choices">
           <label><input type="radio" name="sOh" value="no" checked><span>No</span></label>
@@ -2513,17 +2509,13 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
         </div>
         <div class="oh-body hide" id="sOhBody">
           <div class="oh-grp">Útero</div>
-          <div class="oh-chips" id="sOhUt"><button type="button" class="ind-chip" id="sOhMioBtn" aria-pressed="false">Mioma</button><button type="button" class="ind-chip" data-oh="adeno">Adenomiosis</button></div>
-          <div id="sOhMio" class="hide">
-            <div id="sMioList"></div>
-            <button type="button" class="btn" id="sMioAdd">Agregar mioma</button>
-          </div>
+          <div class="oh-chips" id="sOhUt"><button type="button" class="ind-chip" data-oh="adeno">Adenomiosis</button></div>
           <div class="oh-grp">Placenta</div>
           <div class="oh-chips"><button type="button" class="ind-chip" data-oh="retro">Hematoma retroplacentario</button><button type="button" class="ind-chip" data-oh="subcor">Hematoma subcoriónico</button><button type="button" class="ind-chip" data-oh="lagos">Lagos venosos</button><button type="button" class="ind-chip" data-oh="succ">Lóbulo succenturiado</button></div>
           <div class="oh-grp">Anexos</div>
           <div class="oh-chips"><button type="button" class="ind-chip" data-oh="lut">Quiste de cuerpo lúteo</button><button type="button" class="ind-chip" data-oh="anex">Quiste anexial</button></div>
           <label class="f" style="margin-top:10px"><span>Otros hallazgos o detalles (texto libre)</span><textarea id="sOhTxt" rows="3" placeholder="Escribe aquí lo que no esté en las opciones o completa las frases (reemplaza los __ por las medidas)"></textarea></label>
-          <p class="note">Solo se imprime si hay miomas o texto. Va en la hoja después de Cérvix.</p>
+          <p class="note">Solo se imprime si hay texto. Va en la hoja después de Miomas.</p>
         </div>
       </div>
 
@@ -6459,11 +6451,13 @@ function datosMiomas(){
 function partesMioma(m){
   var p = [m.p, m.a, m.l].filter(Boolean).map(function(x){ return x.toLowerCase(); });
   if (m.f) p.push("FIGO tipo " + m.f);
+  if (m.rp === "si") p.push("retroplacentario");
   if (m.d.some(Boolean)) p.push("de " + medTxt(m.d) + " mm" + volP(m.vol));
   var dm = [];
   if (m.me) dm.push("a " + fmtMed(m.me) + " mm del endometrio");
   if (m.ms) dm.push("a " + fmtMed(m.ms) + " mm de la serosa");
-  if (dm.length) p.push(dm.join(" y "));
+  if (m.oci) dm.push("a " + fmtMed(m.oci) + " mm del orificio cervical interno");
+  if (dm.length) p.push(listaY(dm));
   if (m.sc) p.push("score de color " + m.sc);
   return p;
 }
@@ -6480,6 +6474,73 @@ function fraseMiomas(M){
     out.push("Miometrio heterogéneo ocupado por imágenes hipoecoicas que proyectan sombra acústica, compatibles con miomas.");
   }
   return out;
+}
+/* v2.13: bloque de miomas de los informes obstétricos (host = contenedor, pre = prefijo de los nombres). Mismos campos y
+   redacción del ginecológico y el mapeo, más dos opcionales del embarazo: retroplacentario y distancia al OCI.
+   Miomas arranca en No y lo vacío no se imprime. onChange = recalcula el informe */
+function bloqueMiomas(host, pre, titulo, onChange){
+  host.innerHTML = '<div class="g-field">' + (titulo ? '<span class="g-title">Miomas</span>' : "") + '<div class="g-choices">' +
+      '<label><input type="radio" name="' + pre + '" value="no" checked><span>No</span></label><label><input type="radio" name="' + pre + '" value="si"><span>Sí</span></label></div>' +
+    '<div class="hide g-sub2"><div class="mio-list"></div><button type="button" class="btn g-addbtn">Agregar mioma</button>' +
+      '<label class="f" style="margin-top:10px"><span>Comentario sobre los miomas (opcional)</span><textarea class="mio-txt" placeholder="Ej.: útero de aspecto polimiomatoso."></textarea></label></div></div>';
+  var list = host.querySelector(".mio-list"), sub = host.querySelector(".g-sub2"), txt = host.querySelector(".mio-txt");
+  function on(){ return host.querySelector('input[name="' + pre + '"][value="si"]').checked; }
+  function pintar(){ sub.classList.toggle("hide", !on()); }
+  function caja(lbl, cls){ return '<label class="f"><span>' + lbl + ' (mm)</span><input type="number" step="0.1" min="0" inputmode="decimal" class="' + cls + '"></label>'; }
+  function agregar(){
+    var id = ++gItemSeq, w = document.createElement("div");
+    w.className = "g-subgrid mio-item";
+    function row(lbl, key, vals){
+      return '<div class="g-row"><span class="g-lbl">' + lbl + "</span>" + gChips(pre + "_" + key + "_" + id, vals).replace(/<input /g, '<input data-k="' + key + '" ') + "</div>";
+    }
+    var rn = pre + "_rp_" + id;
+    w.innerHTML = '<button type="button" class="btn quiet warn g-rm">quitar</button><div class="g-num"></div>' +
+      row("Pared", "p", MIO_PARED) + row("Altura", "a", MIO_ALTURA) + row("Lado", "l", MIO_LADO) + row("Tipo FIGO", "f", MIO_FIGO) +
+      '<div class="grid g3">' + caja("Longitudinal", "m-d1") + caja("Anteroposterior", "m-d2") + caja("Transverso", "m-d3") + "</div>" +
+      '<div class="g-vol"><span>Volumen: <b class="m-vol">—</b> cc</span></div>' +
+      '<p class="note" style="margin:10px 0 6px">Opcional · lo vacío no se imprime</p>' +
+      '<div class="grid g3" style="margin-bottom:8px">' + caja("Distancia al endometrio", "m-me") + caja("Distancia a la serosa", "m-ms") + caja("Distancia al OCI", "m-oci") + "</div>" +
+      row("Score color", "sc", ["1","2","3","4"]) +
+      '<div class="g-row"><span class="g-lbl">Retropla\u00adcentario</span><div class="g-choices"><label><input type="radio" data-k="rp" name="' + rn + '" value="no" checked><span>No</span></label><label><input type="radio" data-k="rp" name="' + rn + '" value="si"><span>Sí</span></label></div></div>';
+    list.appendChild(w);
+    renumber(list, "Mioma");
+    Array.prototype.forEach.call(w.querySelectorAll(".g-choices"), function(c){ if (!c.querySelector('[data-k="rp"]')) toggleableRadios(c); });
+    w.addEventListener("input", function(){
+      var v = volCC(w.querySelector(".m-d1").value, w.querySelector(".m-d2").value, w.querySelector(".m-d3").value);
+      w.querySelector(".m-vol").textContent = v === null ? "—" : fmt(v);
+    });
+    w.querySelector(".g-rm").addEventListener("click", function(){ w.remove(); renumber(list, "Mioma"); onChange(); });
+  }
+  function datos(){
+    return Array.prototype.map.call(list.children, function(w){
+      var g = function(c){ return w.querySelector(c).value; }, d = [g(".m-d1"), g(".m-d2"), g(".m-d3")];
+      return { p:itemVal(w,"p"), a:itemVal(w,"a"), l:itemVal(w,"l"), f:itemVal(w,"f"), d:d, vol:volCC(d[0], d[1], d[2]),
+        me:g(".m-me"), ms:g(".m-ms"), oci:g(".m-oci"), sc:itemVal(w,"sc"), rp:itemVal(w,"rp") };
+    }).filter(function(m){ return m.p || m.a || m.l || m.f || m.me || m.ms || m.oci || m.sc || m.rp === "si" || m.d.some(Boolean); });
+  }
+  host.addEventListener("change", function(e){
+    if (e.target.name !== pre) return;
+    if (on() && !list.children.length) agregar();
+    pintar();
+  });
+  host.querySelector(".g-addbtn").addEventListener("click", function(){ agregar(); onChange(); });
+  return {
+    lineas:function(){
+      if (!on()) return [];
+      var out = fraseMiomas(datos()), c = txt.value.trim();
+      if (c) out.push(/[.!?]$/.test(c) ? c : c + ".");
+      return out;
+    },
+    sug:function(){
+      if (!on()) return [];
+      var M = datos(), n = Math.max(M.length, list.children.length);
+      return [n > 1 ? "Miomatosis uterina" : "Mioma uterino" + (M[0] && M[0].f ? " FIGO tipo " + M[0].f : "")];
+    },
+    clear:function(){
+      host.querySelector('input[name="' + pre + '"][value="no"]').checked = true;
+      list.innerHTML = ""; txt.value = ""; pintar();
+    }
+  };
 }
 function textoMiomas(){
   var out = fraseMiomas(datosMiomas());
@@ -6931,6 +6992,7 @@ var PASOS = {
     ["Doppler", "#sDopSec"],
     ["Estudio anterior", "#sPrevBody", { sub:1 }],
     ["Cérvix", "#sCx", { sub:1 }],
+    ["Miomas", "#sMioBox", { sub:1 }],
     ["Otros", "#sOhBody", { sub:1 }],
     PASO_IMG,
     ["Revisar", "h3:Impresión diagnóstica sugerida", { ok:null }]
@@ -8478,7 +8540,7 @@ var OBS = (function(){
   var oManual = { chor:false };
   function cont(){ return radio("oCont"); }
   function volT(v){ return v === null ? "" : " (Vol: " + (v < 0.1 ? v.toFixed(2) : volNum(v)) + " cc)"; }
-  var previewManual = false, sacSeq = 0, forceLcn = false, lastFetos = null, lastSugg = "";
+  var previewManual = false, sacSeq = 0, forceLcn = false, lastFetos = null, lastSugg = "", oMios = null;
 
   function active(){ return !!(study && study.id === "tv-obs"); }
 
@@ -8692,7 +8754,6 @@ var OBS = (function(){
   /* ---------- visibilidad y derivados ---------- */
   function syncVis(){
     var loc = radio("oLoc");
-    o$("#oMioTxt").classList.toggle("hide", radio("oMio") !== "si");
     o$("#oCesNWrap").classList.toggle("hide", radio("oCes") !== "si");
     o$("#oInterWrap").classList.toggle("hide", loc !== "intersticial");
     o$("#oEndoWrap").classList.toggle("hide", (loc !== "no" && loc !== "anexial") || cont() === "restos");
@@ -8922,6 +8983,7 @@ var OBS = (function(){
     }
     if(ev.brady) parts.push("Bradicardia embrionaria");
     if(radio("oHem") === "si" && sacsVisible()) parts.push("Hematoma subcoriónico");
+    parts = parts.concat(oMios.sug());
     return parts.map(endDot).join(" ");
   }
   /* v2.0.2: sugerencias: fechas del tamizaje 11–14 y botón indicado según el caso */
@@ -8979,7 +9041,6 @@ var OBS = (function(){
     var sacTxt = loc === "normo" ? "saco gestacional intrauterino normoinserto" : (loc === "bajo" ? "saco gestacional intrauterino de implantación baja (ístmica)" : "");
     if(sacTxt) s.push(pos ? "Útero en " + pos + ", con " + sacTxt + "." : cap(sacTxt) + ".");
     else if(pos) s.push("Útero en " + pos + ".");
-    if(radio("oMio") === "si"){ var mt = o$("#oMioTxt").value.trim(); s.push(mt ? endDot(cap(mt)) : "Presencia de miomas."); }
     if(radio("oCes") === "si"){ var n = o$("#oCesN").value; s.push("Antecedente de cesárea" + (n ? " (" + n + ")" : "") + "."); }
     if(loc === "cervical" && !ectLoc()) s.push("Saco gestacional localizado en el canal cervical.");
     if(loc === "cicatriz" || loc === "intersticial" || (loc === "cervical" && ectLoc())) s.push("No se observa saco gestacional en la cavidad uterina.");
@@ -9171,7 +9232,7 @@ var OBS = (function(){
     if(mt) out.push("Motivo del estudio: " + mt);
     if(dc) out.push("Datos: " + dc);
     var ut = secUtero(), cx = secCervix();
-    add("ÚTERO Y CÉRVIX", [ut, cx].filter(Boolean).join("\n"));
+    add("ÚTERO Y CÉRVIX", [ut].concat(oMios.lineas(), cx).filter(Boolean).join("\n"));
     var total = allEmbs(sacs).length, ed = ectData();
     if(ectLoc()){
       var ex = [locLine()], cz = secCicatriz();
@@ -9256,6 +9317,7 @@ var OBS = (function(){
     o$$("#obsCard select").forEach(function(el){ el.selectedIndex = 0; });
     o$$("#obsCard input[type=radio], #obsCard input[type=checkbox]").forEach(function(el){ el.checked = el.defaultChecked; });
     fPaint();
+    oMios.clear();
     o$("#oSacs").innerHTML = "";
     addSac();
     oManual = { chor:false };
@@ -9266,6 +9328,7 @@ var OBS = (function(){
 
   /* ---------- eventos ---------- */
   function wire(){
+    oMios = bloqueMiomas(o$("#oMioBox"), "oMio", true, function(){ recalcAll(); });
     addSac();
     o$("#oPreviewText").addEventListener("input", function(e){ e.stopPropagation(); previewManual = true; renderSheet(); });
     o$("#btnORegen").addEventListener("click", function(){ previewManual = false; recalcAll(); });
@@ -9330,7 +9393,7 @@ var OBSS = (function(){
   function cap(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
   function dot(t){ t = String(t || "").trim(); return t ? t + (/[.!?]$/.test(t) ? "" : ".") : ""; }
   var LET = "ABC";
-  var previewManual = false, lastSugg = "", nFetos = 1;
+  var previewManual = false, lastSugg = "", nFetos = 1, sMios = null;
 
   function active(){ return !!(study && esOBSS(study.id)); }
   function isCD(){ return !!(study && study.id === "obs-crecdop"); }
@@ -10396,7 +10459,7 @@ var OBSS = (function(){
       var ca = CORA.filter(function(x){ return f.an[x.k].v === "a"; });
       if(ca.length) a.push(pre + "hallazgo cardíaco en el tamizaje básico (" + ca.map(function(x){ return x.nom; }).join(", ") + ")");
     });
-    a = a.concat(ohSug());
+    a = a.concat(sMios.sug(), ohSug());
     return a.map(function(x){ return "- " + cap(x) + (/[.]$/.test(x) ? "" : "."); }).join("\n");
   }
   function notaPeso(F){
@@ -10438,6 +10501,8 @@ var OBSS = (function(){
     }
     var cx = num(s$("#sCx").value);
     if(cx) out.push("CÉRVIX\nLongitud cervical: " + f1(cx) + " mm.");
+    var mi = sMios.lineas();
+    if(mi.length) out.push("MIOMAS\n" + mi.join("\n"));
     var oh = ohLineas();
     if(oh.length) out.push("OTROS HALLAZGOS\n" + oh.join("\n"));
     out.push("CONCLUSIONES\n" + (s$("#sConclusiones").value.trim() || "(pendiente)"));
@@ -10481,56 +10546,16 @@ var OBSS = (function(){
     anex:   { f:"Imagen quística anexial __ de __ x __ mm.", re:/qu[ií]stica anexial|quiste anexial/i, dx:"Imagen quística anexial" }
   };
   function ohOn(){ return rv("sOh") === "si"; }
-  function mioOn(){ return s$("#sOhMioBtn").getAttribute("aria-pressed") === "true"; }
   function ohTxt(){ return s$("#sOhTxt").value.trim(); }
-  function addMio(){
-    var id = ++gItemSeq, list = s$("#sMioList");
-    var w = document.createElement("div");
-    w.className = "g-subgrid mio-item";
-    function row(lbl, key, vals){
-      return '<div class="g-row"><span class="g-lbl">' + lbl + '</span>' +
-        gChips("smio_" + key + "_" + id, vals).replace(/<input /g, '<input data-k="' + key + '" ') + "</div>";
-    }
-    w.innerHTML = '<button type="button" class="btn quiet warn g-rm">quitar</button><div class="g-num"></div>' +
-      row("Pared", "p", MIO_PARED) + row("Altura", "a", MIO_ALTURA) + row("Lado", "l", MIO_LADO) + row("Tipo FIGO", "f", MIO_FIGO) +
-      '<div class="grid g3">' +
-        '<label class="f"><span>Longitudinal (mm)</span><input type="number" step="0.1" inputmode="decimal" class="m-d1"></label>' +
-        '<label class="f"><span>Anteroposterior (mm)</span><input type="number" step="0.1" inputmode="decimal" class="m-d2"></label>' +
-        '<label class="f"><span>Transverso (mm)</span><input type="number" step="0.1" inputmode="decimal" class="m-d3"></label>' +
-      '</div><div class="g-vol"><span>Volumen: <b class="m-vol">—</b> cc</span></div>';
-    list.appendChild(w);
-    renumber(list, "Mioma");
-    toggleableRadios(w);
-    w.addEventListener("input", function(){
-      var v = volCC(w.querySelector(".m-d1").value, w.querySelector(".m-d2").value, w.querySelector(".m-d3").value);
-      w.querySelector(".m-vol").textContent = v === null ? "—" : fmt(v);
-    });
-    w.querySelector(".g-rm").addEventListener("click", function(){
-      w.remove(); renumber(list, "Mioma");
-      if(!list.children.length) s$("#sOhMioBtn").setAttribute("aria-pressed", "false");
-      recalcAll();
-    });
-  }
-  function datosMio(){
-    return s$$("#sMioList .mio-item").map(function(w){
-      var d = [w.querySelector(".m-d1").value, w.querySelector(".m-d2").value, w.querySelector(".m-d3").value];
-      return { p:itemVal(w,"p"), a:itemVal(w,"a"), l:itemVal(w,"l"), f:itemVal(w,"f"), d:d, vol:volCC(d[0], d[1], d[2]) };
-    }).filter(function(m){ return m.p || m.a || m.l || m.f || m.me || m.ms || m.sc || m.d.some(Boolean); });
-  }
   function ohLineas(){
     if(!ohOn()) return [];
     var out = [];
-    if(mioOn()) out = out.concat(fraseMiomas(datosMio()));
     ohTxt().split(/\n+/).forEach(function(l){ l = l.trim(); if(l) out.push(dot(cap(l))); });
     return out;
   }
   function ohSug(){
     if(!ohOn()) return [];
     var a = [], t = ohTxt();
-    if(mioOn()){
-      var M = datosMio(), n = Math.max(M.length, s$("#sMioList").children.length);
-      a.push(n > 1 ? "Miomatosis uterina" : "Mioma uterino" + (M[0] && M[0].f ? " FIGO tipo " + M[0].f : ""));
-    }
     Object.keys(OH).forEach(function(k){ if(OH[k].re.test(t)) a.push(OH[k].dx); });
     /* una línea que no corresponde a ningún botón se resume como "Otros hallazgos como descritos" */
     var libre = t.split(/\n+/).some(function(l){ l = l.trim(); return l && !Object.keys(OH).some(function(k){ return OH[k].re.test(l); }); });
@@ -10547,19 +10572,9 @@ var OBSS = (function(){
   function ohPintar(){
     var on = ohOn(), t = ohTxt();
     s$("#sOhBody").classList.toggle("hide", !on);
-    s$("#sOhMio").classList.toggle("hide", !mioOn());
-    s$("#sOhMioBtn").classList.toggle("used", mioOn());
     s$$("#obssCard [data-oh]").forEach(function(b){ b.classList.toggle("used", OH[b.dataset.oh].re.test(t)); });
   }
   function ohClick(e){
-    var mb = e.target.closest("#sOhMioBtn");
-    if(mb){
-      var on = !mioOn();
-      mb.setAttribute("aria-pressed", on ? "true" : "false");
-      if(on && !s$("#sMioList").children.length) addMio();
-      recalcAll(); return true;
-    }
-    if(e.target.closest("#sMioAdd")){ addMio(); recalcAll(); return true; }
     var b = e.target.closest("[data-oh]");
     if(b){
       var o = OH[b.dataset.oh], ta = s$("#sOhTxt"), cur = ta.value.replace(/\s+$/, "");
@@ -10614,8 +10629,7 @@ var OBSS = (function(){
     if(!s$("#obssCard")) return;
     s$$("#obssCard input[type=number], #obssCard input[type=text], #obssCard input[type=date], #obssCard textarea").forEach(function(el){ el.value = ""; el.dataset.manual = "0"; delete el.dataset.auto; });
     s$$("#obssCard input[type=radio], #obssCard input[type=checkbox]").forEach(function(el){ el.checked = el.defaultChecked; });
-    s$("#sMioList").innerHTML = "";
-    s$("#sOhMioBtn").setAttribute("aria-pressed", "false");
+    sMios.clear();
     previewManual = false;
     if(active()) recalcAll();
   }
@@ -10629,6 +10643,7 @@ var OBSS = (function(){
     });
   }
   function wire(){
+    sMios = bloqueMiomas(s$("#sMioBox"), "sMio", false, function(){ recalcAll(); });
     var box = s$("#sFetos");
     for(var i = 0; i < 3; i++) box.appendChild(buildFeto(i));
     for(var j = 0; j < 3; j++) s$("#sDopFet").appendChild(buildDopFeto(j));
@@ -11781,8 +11796,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 
 /* ============================ publicación v1.0 ============================ */
 var APP = {
-  version:"2.12.1", fecha:"26-dic-2026",
+  version:"2.13", fecha:"26-dic-2026",
   novedades:[
+    "2.13 · Miomas en los tres informes obstétricos (transvaginal, simple y crecimiento y Doppler), con el mismo bloque y la misma redacción de la transvaginal ginecológica y el mapeo: pared, altura, lado, FIGO, medidas con volumen, distancias al endometrio y a la serosa, score de color y comentario. Además, opcionales: retroplacentario y distancia al orificio cervical interno. Miomas arranca en No; lo que no se llena no se imprime.",
     "2.12.1 · Obstétrica simple y Crecimiento y Doppler: con «Hadlock», los percentiles de DBP, CC, CA y LF usan ahora Hadlock 1984 (antes, Snijders y Nicolaides), como en el Voluson; el DOF va sin percentil en esa opción. Avisos nuevos en pantalla: referencia distinta de Hadlock, edad gestacional o peso escritos a mano y medidas que parecen estar en centímetros.",
     "2.12 · Mapeo de endometriosis con diagrama: útero visto desde atrás y vista de lado. Los nódulos salen solos desde el formulario, en su sitio y a escala, con espículas cuando el nódulo intestinal infiltra la muscular propia o más. Se puede mover todo y dibujar a mano adherencias, implantes, nódulos, distancias, flechas, texto y lápiz. Sale en hoja aparte con la tabla y el #Enzian.",
     "2.11 · Crecimiento y Doppler: la tabla va agrupada por vaso, con lo materno y lo fetal por separado, y el percentil siempre con su estado (también la VSM). Notch, diástole, onda a, istmo aórtico y vena umbilical son opcionales: van junto a su vaso y, si no se marcan, no se imprimen. La diástole ya no arranca marcada. Se corrige «iP» en la conclusión de embarazos múltiples, y en el PDF las tablas y los títulos ya no quedan cortados ni solos al pie.",
