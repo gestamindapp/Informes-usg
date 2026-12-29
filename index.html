@@ -489,6 +489,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 .sheet table.bio-tbl th{font-size:calc(var(--rs,10.5pt)*.72);font-weight:600;color:#555;text-align:left;padding:2pt 5pt;border-bottom:.75pt solid var(--rc);letter-spacing:.3pt}
 .sheet table.bio-tbl td{padding:1.8pt 5pt;border-bottom:.5pt solid #d6d6d6}
 .sheet table.bio-tbl .n{text-align:right}
+.sheet table.bio-eg th:nth-child(2){width:20%}.sheet table.bio-eg th:nth-child(3){width:30%}
 .sheet table.bio-tbl tr.ef td{background:#f1f3f8;font-weight:600}
 .sheet table.bio-tbl .out{color:#b3261e;font-weight:600}
 /* v1.9: la clase "bar" también es la barra de botones de la app; aquí se anulan sus estilos (antes la barra salía encogida en la vista previa y en Imprimir) */
@@ -879,7 +880,7 @@ dialog footer{display:flex;gap:9px;justify-content:flex-end;padding:13px 18px;
 <header class="topbar">
   <span class="mark appmark" id="mark"><img src="data:image/png;base64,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" alt="Informes USG"></span>
   <h1><span class="tl-long">Informes de ultrasonido</span><span class="tl-short">Informes USG</span></h1>
-  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.14</button>
+  <button type="button" class="verbadge" id="verBadge" title="Versión y novedades">v2.15</button>
   <span class="who" id="topWho"></span>
   <span class="spacer"></span>
   <button class="btn" id="btnCfg">Configuración</button>
@@ -3079,6 +3080,15 @@ function egCurrent(){
   return (w === "" ? 0 : +w)*7 + (d === "" ? 0 : +d);
 }
 
+/* v2.15: sin FUM, ecografía previa ni edad escrita a mano, la obstétrica simple y crecimiento y Doppler calculan la edad
+   gestacional por biometría (Hadlock 1984). Con esa edad no hay percentiles: saldría de las mismas medidas. */
+var egPorBio = false;
+/* v2.15: FUM estimada = fecha del examen − edad gestacional. Solo sin FUM ni ecografía previa; no llena la casilla de la FUM */
+function fumDesdeEg(dias){
+  var ex = examDate();
+  return dias === null || !ex || $("#pFumObs").value ? "" : human(toStr(addDays(ex, -dias)));
+}
+
 function recalcObs(){
   var fum = egFromFum(), eco = egFromEco(), e = examDate();
   $("#egFumOut").value = fum === null ? "" : egText(fum);
@@ -3089,6 +3099,11 @@ function recalcObs(){
   $("#sourceRow").classList.toggle("hide", !both);
   var src = both ? source : (eco !== null ? "eco" : (fum !== null ? "fum" : null));
   var picked = src === "eco" ? eco : (src === "fum" ? fum : null);
+  egPorBio = false;
+  if(picked === null && !manual.eg && !manual.fpp && !$("#pFumObs").value && typeof OBSS !== "undefined" && OBSS && OBSS.active()){
+    var bio = OBSS.egBio();
+    if(bio !== null){ picked = bio; egPorBio = true; }
+  }
 
   // edad gestacional
   if(!manual.eg && picked !== null){
@@ -3117,7 +3132,7 @@ function recalcObs(){
       (eg < 98 ? "Primer trimestre" : (eg < 196 ? "Segundo trimestre" : "Tercer trimestre"));
   }
 
-  $("#obsNote").classList.toggle("hide", fum !== null || eco !== null);
+  $("#obsNote").classList.toggle("hide", fum !== null || eco !== null || egPorBio);
 }
 
 function recalcAll(){
@@ -3488,7 +3503,7 @@ function renderSheet(){
       var fum = egFromFum(), eco = egFromEco();
       var both = (fum !== null && eco !== null);
       var ecoLbl = ecoOrigin === "lcn" ? "por LCN" : "por ecografía";
-      var lbl = manual.eg ? "asignada" : (both ? (source === "eco" ? ecoLbl : "por regla")
+      var lbl = manual.eg ? "asignada" : egPorBio ? "por biometría" : (both ? (source === "eco" ? ecoLbl : "por regla")
              : (eco !== null ? ecoLbl : (fum !== null ? "por regla" : "asignada")));
       rows.push(["Edad gestacional", egText(eg) + " (" + lbl + ")"]);
     }
@@ -4100,7 +4115,7 @@ function pdfNode(el, ctx){
     /* v2.11: el Doppler usa los mismos anchos de columna de la hoja */
     var dopT = cl.contains("dop-tbl"), padB = cl.contains("dop3") ? 3 : 4;
     var wD = dopT ? dopAnchos(el) : null, iGap = cl.contains("dop2") ? 3 : -1;
-    var wB = wD ? wD.map(function(x, i){ return Math.max(1, x * cw - (i === iGap ? 0 : 2 * padB)); }) : uno ? ["*", 62, 52, bw] : ["*"].concat(Array.prototype.slice.call(bh, 1).map(function(h, i){ return i % 2 === 0 ? 62 : Math.max(34, Math.round(S * 3.4)); }));
+    var wB = wD ? wD.map(function(x, i){ return Math.max(1, x * cw - (i === iGap ? 0 : 2 * padB)); }) : uno ? ["*", 62, 52, bw] : cl.contains("bio-eg") ? ["*", 80, 130] : ["*"].concat(Array.prototype.slice.call(bh, 1).map(function(h, i){ return i % 2 === 0 ? 62 : Math.max(34, Math.round(S * 3.4)); }));
     return { table:{ headerRows:1, widths:wB, body:bodyB }, fontSize:cl.contains("dop3") ? Math.min(S*0.9, 9) : S*0.9, margin:COMPACT() ? [0,1,0,3] : [0,2,0,6],
       layout:{ hLineWidth:function(i){ return i === 0 ? 0 : (i === 1 ? 0.75 : 0.5); }, vLineWidth:function(){ return 0; },
         hLineColor:function(i, nd, col){
@@ -7041,7 +7056,7 @@ function pasoTocado(ctl, fuera){
     if (c.type === "file" || c.type === "button" || c.readOnly || c.disabled || /^(oFLcn|oFGs|oFShow|pr_medio)$/.test(c.name || c.id)) return false;
     if (c.closest(".hide,[hidden]") || (fuera && c.closest(fuera))) return false;
     if (c.classList.contains("derived") && !c.classList.contains("manual")) return false;
-    if (/_(dof|pfe)$/.test(c.id) && c.dataset.manual !== "1") return false;
+    if (/_pfe$/.test(c.id) && c.dataset.manual !== "1") return false;
     if (c.type === "radio" || c.type === "checkbox") return c.checked !== c.defaultChecked;
     if (c.tagName === "SELECT"){ var d = Array.prototype.findIndex.call(c.options, function(o){ return o.defaultSelected; }); return c.selectedIndex > -1 && c.selectedIndex !== Math.max(d, 0); }
     return c.value.trim() !== (c.defaultValue || "").trim();
@@ -8935,8 +8950,13 @@ var OBS = (function(){
   function discTxt(d){ return "Discordante con la FUM (diferencia de " + Math.abs(d) + (Math.abs(d) === 1 ? " día" : " días") + "); se fecha por LCN."; }
   /* v2.14: FUM estimada = fecha del examen − EG por la LCN de este examen; solo si no hay FUM y se fecha por esa LCN.
      No se escribe en la casilla de la FUM: la LCN se compararía consigo misma. */
-  function fumEst(){
+  function fumEst(ev){
     var L = lcnInfo(), ex = examDate();
+    /* v2.15: también con la edad gestacional escrita a mano (sin FUM ni ecografía previa; no en pérdidas ni ectópicos) */
+    if(datingMode() === "manual" && (manual.eg || egFromEco() === null) && !prevDating() && !noFpp() && !ev.absent && !ev.definitive){
+      var fm = fumDesdeEg(egCurrent());
+      return fm ? "FUM estimada según la edad gestacional asignada: " + fm : "";
+    }
     if(!L || !ex || $("#pFumObs").value || datingMode() !== "lcn" || noFpp()) return "";
     return "FUM estimada por LCN: " + human(isoOf(new Date(ex.getFullYear(), ex.getMonth(), ex.getDate() - L.days)));
   }
@@ -8988,7 +9008,7 @@ var OBS = (function(){
         : iuText(ev);
       if(ect) parts.push("Embarazo heterotópico");
       parts.push(iu);
-      var fe = abCurso ? "" : fumEst(); if(fe) parts.push(fe);
+      var fe = abCurso ? "" : fumEst(ev); if(fe) parts.push(fe);
       if(ect) parts.push(ect);
     }
     if(ev.brady) parts.push("Bradicardia embrionaria");
@@ -9619,7 +9639,7 @@ var OBSS = (function(){
   function dTxt(v){ return v === null ? "" : pctTxt(v / 100); }
   var ROM = ["", "I", "II", "III", "IV"];
   function uterinas(){
-    var ga = egDias(); ga = ga === null ? null : ga / 7;
+    var ga = egPct(); ga = ga === null ? null : ga / 7;
     var d = num(s$("#sUtD").value), i = num(s$("#sUtI").value), m = d && i ? (d + i) / 2 : null;
     return { d:d, i:i, m:m, p:pDop("ut", m, ga), nd:rv("sNotD"), ni:rv("sNotI") };
   }
@@ -9660,7 +9680,7 @@ var OBSS = (function(){
   /* estudio anterior y velocidad de crecimiento */
   function prevOn(){ return isCD() && rv("sPrev") === "si"; }
   function prevGA(){
-    var d = toDate(s$("#sPrevFecha").value), e = examDate(), ga = egDias();
+    var d = toDate(s$("#sPrevFecha").value), e = examDate(), ga = egPct();
     if(!d || !e || ga === null || e <= d) return null;
     var g1 = ga - daysBetween(d, e);
     return g1 > 0 ? g1 / 7 : null;
@@ -9772,7 +9792,7 @@ var OBSS = (function(){
     if(U.m) refs.push("Gómez 2008 (uterinas)");
     if(F.some(function(f){ return f.dv; })) refs.push("Kessler 2006 (ductus)");
     if(F.some(function(f){ return f.mom !== null; })) refs.push("Mari 2000 (VSM)");
-    if(refs.length) L.push("Nota mínima: Doppler: " + refs.join(", ") + ".");
+    if(refs.length && !egPorBio) L.push("Nota mínima: Doppler: " + refs.join(", ") + ".");
     return "DOPPLER MATERNO-FETAL\n" + L.join("\n");
   }
   /* conclusiones del crecimiento y del Doppler */
@@ -9800,6 +9820,9 @@ var OBSS = (function(){
     });
     var anyFet = fet.some(function(o){ return o.ev; }), fetNorm = fet.every(function(o){ return !o.l.length; });
     if(!hayUt && !anyFet) return [];
+    /* v2.15: sin percentiles no se puede afirmar que el Doppler es normal; solo van los hallazgos cualitativos */
+    if(egPorBio) fet = fet.filter(function(o){ return o.l.length; });
+    if(egPorBio && !fet.length) return [];
     if(!utMal && fetNorm){
       if(!anyFet) return ["Doppler de las arterias uterinas normal"];
       return [hayUt ? "Doppler materno-fetal dentro de parámetros normales" : "Doppler fetal dentro de parámetros normales"];
@@ -9826,7 +9849,7 @@ var OBSS = (function(){
     else {
       var fetMal = F.some(function(f){ var x = dopFlags(f); return x.ua || x.acm || x.ccp || x.dv || x.aedf || x.redf || x.dvaus || x.dvrev || x.iarev; });
       var lenta = F.some(function(f){ var o = prevFeto(f); return o && o.v && o.v.ok && o.v.cat === "lenta"; });
-      if(fetMal) a.push("Se sugiere control ecográfico con Doppler en 1 semana");
+      if(fetMal && !egPorBio) a.push("Se sugiere control ecográfico con Doppler en 1 semana");
       else if(utAlta(U) || lenta) a.push("Se sugiere control ecográfico de crecimiento con Doppler en 2 semanas");
     }
     var an = F.map(function(f){ return dopFlags(f).anemia; });
@@ -9837,12 +9860,12 @@ var OBSS = (function(){
   function avisosCD(F, U){
     var a = [], mult = F.length > 1, ga = egDias(), w = ga === null ? null : ga / 7;
     if((U.d && !U.i) || (U.i && !U.d)) a.push("Falta una arteria uterina para calcular el IP medio.");
-    if(U.m && U.p === null) a.push("IP medio de las uterinas: sin referencia para esta edad gestacional (11 a 41 semanas).");
+    if(U.m && U.p === null && !egPorBio) a.push("IP medio de las uterinas: sin referencia para esta edad gestacional (11 a 41 semanas).");
     if(utAlta(U)) a.push("IP medio de las arterias uterinas > p95.");
     F.forEach(function(f){
       var t = mult ? "Feto " + f.L + ": " : "", b = barcelona(f, U), x = dopFlags(f);
-      if((f.ua || f.acm) && (f.dp.ua === null && f.dp.acm === null)) a.push(t + "Doppler fetal sin referencia para esta edad gestacional (20 a 41 semanas).");
-      if(f.dv && f.dp.dv === null) a.push(t + "ductus venoso sin referencia para esta edad gestacional (21 a 39 semanas).");
+      if(!egPorBio && (f.ua || f.acm) && (f.dp.ua === null && f.dp.acm === null)) a.push(t + "Doppler fetal sin referencia para esta edad gestacional (20 a 41 semanas).");
+      if(!egPorBio && f.dv && f.dp.dv === null) a.push(t + "ductus venoso sin referencia para esta edad gestacional (21 a 39 semanas).");
       if(b && b.st >= 1) a.push(t + "clasificación sugerida: restricción del crecimiento " + (b.temprana ? "temprana" : "tardía") + ", estadio " + ROM[b.st] + " de Barcelona (" + b.mot.join(", ") + ").");
       else if(b) a.push(t + (dopEvaluado(f) ? "PFE entre p3 y p10 con Doppler normal: pequeño para la edad gestacional (Barcelona)." : "PFE < p10: completa el Doppler para clasificar (protocolo de Barcelona)."));
       else {
@@ -9853,7 +9876,7 @@ var OBSS = (function(){
         if(x.acm) a.push(t + "IP de la cerebral media < p5.");
         if(x.dv || x.dvaus || x.dvrev) a.push(t + "ductus venoso alterado.");
       }
-      if(f.psv && f.mom === null) a.push(t + "VSM de la cerebral media: el MoM se calcula de 18 a 40 semanas.");
+      if(!egPorBio && f.psv && f.mom === null) a.push(t + "VSM de la cerebral media: el MoM se calcula de 18 a 40 semanas.");
       if(x.anemia === "ms") a.push(t + "VSM de la cerebral media " + f.mom.toFixed(2) + " MoM (≥ 1.50): sospecha de anemia fetal moderada a severa (Mari).");
       else if(x.anemia === "leve") a.push(t + "VSM de la cerebral media " + f.mom.toFixed(2) + " MoM (1.29 a 1.50): posible anemia fetal leve; repetir en corto plazo.");
       if(!x.aedf && !x.redf && !f.ua && (f.acm || f.dv)) a.push(t + "falta el IP de la arteria umbilical para el índice cerebro-placentario.");
@@ -9863,7 +9886,7 @@ var OBSS = (function(){
         else if(o && o.v && o.v.cat !== "normal") a.push(t + "velocidad de crecimiento " + o.v.cat + " (" + (o.v.dif >= 0 ? "+" : "−") + f1(Math.abs(o.v.dif)) + " %).");
       }
     });
-    if(prevOn() && s$("#sPrevFecha").value && prevGA() === null) a.push("Estudio anterior: revisa la fecha (debe ser anterior a la fecha del estudio y hace falta la edad gestacional).");
+    if(prevOn() && s$("#sPrevFecha").value && prevGA() === null) a.push(egPorBio ? "Estudio anterior: la velocidad de crecimiento no se calcula con la edad por biometría." : "Estudio anterior: revisa la fecha (debe ser anterior a la fecha del estudio y hace falta la edad gestacional).");
     return a;
   }
   function autoFill(id, val){
@@ -9875,23 +9898,24 @@ var OBSS = (function(){
     card.classList.toggle("noan", !anatOn());
     s$("#sCardTitle").textContent = "Informe · " + (isCD() ? titulo() : "Ecografía obstétrica");
     if(!isCD()) return;
+    var sinRef = egPorBio ? "—" : "sin referencia";
     function caja(el, txt, cls){ el.textContent = txt || ""; el.classList.toggle("ok", cls === "ok"); el.classList.toggle("al", cls === "al"); }
     caja(s$("#sUtMV"), U.m ? ip2(U.m) : "");
-    caja(s$("#sUtMP"), U.m ? (U.p === null ? "sin referencia" : dTxt(U.p)) : "");
+    caja(s$("#sUtMP"), U.m ? (U.p === null ? sinRef : dTxt(U.p)) : "");
     caja(s$("#sUtMC"), U.m && U.p !== null ? (utAlta(U) ? "Alterado" : "Normal") : "", U.m && U.p !== null ? (utAlta(U) ? "al" : "ok") : "");
     F.forEach(function(f){
       var p = "f" + f.i + "_";
       [["ua", function(v){ return v > 95; }], ["acm", function(v){ return v < 5; }], ["dv", function(v){ return v > 95; }]].forEach(function(r){
         var v = f.dp[r[0]], has = !!f[r[0]], ok = has && v !== null;
-        caja(s$("#" + p + r[0] + "_p"), has ? (v === null ? "sin referencia" : dTxt(v)) : "");
+        caja(s$("#" + p + r[0] + "_p"), has ? (v === null ? sinRef : dTxt(v)) : "");
         caja(s$("#" + p + r[0] + "_c"), ok ? (r[1](v) ? "Alterado" : "Normal") : "", ok ? (r[1](v) ? "al" : "ok") : "");
       });
       var cv = f.dp.ccp, cok = f.ccp !== null && cv !== null;
       caja(s$("#" + p + "ccp"), f.ccp === null ? "" : ip2(f.ccp));
-      caja(s$("#" + p + "ccp_p"), f.ccp === null ? "" : (cv === null ? "sin referencia" : dTxt(cv)));
+      caja(s$("#" + p + "ccp_p"), f.ccp === null ? "" : (cv === null ? sinRef : dTxt(cv)));
       caja(s$("#" + p + "ccp_c"), cok ? (cv < 5 ? "Alterado" : "Normal") : "", cok ? (cv < 5 ? "al" : "ok") : "");
       var m = f.mom;
-      caja(s$("#" + p + "psv_p"), f.psv ? (m === null ? "18 a 40 sem" : m.toFixed(2) + " MoM") : "");
+      caja(s$("#" + p + "psv_p"), f.psv ? (m === null ? (egPorBio ? "—" : "18 a 40 sem") : m.toFixed(2) + " MoM") : "");
       caja(s$("#" + p + "psv_c"), m === null ? "" : (m >= 1.5 ? "Anemia moderada-severa" : (m >= 1.29 ? "Anemia leve" : "Normal")), m === null ? "" : (m >= 1.29 ? "al" : "ok"));
     });
     var on = rv("sPrev") === "si";
@@ -9900,7 +9924,8 @@ var OBSS = (function(){
     s$$("#obssCard .s-prevm").forEach(function(el){ el.classList.toggle("hide", nFetos < 2 || (el.classList.contains("s-prev3") && nFetos < 3)); });
     if(on){
       var g1 = prevGA(), out = [];
-      if(g1 === null) out.push(s$("#sPrevFecha").value ? "Revisa la fecha del estudio anterior." : "Escribe la fecha y el peso del estudio anterior.");
+      if(egPorBio) out.push("No se calcula con la edad gestacional por biometría.");
+      else if(g1 === null) out.push(s$("#sPrevFecha").value ? "Revisa la fecha del estudio anterior." : "Escribe la fecha y el peso del estudio anterior.");
       else {
         out.push("Edad gestacional en el estudio anterior: <b>" + esc(egPalabras(Math.round(g1 * 7))) + "</b>");
         F.forEach(function(f){
@@ -9917,8 +9942,44 @@ var OBSS = (function(){
 
   /* ---------- edad gestacional del Módulo 1 ---------- */
   function egDias(){ var e = egCurrent(); return (e === null || e === undefined) ? null : e; }
+  /* v2.15: edad para los percentiles (ninguna si la edad salió de las mismas medidas) */
+  function egPct(){ return egPorBio ? null : egDias(); }
+  /* v2.15: edad gestacional por medida, Hadlock 1984 (Radiology 152:497-501), medidas en cm; coincide con el Voluson (15+4: 15+3, 15+5, 16+1, 16+0) */
+  var EGH = {
+    dbp: function(x){ return 9.54 + 1.482 * x + 0.1676 * x * x; },
+    cc:  function(x){ return 8.96 + 0.540 * x + 0.0003 * x * x * x; },
+    ca:  function(x){ return 8.14 + 0.753 * x + 0.0036 * x * x; },
+    lf:  function(x){ return 10.35 + 2.460 * x + 0.170 * x * x; }
+  };
+  function egMed(k, mm){
+    if(!EGH[k] || !mm) return null;
+    var w = EGH[k](mm / 10);
+    return w >= 12 && w <= 42 ? w : null;
+  }
+  function egMedTxt(k, mm){
+    var w = egMed(k, mm); if(w === null) return "";
+    var d = Math.round(w * 7);
+    return Math.floor(d / 7) + "s " + (d % 7) + "d";
+  }
+  /* promedio de las medidas disponibles (al menos dos); en múltiples, el feto mayor */
+  function egBio(){
+    var best = null;
+    for(var i = 0; i < cuantosFetos(); i++){
+      var a = ["dbp","cc","ca","lf"].map(function(k){ return egMed(k, num(s$("#f" + i + "_" + k).value)); }).filter(function(w){ return w !== null; });
+      if(a.length < 2) continue;
+      var d = Math.round(a.reduce(function(x, y){ return x + y; }, 0) / a.length * 7);
+      if(best === null || d > best) best = d;
+    }
+    return best;
+  }
+  function fumEst(F){
+    if(egFromEco() !== null || !F.some(function(f){ return f.ac !== "ausente"; })) return "";
+    var t = fumDesdeEg(egDias());
+    return t ? "FUM estimada " + (egPorBio ? "por biometría" : "según la edad gestacional asignada") + ": " + t : "";
+  }
   function egOrigen(){
     if(manual.eg) return "";
+    if(egPorBio) return "por biometría";
     var fum = egFromFum(), eco = egFromEco();
     if(fum !== null && eco !== null) return source === "eco" ? "por ecografía" : "por FUM";
     if(eco !== null) return "por ecografía";
@@ -10024,7 +10085,7 @@ var OBSS = (function(){
         '<div class="s-br"><label class="s-lb" for="' + p + 'dof">DOF</label>' +
           '<div class="unit"><input type="number" id="' + p + 'dof" min="0" step="0.1" inputmode="decimal" aria-label="DOF en mm"><em>mm</em></div>' +
           '<div class="s-bar" id="' + p + 'dof_bar"><i></i><b></b><em></em></div><span class="s-pc" id="' + p + 'dof_p"></span>' +
-          '<div class="s-sub"><span id="' + p + 'dof_h"></span> <button type="button" class="btn quiet hide" id="' + p + 'dof_auto">volver a automático</button></div></div>' +
+          '<div class="s-sub"><span id="' + p + 'dof_h"></span></div></div>' +
         bioRow(p + "cc", "CC") +
         '<div class="s-br s-ic"><span class="s-lb">Índice cefálico</span><span class="s-icv" id="' + p + 'ic">—</span><span class="s-hint">normal 70–86 · DBP / DOF × 100</span><span class="s-pc" id="' + p + 'ic_p"></span></div>' +
         bioRow(p + "ca", "CA") + bioRow(p + "lf", "LF") + bioRow(p + "hum", "Húmero") +
@@ -10061,9 +10122,8 @@ var OBSS = (function(){
     if(!isCD()){ f.ua = f.acm = f.psv = f.dv = null; f.uad = f.dva = f.ia = f.vu = ""; }
     ANAT.concat(CORA).forEach(function(x){ f.an[x.k] = { v:rv(p + x.k), t:s$("#" + p + x.k + "_t").value.trim() }; });
     var de = s$("#" + p + "dof");
-    f.dofManual = de.dataset.manual === "1";
-    f.dofAuto = (f.dbp && f.cc && 2 * f.cc / Math.PI - f.dbp > 0) ? 2 * f.cc / Math.PI - f.dbp : null;
-    f.dof = f.dofManual ? num(de.value) : f.dofAuto;
+    /* v2.15: el DOF ya no se calcula (2·CC/π − DBP lo sobrestima y daba falsas dolicocefalias): solo el medido */
+    f.dof = num(de.value);
     f.ic = (f.dbp && f.dof) ? f.dbp / f.dof * 100 : null;
     var el = s$("#" + p + "pfe");
     f.manual = el.dataset.manual === "1";
@@ -10084,7 +10144,7 @@ var OBSS = (function(){
     return f;
   }
   function fetos(){
-    var ga = egDias(); ga = ga === null ? null : ga / 7;
+    var ga = egPct(); ga = ga === null ? null : ga / 7;
     var out = [];
     for(var i = 0; i < nFetos; i++) out.push(evalFeto(leerFeto(i), ga));
     return out;
@@ -10105,20 +10165,18 @@ var OBSS = (function(){
     var egOn = manual.eg && autoEg !== null && autoEg !== ga;
     s$("#sEgWarn").classList.toggle("hide", !egOn);
     s$("#sEgWarnT").textContent = egOn ? "Edad gestacional escrita a mano: no cambia con las fechas. Por las fechas serían " + egText(autoEg) + "." : "";
+    s$$("#obssCard .s-bt-h > span:last-child").forEach(function(el){ el.textContent = egPorBio ? "EDAD" : "PERCENTIL"; });
     F.forEach(function(f){
       var p = "f" + f.i + "_";
       ["dbp","cc","ca","lf","hum"].forEach(function(k){
         var el = s$("#" + p + k + "_p"), v = f.p[k], has = f[k];
-        el.textContent = has ? (v === null ? "—" : pctTxt(v)) : "";
-        el.title = has && v === null ? "Sin referencia para esta edad gestacional" : "";
+        el.textContent = has ? (egPorBio ? egMedTxt(k, f[k]) || "—" : v === null ? "—" : pctTxt(v)) : "";
+        el.title = has && egPorBio ? "Edad gestacional que corresponde a esta medida (Hadlock)" : has && v === null ? "Sin referencia para esta edad gestacional" : "";
         var out = v !== null && fuera(v);
         el.classList.toggle("low", out);
         barra(s$("#" + p + k + "_bar"), has ? v : null);
       });
-      var di = s$("#" + p + "dof");
-      if(!f.dofManual) di.value = f.dofAuto ? f1(f.dofAuto) : "";
-      s$("#" + p + "dof_auto").classList.toggle("hide", !f.dofManual);
-      s$("#" + p + "dof_h").textContent = f.dof ? (f.dofManual ? "escrito a mano" : "calculado: 2·CC/π − DBP · editable") : "se calcula con DBP y CC";
+      s$("#" + p + "dof_h").textContent = f.dof ? "" : "Escribe el DOF del ecógrafo para obtener el índice cefálico.";
       var dp = s$("#" + p + "dof_p");
       dp.textContent = f.dof ? (f.p.dof === null ? "—" : pctTxt(f.p.dof)) : "";
       dp.classList.toggle("low", f.p.dof !== null && fuera(f.p.dof));
@@ -10137,7 +10195,7 @@ var OBSS = (function(){
       barra(s$("#" + p + "pfe_bar"), f.pfe ? f.p.pfe : null);
       var h = "";
       if(!f.manual && hadN() === "4" && f.cc && f.ca && f.lf && !f.dbp) h = 'Falta el DBP para la fórmula de 4 medidas. <button type="button" class="btn quiet" data-had3="1">Usar 3 medidas</button>';
-      else if(!f.manual) h = "Hadlock " + hadN() + " medidas · automático · percentil " + refNom() + (esIG() ? " 2020" : "") + (f.pfe && f.p.pfe === null ? rangoPeso() : "");
+      else if(!f.manual) h = "Hadlock " + hadN() + " medidas · automático · percentil " + refNom() + (esIG() ? " 2020" : "") + (egPorBio ? " (no se calcula: edad por biometría)" : f.pfe && f.p.pfe === null ? rangoPeso() : "");
       else h = "Escrito a mano: no cambia con las medidas" + (f.pfeAuto ? " (con estas serían " + gramos(f.pfeAuto) + " g)" : "") + ".";
       guardCm(f, p);
       s$("#" + p + "pfe_h").innerHTML = h;
@@ -10181,6 +10239,7 @@ var OBSS = (function(){
   function avisos(F){
     var a = [], ga = egDias(), w = ga === null ? null : ga / 7;
     var mult = F.length > 1;
+    if(egPorBio) a.push("Edad gestacional calculada por biometría (Hadlock): sin percentiles" + (isCD() ? " de crecimiento ni de Doppler, y sin estadio" : "") + ", porque la edad sale de las mismas medidas. Si tienes la FUM o una ecografía previa, escríbela en los datos de la paciente." + (isCD() ? " El seguimiento no se sugiere solo: escríbelo tú." : ""));
     F.forEach(function(f){
       var t = mult ? "Feto " + f.L + ": " : "";
       var pp = f.p.pfe;
@@ -10311,13 +10370,19 @@ var OBSS = (function(){
     if(F.some(function(f){ return f.pfe; })) rows.push(["Peso fetal estimado", "pfe", "g"]);
     function val(f, k, u){ if(k === "ic") return f.ic === null ? "—" : String(Math.round(f.ic)); return f[k] ? (k === "pfe" ? gramos(f[k]) : f1(f[k])) + " " + u : "—"; }
     function icTxt(f){ return f.ic === null ? "" : '<span class="' + (f.ic < 70 || f.ic > 86 ? "out" : "") + '">' + (f.ic < 70 ? "dolicocefalia" : (f.ic > 86 ? "braquicefalia" : "normal")) + " (70–86)</span>"; }
-    if(!mult){
+    if(!mult && egPorBio){
+      /* v2.15: edad por biometría: en lugar del percentil, la edad que corresponde a cada medida */
+      h.push('<table class="bio-tbl bio-m bio-eg"><thead><tr><th>Medida</th><th class="n">Valor</th><th class="n">Edad que corresponde</th></tr></thead><tbody>');
+      rows.forEach(function(r){
+        h.push('<tr' + (r[1] === "pfe" ? ' class="ef"' : "") + "><td>" + r[0] + '</td><td class="n">' + esc(val(F[0], r[1], r[2])) + '</td><td class="n">' + (r[1] === "ic" ? icTxt(F[0]) : egMedTxt(r[1], F[0][r[1]])) + "</td></tr>");
+      });
+    } else if(!mult){
       var f = F[0];
       h.push('<table class="bio-tbl bio-1"><thead><tr><th>Medida</th><th class="n">Valor</th><th class="n">Percentil</th><th class="bar"><span class="bh"><span>p3</span><span>p10</span><span>p50</span><span>p90</span><span>p97</span></span></th></tr></thead><tbody>');
       rows.forEach(function(r){
         if(r[1] === "ic"){ h.push('<tr><td>Índice cefálico</td><td class="n">' + esc(val(f, "ic")) + '</td><td class="txt" colspan="2">' + icTxt(f) + "</td></tr>"); return; }
         var v = f[r[1]] ? f.p[r[1]] : null;
-        h.push('<tr' + (r[1] === "pfe" ? ' class="ef"' : "") + "><td>" + r[0] + (r[1] === "dof" && !f.dofManual ? ' <span class="calc">(calculado)</span>' : "") + '</td><td class="n">' + esc(val(f, r[1], r[2])) + '</td><td class="n">' + celdaP(v) + '</td><td class="bar">' + celdaBar(v) + "</td></tr>");
+        h.push('<tr' + (r[1] === "pfe" ? ' class="ef"' : "") + "><td>" + r[0] + '</td><td class="n">' + esc(val(f, r[1], r[2])) + '</td><td class="n">' + celdaP(v) + '</td><td class="bar">' + celdaBar(v) + "</td></tr>");
       });
       /* v2.0: estudio anterior y velocidad de crecimiento, debajo del peso */
       var o = isCD() ? prevFeto(f) : null;
@@ -10327,12 +10392,12 @@ var OBSS = (function(){
         h.push("<tr><td>PFE anterior <span class=\"calc\">(" + esc(fechaDMY(s$("#sPrevFecha").value)) + " · " + Math.floor(g1 / 7) + "+" + (g1 % 7) + ' sem)</span></td><td class="n">' + gramos(o.w1) + ' g</td><td class="n">' + celdaP(o.p1) + '</td><td class="txt">' + vt + "</td></tr>");
       }
     } else {
-      h.push('<table class="bio-tbl bio-m"><thead><tr><th>Medida</th>' + F.map(function(f){ return '<th class="n">Feto ' + f.L + '</th><th class="n">Pc</th>'; }).join("") + "</tr></thead><tbody>");
+      h.push('<table class="bio-tbl bio-m"><thead><tr><th>Medida</th>' + F.map(function(f){ return '<th class="n">Feto ' + f.L + '</th><th class="n">' + (egPorBio ? "Edad" : "Pc") + "</th>"; }).join("") + "</tr></thead><tbody>");
       rows.forEach(function(r){
         h.push('<tr' + (r[1] === "pfe" ? ' class="ef"' : "") + "><td>" + r[0] + "</td>" + F.map(function(f){
           if(r[1] === "ic") return '<td class="n">' + esc(val(f, "ic")) + '</td><td class="n">' + (f.ic === null ? "" : '<span class="' + (f.ic < 70 || f.ic > 86 ? "out" : "") + '">' + (f.ic < 70 ? "&lt;70" : (f.ic > 86 ? "&gt;86" : "normal")) + "</span>") + "</td>";
           var v = f[r[1]] ? f.p[r[1]] : null;
-          return '<td class="n">' + esc(val(f, r[1], r[2])) + '</td><td class="n">' + celdaP(v) + "</td>";
+          return '<td class="n">' + esc(val(f, r[1], r[2])) + '</td><td class="n">' + (egPorBio ? egMedTxt(r[1], f[r[1]]) : celdaP(v)) + "</td>";
         }).join("") + "</tr>");
       });
       var d = discordancia(F);
@@ -10424,6 +10489,7 @@ var OBSS = (function(){
         F.map(function(f){ return "feto " + f.L + (f.ac === "ausente" ? " sin actividad cardíaca" : " vivo"); }).join(", ");
       a.push("Gestación " + (F.length === 3 ? "triple" : "gemelar") + (c && c !== "no determinada" ? " " + c : "") + eg + ", " + est);
     }
+    var fe = fumEst(F); if(fe) a.push(fe);
     /* 2. crecimiento */
     var conPeso = F.filter(function(f){ return f.pfe; });
     var U = lastU;
@@ -10434,9 +10500,9 @@ var OBSS = (function(){
       var dd = discordancia(F), C = F.map(function(f){ return crecCD(f, U, true); });
       var todosOk = conPeso.length === F.length && F.every(function(f, i){ return catPeso(f) === "ok" && C[i].st === null && !C[i].vel; });
       var lead2 = dd !== null && dd >= 20 ? "Crecimiento fetal discordante" :
-        (todosOk ? "Crecimiento fetal adecuado en " + (F.length === 2 ? "ambos fetos" : "los tres fetos") : "Crecimiento fetal");
+        (todosOk ? "Crecimiento fetal adecuado en " + (F.length === 2 ? "ambos fetos" : "los tres fetos") : (egPorBio ? "" : "Crecimiento fetal"));
       var it2 = conPeso.map(function(f){ var c = C[f.i]; return "Feto " + f.L + " " + pfeTxt(f) + (c.t ? ", " + c.t : "") + (c.vel ? ", " + c.vel : ""); });
-      a.push(lead2 + ". PFE: " + it2.join(". ") + (dd !== null ? ". Discordancia " + f1(dd) + " %" + (dd >= 20 ? " (significativa)" : "") : ""));
+      a.push((lead2 ? lead2 + ". " : "") + "PFE: " + it2.join(". ") + (dd !== null ? ". Discordancia " + f1(dd) + " %" + (dd >= 20 ? " (significativa)" : "") : ""));
     } else if(!mult && conPeso.length){
       var k = catPeso(F[0]);
       a.push((k ? CAT_UNO[k] + ". PFE: " : "PFE: ") + pfeTxt(F[0]));
@@ -10444,12 +10510,12 @@ var OBSS = (function(){
       var d = discordancia(F);
       var todos = conPeso.length === F.length && F.every(function(f){ return catPeso(f) === "ok"; });
       var lead = d !== null && d >= 20 ? "Crecimiento fetal discordante" :
-        (todos ? "Crecimiento fetal adecuado en " + (F.length === 2 ? "ambos fetos" : "los tres fetos") : "Crecimiento fetal");
+        (todos ? "Crecimiento fetal adecuado en " + (F.length === 2 ? "ambos fetos" : "los tres fetos") : (egPorBio ? "" : "Crecimiento fetal"));
       var items = conPeso.map(function(f){
         var kk = catPeso(f);
         return "Feto " + f.L + " " + pfeTxt(f) + (CAT_MULT[kk] ? ", " + CAT_MULT[kk] : "");
       });
-      a.push(lead + ". PFE: " + items.join(". ") + (d !== null ? ". Discordancia " + f1(d) + " %" + (d >= 20 ? " (significativa)" : "") : ""));
+      a.push((lead ? lead + ". " : "") + "PFE: " + items.join(". ") + (d !== null ? ". Discordancia " + f1(d) + " %" + (d >= 20 ? " (significativa)" : "") : ""));
     }
     /* v2.0: Doppler materno-fetal, después del crecimiento */
     if(isCD()) a = a.concat(concDop(F, U, mult));
@@ -10495,7 +10561,7 @@ var OBSS = (function(){
   function notaPeso(F){
     var c = F.filter(function(f){ return f.pfe; });
     if(!c.length || c.every(function(f){ return f.manual; })) return "";
-    return "\nNota del peso: peso fetal estimado: Hadlock (" + (hadN() === "4" ? "DBP, CC, CA, LF" : "CC, CA, LF") + "). Percentil: " + refNom() + (esIG() ? " 2020; medidas: Intergrowth-21st 2014" : (refPeso() === "h91" ? "; medidas: Hadlock 1984" : "")) + ".";
+    return "\nNota del peso: peso fetal estimado: Hadlock (" + (hadN() === "4" ? "DBP, CC, CA, LF" : "CC, CA, LF") + "). " + (egPorBio ? "Edad gestacional: Hadlock 1984, promedio de las medidas; sin percentiles, porque la edad se calculó con ellas." : "Percentil: " + refNom() + (esIG() ? " 2020; medidas: Intergrowth-21st 2014" : (refPeso() === "h91" ? "; medidas: Hadlock 1984" : "")) + ".");
   }
   /* v2.0.1: en crecimiento y Doppler la nota del peso va muy pequeña bajo la biometría */
   function notaMinBio(F){
@@ -10681,7 +10747,7 @@ var OBSS = (function(){
     function onEdit(e){
       var t = e.target;
       if(t.id === "sPreviewText") return;
-      if(/^f\d_(pfe|dof)$/.test(t.id)) t.dataset.manual = t.value.trim() ? "1" : "0";
+      if(/^f\d_pfe$/.test(t.id)) t.dataset.manual = t.value.trim() ? "1" : "0";
       recalcAll();
     }
     s$("#obssCard").addEventListener("input", onEdit);
@@ -10700,7 +10766,7 @@ var OBSS = (function(){
       }
       var b = e.target.closest("[data-had3]");
       if(b){ s$('input[name="sHad"][value="3"]').checked = true; recalcAll(); return; }
-      var au = e.target.closest('[id$="_pfe_auto"], [id$="_dof_auto"]');
+      var au = e.target.closest('[id$="_pfe_auto"]');
       if(au){ var inp = s$("#" + au.id.replace("_auto", "")); inp.dataset.manual = "0"; recalcAll(); }
     });
     s$("#sPreviewText").addEventListener("input", function(e){ e.stopPropagation(); previewManual = true; renderSheet(); });
@@ -10709,7 +10775,7 @@ var OBSS = (function(){
     $("#fetuses").addEventListener("change", function(){ if(active()) recalcAll(); });
   }
 
-  return { wire:wire, refresh:refresh, clear:clear, html:html, active:active, titulo:titulo,
+  return { wire:wire, refresh:refresh, clear:clear, html:html, active:active, titulo:titulo, egBio:egBio,
            _calc:{ pH84:pH84, pSnij:pSnij, pHum:pHum, pFMF:pFMF, pH91:pH91, pIG:pIG, pIGPeso:pIGPeso, hadlock:hadlock, pDop:pDop, momACM:momACM, velocidad:velocidad } };
 })();
 
@@ -11828,8 +11894,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".ind-chips"), function(b
 
 /* ============================ publicación v1.0 ============================ */
 var APP = {
-  version:"2.14", fecha:"28-dic-2026",
+  version:"2.15", fecha:"29-dic-2026",
   novedades:[
+    "2.15 · Informes obstétricos. Simple y crecimiento y Doppler: el DOF se escribe como lo da el ecógrafo (ya no se calcula) y sin DOF no sale el índice cefálico. Sin FUM ni otra fecha, la edad gestacional se calcula por biometría (Hadlock) y se imprime la edad de cada medida, sin percentiles. En los tres informes, sin FUM ni ecografía previa, la FUM estimada sale en las conclusiones, también si escribes la edad gestacional a mano.",
     "2.14 · Obstétrica transvaginal: cada conclusión y cada sugerencia en su renglón, con guion. Al escribir la FC se marca sola la actividad cardíaca Presente (si la borras se quita; con Ausente o No evaluable se borra la FC). Sin FUM y fechando por la LCN de este examen, la conclusión agrega la FUM estimada por LCN. Los demás informes no cambian.",
     "2.13 · Miomas en los tres informes obstétricos (transvaginal, simple y crecimiento y Doppler), con el mismo bloque y la misma redacción de la transvaginal ginecológica y el mapeo: pared, altura, lado, FIGO, medidas con volumen, distancias al endometrio y a la serosa, score de color y comentario. Además, opcionales: retroplacentario y distancia al orificio cervical interno. Miomas arranca en No; lo que no se llena no se imprime.",
     "2.12.1 · Obstétrica simple y Crecimiento y Doppler: con «Hadlock», los percentiles de DBP, CC, CA y LF usan ahora Hadlock 1984 (antes, Snijders y Nicolaides), como en el Voluson; el DOF va sin percentil en esa opción. Avisos nuevos en pantalla: referencia distinta de Hadlock, edad gestacional o peso escritos a mano y medidas que parecen estar en centímetros.",
